@@ -6,6 +6,11 @@
   ._content {
     justify-content: space-between;
   }
+
+  // transparent は、背景の上に重ねる見た目。inhouse の style は影を消すだけで地が白のままなので、地も透明にする
+  &.-appearance-transparent {
+    background-color: transparent;
+  }
 }
 
 .wip-app-bar-trailing {
