@@ -45,6 +45,7 @@
 
 | コンポーネント | 用途 | 使い方 |
 |---|---|---|
+| Card | 一覧に並ぶ 1 件を表す、押して遷移や選択ができる面 | `dist/js/Card/Card.md` |
 | Paper | 影やボーダーでコンテンツの面を浮かせる | `dist/js/Paper/Paper.md` |
 
 ## Feedback

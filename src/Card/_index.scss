@@ -1,0 +1,49 @@
+@use '@pepabo-inhouse/adapter' as adapter;
+
+.wip-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  // hover の塗りを角丸に沿って切る
+  overflow: hidden;
+
+  // リンクとボタンで見た目をそろえるため、ボタンの既定の見た目を消す
+  > ._action-area {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: adapter.get-gap-size(s);
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: adapter.get-spacing-size(m);
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    outline: none;
+
+    &[data-hovered] {
+      background-color: adapter.get-background-overlay-color(light, $state: hover);
+    }
+
+    &[data-pressed] {
+      background-color: adapter.get-background-overlay-color(light, $state: selected);
+    }
+
+    &[data-focus-visible] {
+      outline: 0.125rem solid adapter.get-semantic-color(informative, 500);
+      outline-offset: -0.125rem;
+    }
+
+    &[data-disabled] {
+      opacity: adapter.get-disabled-surface-opacity();
+      cursor: default;
+    }
+  }
+}
