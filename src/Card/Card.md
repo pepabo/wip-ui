@@ -13,11 +13,13 @@ category: Surfaces
 ## 基本の使い方
 
 ```tsx
-import { Card, Typography } from 'wip-ui'
+import { Card, Stack, Typography } from 'wip-ui'
 
 <Card href="/projects/prod-gateway">
-  <Typography component="span" size="l" fontWeight="bold">prod-gateway</Typography>
-  <Typography component="span" size="s" color="medium_emphasis">メンバー 1 ・ キー 2</Typography>
+  <Stack gap="s">
+    <Typography component="span" size="l" fontWeight="bold">prod-gateway</Typography>
+    <Typography component="span" size="s" color="medium_emphasis">メンバー 1 ・ キー 2</Typography>
+  </Stack>
 </Card>
 ```
 
@@ -31,6 +33,9 @@ import { Card, Typography } from 'wip-ui'
 ### 面の見た目
 
 - Card 自身は幅を持たない。並べ方と幅は Grid や Stack など親で決める
+- 中身の間隔は持たない。複数の要素を並べるときは Stack などで間隔を決める
+- size は面の余白を変える。狭い幅に多くの件数を並べて見比べる一覧では小さく、1 件ずつに目を留めてほしい一覧では大きくする
+- [should] 同じ一覧に並べる Card は同じ size にする
 - [should] Paper の中に Card を置く場合は outlined にする。同じ白い面が重なるため、影だけでは境界が見えない
 
 ### 押す動き
@@ -57,8 +62,10 @@ import { Card, Typography } from 'wip-ui'
 <ul aria-label="プロジェクト一覧">
   <li className="project-item">
     <Card href="/projects/prod-gateway">
-      <Typography component="span" size="l" fontWeight="bold">prod-gateway</Typography>
-      <Typography component="span" size="s" color="medium_emphasis">メンバー 1 ・ キー 2</Typography>
+      <Stack gap="s">
+        <Typography component="span" size="l" fontWeight="bold">prod-gateway</Typography>
+        <Typography component="span" size="s" color="medium_emphasis">メンバー 1 ・ キー 2</Typography>
+      </Stack>
     </Card>
     <Button className="project-item-menu" iconOnly appearance="transparent" color="neutral" size="s" aria-label="prod-gateway のその他の操作">
       <Icon name="ellipsis_vertical" />

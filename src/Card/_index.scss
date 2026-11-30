@@ -1,5 +1,8 @@
 @use '@pepabo-inhouse/adapter' as adapter;
 
+// size ごとの面の余白
+$paddings: (s: m, m: l, l: xl);
+
 .wip-card {
   display: flex;
   flex-direction: column;
@@ -13,11 +16,9 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: adapter.get-gap-size(s);
     box-sizing: border-box;
     width: 100%;
     margin: 0;
-    padding: adapter.get-spacing-size(m);
     border: 0;
     border-radius: inherit;
     background: none;
@@ -44,6 +45,12 @@
     &[data-disabled] {
       opacity: adapter.get-disabled-surface-opacity();
       cursor: default;
+    }
+  }
+
+  @each $name, $padding in $paddings {
+    &.-size-#{$name} > ._action-area {
+      padding: adapter.get-spacing-size($padding);
     }
   }
 }
