@@ -30,8 +30,9 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
+// ロゴの代わりの画像。何の場所か分かるように LOGO と書く
 const logoSrc = `data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="32"><rect width="120" height="32" rx="4" fill="#888"/></svg>'
+  '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="32"><rect x="0.5" y="0.5" width="119" height="31" rx="4" fill="none" stroke="#888"/><text x="60" y="21" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#888">LOGO</text></svg>'
 )}`
 
 const children = (
