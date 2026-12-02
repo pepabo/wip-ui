@@ -15,7 +15,7 @@ const meta = {
   argTypes: {
     appearance: {
       control: 'select',
-      options: ['filled', 'white', 'transparent'],
+      options: ['white', 'transparent'],
     },
     position: {
       control: 'select',
@@ -61,7 +61,6 @@ export const Appearance: Story = {
   name: 'appearance',
   render: () => (
     <Stack gap="s">
-      <AppBar appearance="filled">{children}</AppBar>
       <AppBar appearance="white">{children}</AppBar>
       <div style={{ background: '#333' }}>
         <AppBar appearance="transparent">{children}</AppBar>
