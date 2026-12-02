@@ -113,6 +113,23 @@ export const ItemLeading: Story = {
   ),
 }
 
+export const ItemHref: Story = {
+  name: 'MenuItem href',
+  render: () => (
+    <MenuTrigger>
+      <Button appearance="outlined">アカウント</Button>
+      <Menu>
+        <MenuItem href="#" leading={<Icon name="gear" />}>
+          ユーザー設定
+        </MenuItem>
+        <MenuItem href="#" leading={<Icon name="person" />}>
+          プロフィール
+        </MenuItem>
+      </Menu>
+    </MenuTrigger>
+  ),
+}
+
 export const ItemIsDisabled: Story = {
   name: 'MenuItem isDisabled',
   render: () => (
