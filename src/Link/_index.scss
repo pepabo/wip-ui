@@ -16,8 +16,9 @@
   }
 
   &[data-focus-visible] {
-    outline: 0.25rem solid color-mix(in lch, adapter.get-semantic-color(neutral, 500) 15%, transparent);
-    outline-offset: 0;
+    // フォーカスリングは inhouse の関数にそろえる
+    outline: adapter.get-focus-ring-outline();
+    outline-offset: adapter.get-focus-ring-outline-offset();
   }
 
   // 使えない状態は、Checkbox や Select と同じ inhouse の透明度で示す
