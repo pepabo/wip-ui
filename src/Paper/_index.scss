@@ -37,7 +37,8 @@ $padding-sizes: (xxs, xs, s, m, l, xl, xxl);
   }
 
   &--outlined {
-    border: adapter.get-border-size(m) solid adapter.get-border-color(light, high_emphasis);
+    // 面の輪郭なので、区切りの罫線と同じ low_emphasis にする。high_emphasis だと沈んだ地の上で枠が目立ちすぎる
+    border: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
   }
 
   &--square {
