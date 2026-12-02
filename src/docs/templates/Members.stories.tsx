@@ -19,6 +19,7 @@ import {
   navigateToAiGatewayStory,
   PageContainer,
   PageHeader,
+  withAiGatewaySurface,
 } from './aiGatewayShell'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -48,7 +49,8 @@ import type { ReactNode } from 'react'
  */
 
 const meta = {
-  title: 'Templates/AiGateway/Members',
+  title: 'Templates/AiGateway Current/Members',
+  decorators: [withAiGatewaySurface('current')],
   // テンプレートはロリポップのトンマナを確かめる場所なので、フレーバーを lolipop に固定する
   globals: { flavor: 'lolipop' },
   parameters: {

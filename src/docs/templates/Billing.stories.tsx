@@ -21,6 +21,7 @@ import {
   navigateToAiGatewayStory,
   PageContainer,
   PageHeader,
+  withAiGatewaySurface,
 } from './aiGatewayShell'
 import complimentaryCreditGranted from './assets/ai-gateway/campaigns/complimentary-credit-granted.png'
 import welcomeCreditIllustration from './assets/ai-gateway/campaigns/welcome-credit-illustration.svg'
@@ -60,7 +61,8 @@ import type { ReactNode } from 'react'
  */
 
 const meta = {
-  title: 'Templates/AiGateway/Billing',
+  title: 'Templates/AiGateway Current/Billing',
+  decorators: [withAiGatewaySurface('current')],
   // テンプレートはロリポップのトンマナを確かめる場所なので、フレーバーを lolipop に固定する
   globals: { flavor: 'lolipop' },
   parameters: {

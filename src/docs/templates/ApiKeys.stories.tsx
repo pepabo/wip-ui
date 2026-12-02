@@ -24,6 +24,7 @@ import {
   navigateToAiGatewayStory,
   PageContainer,
   PageHeader,
+  withAiGatewaySurface,
 } from './aiGatewayShell'
 import claudeLogo from './assets/ai-gateway/providers/claude.svg'
 import geminiLogo from './assets/ai-gateway/providers/gemini.svg'
@@ -48,7 +49,8 @@ import type { StickerColor } from '../../Sticker'
  */
 
 const meta = {
-  title: 'Templates/AiGateway/ApiKeys',
+  title: 'Templates/AiGateway Current/ApiKeys',
+  decorators: [withAiGatewaySurface('current')],
   // テンプレートはロリポップのトンマナを確かめる場所なので、フレーバーを lolipop に固定する
   globals: { flavor: 'lolipop' },
   parameters: {

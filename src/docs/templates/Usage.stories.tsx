@@ -16,6 +16,7 @@ import {
   navigateToAiGatewayStory,
   PageContainer,
   PageHeader,
+  withAiGatewaySurface,
 } from './aiGatewayShell'
 import claudeLogo from './assets/ai-gateway/providers/claude.svg'
 import geminiLogo from './assets/ai-gateway/providers/gemini.svg'
@@ -36,7 +37,8 @@ import type { SortDescriptor } from 'react-aria-components'
  */
 
 const meta = {
-  title: 'Templates/AiGateway/Usage',
+  title: 'Templates/AiGateway Current/Usage',
+  decorators: [withAiGatewaySurface('current')],
   // テンプレートはロリポップのトンマナを確かめる場所なので、フレーバーを lolipop に固定する
   globals: { flavor: 'lolipop' },
   parameters: {
