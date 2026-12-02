@@ -4,7 +4,7 @@ import type { HTMLAttributes } from 'react'
 
 interface Props extends HTMLAttributes<HTMLElement> {
   /** AppBarの外観スタイル */
-  appearance?: 'filled' | 'white' | 'transparent'
+  appearance?: 'white' | 'transparent'
   /** AppBarの配置方法 */
   position?: 'fixed' | 'relative'
 }
