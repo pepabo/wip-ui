@@ -37,7 +37,7 @@ $padding-sizes: (xxs, xs, s, m, l, xl, xxl);
   }
 
   &--outlined {
-    // 【試し】罫線を high_emphasis（黒 30%）から low_emphasis（黒 10%）に薄くする。ブラウンの地の上では 30% が濃く見えるため
+    // 面の輪郭なので、区切りの罫線と同じ low_emphasis にする。high_emphasis だと沈んだ地の上で枠が目立ちすぎる
     border: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
   }
 
