@@ -7,8 +7,9 @@
   & ._item {
     &.--activated {
       &::after {
-        // TODO: TabのColorをpackage側に追加する
-        background: adapter-functions.get-button-surface-color($color: interactive);
+        // inhouse の下線は border high_emphasis で薄い。選択中の塗りは
+        // Checkbox / Radio と同じく button.neutral にそろえる
+        background: adapter-functions.get-button-surface-color($color: neutral);
       }
     }
   }
