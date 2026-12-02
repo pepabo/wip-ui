@@ -57,8 +57,9 @@ $track-padding: adapter.get-border-size(l); // 0.125rem
     }
 
     &[data-focus-visible] {
-      outline: 0.125rem solid adapter.get-semantic-color(informative, 500);
-      outline-offset: -0.125rem;
+      // フォーカスリングは inhouse の関数にそろえる
+      outline: adapter.get-focus-ring-outline();
+      outline-offset: adapter.get-focus-ring-outline-offset();
     }
 
     &[data-disabled] {
