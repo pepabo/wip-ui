@@ -98,13 +98,14 @@
         outline: none;
       }
 
+      // Menu / List と同じく、選択中とフォーカス中の地は inhouse の overlay で重ねる
       &[data-selected] {
-        background: adapter.get-semantic-color(neutral, 100);
+        background: adapter.get-background-overlay-color(light, $state: selected);
       }
 
       &[data-focused],
       &[data-pressed] {
-        background: adapter.get-semantic-color(informative, 200);
+        background: adapter.get-background-overlay-color(light, $state: hover);
         outline: none;
       }
     }
