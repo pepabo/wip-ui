@@ -87,8 +87,8 @@ import type { StoryRoute } from './storyLink'
  *   メンテナンス「トップへ」→ external
  *
  * 実物と違って残っている点:
- * - ヘッダーは実物では position='fixed'・地色 #1D2A40（紺）。ここでは relative の filled で、本文はその下に続く。
- *   地色はフレーバーの filled の色（lolipop では青）
+ * - ヘッダーは実物では position='fixed'・地色 #1D2A40（紺）。ここでは relative の白い AppBar で、本文はその下に続く。
+ *   wip-ui の AppBar は filled（ブランド色の帯）を持たないので、地色は白で再現する
  * - (public) の GMO グループのヘッダー（外部スクリプト、md 以上で高さ 28px）と PepaboFooter（外部スクリプト）は出していない
  * - Sidebar は実物では MUI の Drawer（幅 270px、md 未満ではハンバーガーから開く引き出し）。
  *   ここでは常設のみで、狭い幅では本文の上に積む。ハンバーガーも無い
@@ -247,7 +247,8 @@ const GlobalHeader = ({
   isLogin: boolean
   defaultUserMenuOpen?: boolean
 }) => (
-  <AppBar appearance="filled" position="relative">
+  // 実物はブランド色の帯のヘッダー。wip-ui の AppBar は filled を持たない（白か透明）ので白で置く
+  <AppBar appearance="white" position="relative">
     <AppBarLeading>
       <Logo />
     </AppBarLeading>
@@ -302,7 +303,8 @@ const ServerListHeader = ({
   defaultServerMenuOpen?: boolean
   defaultUserMenuOpen?: boolean
 }) => (
-  <AppBar appearance="filled" position="relative">
+  // 実物はブランド色の帯のヘッダー。wip-ui の AppBar は filled を持たない（白か透明）ので白で置く
+  <AppBar appearance="white" position="relative">
     <AppBarLeading>
       <ServerListMenu defaultOpen={defaultServerMenuOpen} />
     </AppBarLeading>
