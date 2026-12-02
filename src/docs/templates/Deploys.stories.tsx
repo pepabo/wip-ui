@@ -360,8 +360,8 @@ const DeployList = ({
         </LinkButton>
       </Stack>
       {project.deploys.length === 0 ? (
-        // 実物は Paper outlined の中の flex-col items-center gap-1 px-6 py-16。面の padding を xxl にして近づける
-        <Paper outlined padding="xxl">
+        // 実物は枠線付きの Paper の中の flex-col items-center gap-1 px-6 py-16。面の padding を xxl にして近づける。枠線は付けない
+        <Paper elevation={0} padding="xxl">
           <Stack gap="xxs" alignItems="center">
             <Typography component="div" size="m" fontWeight="bold">
               デプロイはまだありません
@@ -375,9 +375,9 @@ const DeployList = ({
           </Stack>
         </Paper>
       ) : (
-        // 実物は Paper outlined（overflow-hidden）。列見出しの下線は #e0e0e0、行の区切りは #e0e0e0 の 40%。
+        // 実物は枠線付きの Paper（overflow-hidden）。列見出しの下線は #e0e0e0、行の区切りは #e0e0e0 の 40%。枠線は付けない。
         // GAP-NEW: Divider に色の指定が無く、行の区切りが実物より濃い
-        <Paper padding="none" outlined>
+        <Paper padding="none" elevation={0}>
           {/* GAP-NEW: 表示/非表示のレスポンシブ指定が無い。実物は md 未満で列見出しを隠す */}
           <Paper padding="m" elevation={0}>
             <Grid spacing="s">
@@ -538,7 +538,8 @@ const isErrorLine = (line: string) =>
 const BuildLog = ({ lines }: { lines: string[] }) => {
   const [copied, setCopied] = useState(false)
   return (
-    <Paper padding="m" elevation={0} outlined>
+    // 実物は枠線付き。枠線は付けない
+    <Paper padding="m" elevation={0}>
       <Stack gap="xs">
         <Stack flexDirection="row" alignItems="center" justifyContent="space-between">
           <Typography component="span" size="xs" color="low_emphasis">
@@ -774,10 +775,10 @@ const DeployDetail = ({
         </MetaRow>
       </Stack>
 
-      {/* 実物は Paper outlined（overflow-hidden）の ul。行は min-h-[52px] pl-6 pr-5 で、グリフと文字の間は gap-2.5（10px）、
-          ビルドログは行の下の px-6 pb-5。区切りは #e0e0e0 の 40%。
+      {/* 実物は枠線付きの Paper（overflow-hidden）の ul。行は min-h-[52px] pl-6 pr-5 で、グリフと文字の間は gap-2.5（10px）、
+          ビルドログは行の下の px-6 pb-5。区切りは #e0e0e0 の 40%。枠線は付けない。
           GAP-NEW: Divider に色の指定が無く、行ごとの padding も 4 辺同じ値しか取れない */}
-      <Paper padding="none" outlined>
+      <Paper padding="none" elevation={0}>
         {stagesOf(d).map((stage, i) => (
           <Fragment key={stage.key}>
             {i > 0 && <Divider />}
