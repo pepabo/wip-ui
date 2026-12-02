@@ -170,8 +170,9 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
 
   // Focus state
   .aria-switch[data-focus-visible]:not([data-disabled]) & {
-    outline: 0.25rem solid color-mix(in lch, adapter.get-semantic-color(neutral, 500) 15%, transparent);
-    outline-offset: 0.125rem;
+    // フォーカスリングは inhouse の関数にそろえる
+    outline: adapter.get-focus-ring-outline();
+    outline-offset: adapter.get-focus-ring-outline-offset();
   }
 
   // Hover state
@@ -199,10 +200,6 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
       }
     }
 
-    .aria-switch[data-selected][data-focus-visible]:not([data-disabled]) & {
-      outline-color: color-mix(in lch, get-switch-color(neutral) 15%, transparent);
-    }
-
     .aria-switch[data-pressed][data-selected]:not([data-disabled]) & ._thumb {
       opacity: 0.6;
       box-shadow: 
@@ -222,10 +219,6 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
       }
     }
 
-    .aria-switch[data-selected][data-focus-visible]:not([data-disabled]) & {
-      outline-color: color-mix(in lch, get-switch-color(interactive) 15%, transparent);
-    }
-
     .aria-switch[data-pressed][data-selected]:not([data-disabled]) & ._thumb {
       opacity: 0.6;
       box-shadow: 
@@ -243,10 +236,6 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
       ._thumb {
         background: get-switch-thumb-color(selected);
       }
-    }
-
-    .aria-switch[data-selected][data-focus-visible]:not([data-disabled]) & {
-      outline-color: color-mix(in lch, get-switch-color(negative) 15%, transparent);
     }
 
     .aria-switch[data-pressed][data-selected]:not([data-disabled]) & ._thumb {
