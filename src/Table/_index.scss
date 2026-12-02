@@ -22,8 +22,9 @@
     }
 
     &[data-focus-visible] {
-      outline: 0.125rem solid adapter.get-semantic-color(informative, 500);
-      outline-offset: -0.125rem;
+      // フォーカスリングは inhouse の関数にそろえる。行の中に収めるため内側に出す
+      outline: adapter.get-focus-ring-outline();
+      outline-offset: -1 * adapter.get-focus-ring-size();
     }
   }
 }
