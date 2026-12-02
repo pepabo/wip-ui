@@ -36,7 +36,8 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
 
 @function get-switch-thumb-color($state) {
   @if $state == 'default' {
-    @return adapter.get-primitive-color(gray, 600);
+    // 枠（field border neutral）と同じ系統の 1 段濃い色
+    @return adapter.get-field-border-color(neutral, hover);
   } @else if $state == 'disabled' {
     @return adapter.get-semantic-color(neutral, 400);
   } @else if $state == 'selected' {
@@ -47,10 +48,11 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
 }
 
 @function get-switch-color($color) {
+  // オンの塗りは Button の色にそろえる（Tab の下線と同じ考え方）
   @if $color == 'neutral' {
-    @return adapter.get-semantic-color(neutral, 800);
+    @return adapter.get-button-surface-color($color: neutral);
   } @else if $color == 'interactive' {
-    @return adapter.get-semantic-color(informative, 600);
+    @return adapter.get-button-surface-color($color: interactive);
   } @else if $color == 'negative' {
     @return adapter.get-semantic-color(negative, 600);
   }
