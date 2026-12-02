@@ -41,8 +41,9 @@
   }
 
   &[data-focus-visible]:before {
-    outline: 0.25rem solid color-mix(in lch, adapter.get-semantic-color(neutral, 500) 15%, transparent);
-    outline-offset: 0;
+    // フォーカスリングは inhouse の関数にそろえる
+    outline: adapter.get-focus-ring-outline();
+    outline-offset: adapter.get-focus-ring-outline-offset();
   }
 
   &[data-disabled] {
