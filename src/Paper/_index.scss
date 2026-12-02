@@ -1,4 +1,8 @@
 @use '@pepabo-inhouse/adapter' as adapter;
+@use '@pepabo-inhouse/adapter/mixins' as adapter-mixins;
+
+$breakpoints: (xs, s, m, l, xl, xxl);
+$padding-sizes: (xxs, xs, s, m, l, xl, xxl);
 
 .wip-paper {
   border-radius: adapter.get-radius-size(l);
@@ -33,10 +37,35 @@
   }
 
   &--outlined {
-    border: adapter.get-border-size(m) solid adapter.get-border-color(light, high_emphasis);
+    // 面の輪郭なので、区切りの罫線と同じ low_emphasis にする。high_emphasis だと沈んだ地の上で枠が目立ちすぎる
+    border: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
   }
 
   &--square {
     border-radius: 0;
+  }
+
+  &.-padding-none {
+    padding: 0;
+  }
+
+  @each $size in $padding-sizes {
+    &.-padding-#{$size} {
+      padding: adapter.get-spacing-size($size);
+    }
+  }
+
+  @each $bp in $breakpoints {
+    @include adapter-mixins.mq-boundary(up, $bp) {
+      &.-padding-#{$bp}-none {
+        padding: 0;
+      }
+
+      @each $size in $padding-sizes {
+        &.-padding-#{$bp}-#{$size} {
+          padding: adapter.get-spacing-size($size);
+        }
+      }
+    }
   }
 }
