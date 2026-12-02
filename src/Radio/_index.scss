@@ -26,7 +26,7 @@
     height: adapter.get-radio-child-background-height();
     border-radius: 50%;
     box-shadow: 0 0 0 .0625rem adapter.get-radio-border-color();
-    background-image: radial-gradient(circle closest-side, adapter.get-primitive-color(blue, 800) 98%, transparent);
+    background-image: radial-gradient(circle closest-side, adapter.get-radio-text-color($states: (selected)) 98%, transparent);
     background-repeat: no-repeat;
     background-position: center;
     background-size: 0 0;
@@ -35,19 +35,15 @@
 
   &[data-selected] {
     &:before {
-      box-shadow: 0 0 0 .0625rem adapter.get-primitive-color(blue, 800);
+      box-shadow: 0 0 0 .0625rem adapter.get-radio-border-color($states: (selected));
       background-size: adapter.get-radio-child-foreground-width() adapter.get-radio-child-foreground-height();
     }
   }
 
   &[data-focus-visible]:before {
-    outline: 0.25rem solid color-mix(in lch, adapter.get-semantic-color(neutral, 500) 15%, transparent);
-    outline-offset: 0;
-  }
-
-  &[data-selected][data-focus-visible]:before {
-    outline: 0.25rem solid color-mix(in lch, adapter.get-primitive-color(blue, 500) 15%, transparent);
-    outline-offset: 0;
+    // フォーカスリングは inhouse の関数にそろえる
+    outline: adapter.get-focus-ring-outline();
+    outline-offset: adapter.get-focus-ring-outline-offset();
   }
 
   &[data-disabled] {
