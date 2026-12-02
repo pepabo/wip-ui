@@ -1,6 +1,29 @@
 @use '@pepabo-inhouse/table' as table;
+@use '@pepabo-inhouse/adapter' as adapter;
 @use "@pepabo-inhouse/adapter/functions" as adapter-functions;
 
 .wip-table {
   @include table.style;
+
+  // 見出し行は、ページの地と同じ neutral 50 を敷き、本文より一段小さい太字にして本文と分ける。
+  // 罫線は地との差が小さい neutral 100 にして、見出しの境目を線で主張しない
+  th {
+    @include adapter.text($level: s, $density: dense);
+    background-color: adapter.get-semantic-color(neutral, 50);
+    border-bottom: adapter.get-border-size(m) solid adapter.get-semantic-color(neutral, 100);
+    font-weight: bold;
+
+    &[data-allows-sorting] {
+      cursor: pointer;
+    }
+
+    &[data-allows-sorting][data-hovered] {
+      background-color: adapter.get-semantic-color(neutral, 100);
+    }
+
+    &[data-focus-visible] {
+      outline: 0.125rem solid adapter.get-semantic-color(informative, 500);
+      outline-offset: -0.125rem;
+    }
+  }
 }
