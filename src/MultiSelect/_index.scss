@@ -145,8 +145,10 @@ $panel-padding: adapter.get-spacing-size(xs);
     font-family: inherit;
     outline: none;
 
+    // フォーカスリングは Button などと同じ inhouse の関数にそろえる
     &:focus-visible {
-      box-shadow: inset 0 0 0 0.125rem adapter.get-semantic-color(informative, 500);
+      outline: adapter.get-focus-ring-outline();
+      outline-offset: adapter.get-focus-ring-outline-offset();
     }
 
     // SearchField の標準のクリアボタンは使わないため、ブラウザの × も出さない
@@ -197,7 +199,7 @@ $panel-padding: adapter.get-spacing-size(xs);
     &[data-focused],
     &[data-hovered],
     &[data-pressed] {
-      background: adapter.get-semantic-color(informative, 200);
+      background: adapter.get-background-overlay-color(light, $state: hover);
     }
 
     &[data-disabled] {
