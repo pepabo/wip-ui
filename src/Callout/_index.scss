@@ -15,7 +15,7 @@
 
   &.-color {
     &-informative {
-      background-color: adapter.get-semantic-color(informative, 50);
+      background-color: adapter.get-semantic-color(informative, 100);
       color: adapter.get-semantic-color(informative, 800);
 
       &.-appearance-outline {
