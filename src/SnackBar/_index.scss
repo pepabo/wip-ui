@@ -25,12 +25,12 @@
     box-shadow: adapter.get-elevation-box-shadow(2);
 
     &.-state-positive {
-      background: adapter.get-semantic-color(positive, 50);
+      background: adapter.get-semantic-color(positive, 100);
       color: adapter.get-semantic-color(positive, 800);
     }
     &.-state-negative {
-      background: adapter.get-semantic-color(negative, 200);
-      color: adapter.get-semantic-color(negative, 700);
+      background: adapter.get-semantic-color(negative, 100);
+      color: adapter.get-semantic-color(negative, 800);
     }
     &.-state-notice {
       background: adapter.get-semantic-color(notice, 100);
