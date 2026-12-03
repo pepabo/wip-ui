@@ -13,7 +13,7 @@
   &[data-invalid] {
     & ._select {
       box-shadow: none;
-      border: 1px solid adapter.get-semantic-color(negative, 500);
+      border: 1px solid adapter.get-semantic-color(negative, 600);
     }
   }
 
@@ -63,7 +63,7 @@
 
   & .react-aria-FieldError {
     @include adapter.text($level: xs);
-    color: adapter.get-semantic-color(negative, 500);
+    color: adapter.get-semantic-color(negative, 600);
     display: block;
     margin-top: adapter.get-gap-size($level: xxs);
   }
