@@ -32,24 +32,24 @@
     & ._input {
       &:user-invalid {
         box-shadow: none;
-        border: 1px solid adapter.get-semantic-color(negative, 500);
+        border: 1px solid adapter.get-semantic-color(negative, 600);
       }
 
       &:hover:not(:user-invalid) {
-        // React Aria Default Style
-        box-shadow: inset 0 0 0 0.0625rem #afb3ba;
+        box-shadow: inset 0 0 0 0.0625rem adapter.get-field-border-color(neutral, hover);
       }
 
       &:focus-visible {
-        outline: 0.25rem solid color-mix(in lch, adapter.get-semantic-color(neutral, 500) 15%, transparent);
-        outline-offset: 0;
+        // フォーカスリングは inhouse の関数にそろえる
+        outline: adapter.get-focus-ring-outline();
+        outline-offset: adapter.get-focus-ring-outline-offset();
       }
     }
   }
 
   & .react-aria-FieldError {
     @include adapter.text($level: xs);
-    color: adapter.get-semantic-color(negative, 500);
+    color: adapter.get-semantic-color(negative, 600);
     display: block;
     margin-top: adapter-functions.get-gap-size($level: xxs);
   }
