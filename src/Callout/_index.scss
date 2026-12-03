@@ -20,7 +20,7 @@
 
       &.-appearance-outline {
         background-color: transparent;
-        border: adapter.get-border-size(s) solid adapter.get-semantic-color(informative, 800);
+        border: adapter.get-border-size(m) solid adapter.get-semantic-color(informative, 800);
       }
     }
     &-neutral {
@@ -29,7 +29,7 @@
 
       &.-appearance-outline {
         background-color: transparent;
-        border: adapter.get-border-size(s) solid adapter.get-semantic-color(neutral, 800);
+        border: adapter.get-border-size(m) solid adapter.get-semantic-color(neutral, 800);
       }
     }
     &-negative {
@@ -38,7 +38,7 @@
 
       &.-appearance-outline {
         background-color: transparent;
-        border: adapter.get-border-size(s) solid adapter.get-semantic-color(negative, 800);
+        border: adapter.get-border-size(m) solid adapter.get-semantic-color(negative, 800);
       }
     }
     &-notice {
@@ -47,7 +47,7 @@
 
       &.-appearance-outline {
         background-color: transparent;
-        border: adapter.get-border-size(s) solid adapter.get-semantic-color(notice, 900);
+        border: adapter.get-border-size(m) solid adapter.get-semantic-color(notice, 900);
       }
     }
     &-positive {
@@ -56,7 +56,7 @@
 
       &.-appearance-outline {
         background-color: transparent;
-        border: adapter.get-border-size(s) solid adapter.get-semantic-color(positive, 800);
+        border: adapter.get-border-size(m) solid adapter.get-semantic-color(positive, 800);
       }
     }
   }
