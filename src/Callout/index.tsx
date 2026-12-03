@@ -21,7 +21,9 @@ export interface CalloutProps extends HTMLAttributes<HTMLDivElement> {
 
 const getIcon = (color: CalloutColor) => {
   switch (color) {
+    // 失敗は丸に ×、警告は三角。色だけでなく形でも見分けられるようにする
     case 'negative':
+      return 'cross_on_circle'
     case 'notice':
       return 'exclamation_on_triangle'
     case 'positive':
