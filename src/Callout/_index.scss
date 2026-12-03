@@ -13,12 +13,8 @@ $icon-size: 1.25rem;
   padding: adapter.get-spacing-size(s);
   border-radius: adapter.get-radius-size(m);
   gap: adapter.get-gap-size(s);
-  box-shadow: adapter.get-elevation-box-shadow(1);
-
+  // ページに埋め込む部品なので影は付けない（フラットが原則。影は浮いているものだけ）。
   // outline の枠は border ではなく内側の box-shadow で描き、flat と高さをそろえる
-  &.-appearance-outline {
-    box-shadow: none;
-  }
 
   &.-color {
     &-informative {
