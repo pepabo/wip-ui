@@ -38,8 +38,7 @@
 
       &.-appearance-outline {
         background-color: transparent;
-        color: adapter.get-semantic-color(negative, 600);
-        border: adapter.get-border-size(s) solid adapter.get-semantic-color(negative, 600);
+        border: adapter.get-border-size(s) solid adapter.get-semantic-color(negative, 800);
       }
     }
     &-notice {
