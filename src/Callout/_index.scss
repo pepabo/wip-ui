@@ -1,5 +1,8 @@
 @use '@pepabo-inhouse/adapter' as adapter;
 
+// adapter.text($level: s) の行高
+$line-height: 1.5rem;
+
 .wip-callout {
   @include adapter.text($level: s);
   display: flex;
@@ -61,10 +64,10 @@
     }
   }
 
+  // アイコンと操作は、本文が何行になっても先頭行にそろえる（中央に寄せない）
   &-icon {
-    align-items: center;
-    font-size: adapter.get-font-size(m);
-    padding: adapter.get-spacing-size(xxs) 0;
+    // Icon の m と同じ 24px。本文の行高と同じ高さなので、そのまま先頭行にそろう
+    font-size: $line-height;
   }
 
   &-content {
@@ -72,7 +75,9 @@
   }
 
   &-action {
-    align-self: center;
-    margin-left: auto;
+    // 先頭行と同じ高さの箱の中央に置く。ボタンの余りは上下の余白にはみ出す
+    display: flex;
+    align-items: center;
+    height: $line-height;
   }
 }

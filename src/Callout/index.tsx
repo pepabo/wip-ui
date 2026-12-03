@@ -1,8 +1,8 @@
-import React from 'react'
 import clsx from 'clsx'
 
 import { Icon } from '../Icon'
 
+import type React from 'react'
 import type { HTMLAttributes } from 'react'
 import './_index.scss'
 
@@ -47,13 +47,11 @@ export const Callout = ({
     className
   )
 
-  const actionElement = action ? React.cloneElement(action as React.ReactElement) : null
-
   return (
     <div className={classNames} {...props}>
       <Icon name={getIcon(color)} className="wip-callout-icon" />
       <div className="wip-callout-content">{children}</div>
-      {actionElement}
+      {action && <div className="wip-callout-action">{action}</div>}
     </div>
   )
 }
