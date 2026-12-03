@@ -15,6 +15,7 @@ $icon-size: 1.25rem;
   gap: adapter.get-gap-size(s);
   box-shadow: adapter.get-elevation-box-shadow(1);
 
+  // outline の枠は border ではなく内側の box-shadow で描き、flat と高さをそろえる
   &.-appearance-outline {
     box-shadow: none;
   }
@@ -26,7 +27,7 @@ $icon-size: 1.25rem;
 
       &.-appearance-outline {
         background-color: transparent;
-        border: adapter.get-border-size(m) solid adapter.get-semantic-color(informative, 800);
+        box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-semantic-color(informative, 800);
       }
     }
     &-neutral {
@@ -35,7 +36,7 @@ $icon-size: 1.25rem;
 
       &.-appearance-outline {
         background-color: transparent;
-        border: adapter.get-border-size(m) solid adapter.get-semantic-color(neutral, 800);
+        box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-semantic-color(neutral, 800);
       }
     }
     &-negative {
@@ -44,7 +45,7 @@ $icon-size: 1.25rem;
 
       &.-appearance-outline {
         background-color: transparent;
-        border: adapter.get-border-size(m) solid adapter.get-semantic-color(negative, 800);
+        box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-semantic-color(negative, 800);
       }
     }
     &-notice {
@@ -53,7 +54,7 @@ $icon-size: 1.25rem;
 
       &.-appearance-outline {
         background-color: transparent;
-        border: adapter.get-border-size(m) solid adapter.get-semantic-color(notice, 900);
+        box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-semantic-color(notice, 900);
       }
     }
     &-positive {
@@ -62,7 +63,7 @@ $icon-size: 1.25rem;
 
       &.-appearance-outline {
         background-color: transparent;
-        border: adapter.get-border-size(m) solid adapter.get-semantic-color(positive, 800);
+        box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-semantic-color(positive, 800);
       }
     }
   }
