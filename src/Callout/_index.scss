@@ -1,7 +1,10 @@
+@use 'sass:math';
 @use '@pepabo-inhouse/adapter' as adapter;
 
 // adapter.text($level: s) の行高
 $line-height: 1.5rem;
+// 状態アイコンの大きさ（20px）。Icon の段階（16 / 24 / 32）の間の値
+$icon-size: 1.25rem;
 
 .wip-callout {
   @include adapter.text($level: s);
@@ -66,8 +69,10 @@ $line-height: 1.5rem;
 
   // アイコンと操作は、本文が何行になっても先頭行にそろえる（中央に寄せない）
   &-icon {
-    // Icon の m と同じ 24px。本文の行高と同じ高さなので、そのまま先頭行にそろう
-    font-size: $line-height;
+    // 本文 14px に対して 20px（Primer Banner / Spectrum InlineAlert と同じ）。
+    // 上下の余白で行高と同じ高さにして、先頭行にそろえる
+    font-size: $icon-size;
+    padding: math.div($line-height - $icon-size, 2) 0;
   }
 
   &-content {
