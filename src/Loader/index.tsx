@@ -3,7 +3,7 @@ import clsx from 'clsx'
 import type { HTMLAttributes } from 'react'
 import './_index.scss'
 
-export type LoaderSize = 's' | 'm' | 'l' | 'xl' | 'xxl'
+export type LoaderSize = 's' | 'm' | 'l'
 
 export interface LoaderProps extends HTMLAttributes<HTMLDivElement> {
   /** ローダーのサイズ */
