@@ -271,13 +271,13 @@ const rootColumnStyle: CSSProperties = {
 }
 // アップデートのヘッダーの列割り。本文と同じく「サイドバー 264px ＋ 残り」に分け、残りの列に本文と同じ Container を置く。
 // こうするとパンくずの頭が本文の左端（Container の余白の内側）にそろい、画面幅が変わっても追従する。
-// AppBar の中身（._content）は左右 8px の余白を持つので、その分を打ち消して列を画面の端から数える
+// AppBar の中身（._content）は左右 16px の余白を持つので、その分を打ち消して列を画面の端から数える
 const headerGridStyle: CSSProperties = {
   display: 'grid',
   gridTemplateColumns: '264px minmax(0, 1fr)',
   alignItems: 'center',
-  width: 'calc(100% + 16px)',
-  margin: '0 -8px',
+  width: 'calc(100% + 32px)',
+  margin: '0 -16px',
 }
 // ロゴの列。サイドバーのロゴと同じく左 16px から置く
 const logoCellStyle: CSSProperties = {
