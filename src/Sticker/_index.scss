@@ -19,13 +19,21 @@
     }
   }
 
+  // 文字は 12 / 14 / 16 の 3 段で、隣より 1 段小さい。s は小さい文字の横（高さ 1.25rem）、
+  // m は Table の行（文字 16px）の標準（高さ 1.75rem）、l は h1（xl・行高 2rem）の横（高さ 2rem）
+  // 上下の余白が token にない値のときは、rem で直接書く
   &.-size-s {
-    @include adapter.text($level: xs);
-    padding: adapter.get-spacing-size(xxs) adapter.get-spacing-size(xs);
+    @include adapter.text($level: xs, $density: dense);
+    padding: 0.125rem 0.375rem; // 高さ 1.25rem
   }
 
   &.-size-m {
-    @include adapter.text($level: s);
-    padding: adapter.get-spacing-size(xxs) adapter.get-spacing-size(m);
+    @include adapter.text($level: s, $density: dense);
+    padding: adapter.get-spacing-size(xxs) adapter.get-spacing-size(xs); // 高さ 1.75rem
+  }
+
+  &.-size-l {
+    @include adapter.text($level: m);
+    padding: adapter.get-spacing-size(xxs) adapter.get-spacing-size(s); // 高さ 2rem
   }
 }
