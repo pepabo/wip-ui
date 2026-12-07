@@ -258,9 +258,9 @@ export const withAiGatewaySurface = (surface: AiGatewaySurface) => (Story: () =>
   return <SurfaceContext.Provider value={surface}>{Story()}</SurfaceContext.Provider>
 }
 
-// アップデートの骨組みの罫線。brown 100 = #e2dbda（lolipop）。選択中の項目の地と同じ色。
+// アップデートの骨組みの罫線。仕切りの既定 border mid_emphasis = brown 200 #cfc4c2（lolipop）。Paper の枠や Divider と同じ色。
 // GAP: トークンの罫線（border low_emphasis）が neutral 100 になれば、同じ色をトークンから取れる
-const frameLineBrown = '1px solid #e2dbda'
+const frameLineBrown = '1px solid #cfc4c2'
 
 // アップデートの枠。ヘッダーが上に乗るので、ルートは縦に積む
 const rootColumnStyle: CSSProperties = {
