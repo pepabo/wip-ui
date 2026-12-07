@@ -58,28 +58,29 @@
   outline: none;
 }
 
+// 題と本文はひとまとまりに見せるため近づけ、操作は本文から離す（題→本文 8px、本文→操作 24px）。
+// 題と操作は Web のダイアログの慣例に合わせて左寄せ・右寄せにする（中央は iOS のアラートの形）
 .wip-dialog-header {
-  text-align: center;
   display: flex;
   flex-direction: column;
   gap: adapter.get-gap-size(xs);
-  margin-bottom: adapter.get-spacing-size(l);
+  margin-bottom: adapter.get-spacing-size(xs);
 }
 
 .wip-dialog-title {
-  @include adapter.text($level: xl);
+  @include adapter.text($level: l);
   color: adapter.get-text-color(light, high_emphasis);
   font-weight: bold;
 }
 
 .wip-dialog-description {
-  @include adapter.text($level: m, $density: comfort);
+  @include adapter.text($level: m, $density: normal);
   color: adapter.get-text-color(light, mid_emphasis);
 }
 
 .wip-dialog-footer {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   gap: adapter.get-gap-size(xs);
   margin-top: adapter.get-spacing-size(l);
 }
