@@ -49,7 +49,7 @@
 
 .wip-dialog {
   background: adapter.get-surface-color(light, primary);
-  padding: adapter.get-spacing-size(xl);
+  padding: adapter.get-spacing-size(l);
   border-radius: adapter.get-radius-size(m);
   box-shadow: adapter.get-elevation-box-shadow(3);
   max-height: inherit;
