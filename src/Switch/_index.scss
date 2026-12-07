@@ -2,8 +2,8 @@
 
 // InhouseにSwitchがないので、一時的に各自のスタイルを定義する
 $switch-radius-size: adapter.get-radius-size($level: m) * 4; // 1rem
-// 輪郭は Checkbox / Radio と同じ 1px
-$switch-border-size: adapter.get-border-size($level: m); // 0.0625rem
+// 輪郭の色は Checkbox / Radio と同じ。太さは細い溝が見えるよう 2px のまま
+$switch-border-size: adapter.get-border-size($level: l); // 0.125rem
 
 @function get-switch-width($size) {
   @if $size == 's' {
