@@ -59,10 +59,10 @@
   // 間隔は箱の gap で付け、文字の要素には余白を持たせない（見出しや段落のブラウザ既定の余白も消す）
   display: flex;
   flex-direction: column;
-  gap: adapter.get-gap-size(xxs);
+  gap: adapter.get-gap-size(xs);
 }
 
-// 題と本文はひとまとまりに見せるため近づけ（gap 4px）、操作は本文から離す（footer の上 12px）。
+// 題と本文はひとまとまりに見せるため近づけ（gap 8px）、操作は本文から離す（footer の上 16px）。
 // 題と操作は Web のダイアログの慣例に合わせて左寄せ・右寄せにする（中央は iOS のアラートの形）
 .wip-dialog-header {
   display: flex;
@@ -87,5 +87,5 @@
   display: flex;
   justify-content: flex-end;
   gap: adapter.get-gap-size(xs);
-  margin-top: adapter.get-spacing-size(s);
+  margin-top: adapter.get-spacing-size(m);
 }
