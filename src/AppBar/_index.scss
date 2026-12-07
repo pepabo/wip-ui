@@ -1,10 +1,15 @@
 @use '@pepabo-inhouse/app-bar' as app-bar;
+@use '@pepabo-inhouse/adapter' as adapter;
 
 .wip-app-bar {
   @include app-bar.style;
 
   ._content {
     justify-content: space-between;
+    // inhouse は左右 8px だが、wip-ui は inhouse の ._body（左右 8px）を描かないので端から 8px しかない。
+    // 他のライブラリ（Material / Primer / Carbon）と同じ 16px にする
+    padding-right: adapter.get-spacing-size(m);
+    padding-left: adapter.get-spacing-size(m);
   }
 }
 
