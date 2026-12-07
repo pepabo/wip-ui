@@ -208,7 +208,7 @@ const InSubmitDialog = () => (
         アプリを閉じないようにご注意ください
       </Callout>
       <Stack alignItems="center">
-        <Loader size="xxl" />
+        <Loader size="l" />
       </Stack>
     </Stack>
   </Dialog>
