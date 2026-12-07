@@ -2,7 +2,8 @@
 
 // InhouseにSwitchがないので、一時的に各自のスタイルを定義する
 $switch-radius-size: adapter.get-radius-size($level: m) * 4; // 1rem
-$switch-border-size: adapter.get-border-size($level: l); // 0.125rem
+// 輪郭は Checkbox / Radio と同じ 1px
+$switch-border-size: adapter.get-border-size($level: m); // 0.0625rem
 
 @function get-switch-width($size) {
   @if $size == 's' {
@@ -36,10 +37,10 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
 
 @function get-switch-thumb-color($state) {
   @if $state == 'default' {
-    // 枠（field border neutral）と同じ系統の 1 段濃い色
-    @return adapter.get-field-border-color(neutral, hover);
-  } @else if $state == 'disabled' {
+    // オフのつまみ。枠（neutral 200）より一段濃いブラウンで、オフと分かる程度にとどめる
     @return adapter.get-semantic-color(neutral, 400);
+  } @else if $state == 'disabled' {
+    @return adapter.get-semantic-color(neutral, 300);
   } @else if $state == 'selected' {
     @return adapter.get-primitive-color(white);
   } @else if $state == 'selected-disabled' {
@@ -87,7 +88,8 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
   transition: background-color 200ms, border-color 200ms;
   forced-color-adjust: none;
   background: none;
-  border: $switch-border-size solid adapter.get-field-border-color(neutral, enabled);
+  // 未選択の輪郭は Checkbox / Radio と同じ border mid_emphasis。選択で黒塗りになる関係をそろえる
+  border: $switch-border-size solid adapter.get-border-color(light, mid_emphasis);
 
   // Size variants
   &.-size-s {
@@ -152,7 +154,7 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
   .aria-switch[data-disabled] & {
     opacity: adapter.get-disabled-surface-opacity();
     background: none;
-    border: $switch-border-size solid adapter.get-field-border-color(neutral, disabled);
+    border: $switch-border-size solid adapter.get-border-color(light, mid_emphasis);
 
     ._thumb {
       background: get-switch-thumb-color(disabled);
