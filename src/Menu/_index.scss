@@ -5,7 +5,8 @@
   max-width: 20rem;
   padding: adapter.get-spacing-size(xxs);
   background-color: adapter.get-surface-color(light, primary);
-  border: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
+  // ポップオーバーの枠。どんな地の上にも浮くので、仕切りの既定の mid_emphasis にする（中の区切り線は low のまま）
+  border: adapter.get-border-size(m) solid adapter.get-border-color(light, mid_emphasis);
   border-radius: adapter.get-radius-size(m);
   box-shadow: adapter.get-elevation-box-shadow(2);
   // 画面に収まらないときは、react-aria が付ける max-height の中でスクロールさせる
