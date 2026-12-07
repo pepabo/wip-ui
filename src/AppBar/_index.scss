@@ -13,6 +13,15 @@
   }
 }
 
+// Leading / Trailing は中身（ロゴ・ボタン・パンくず）を縦の中央にそろえる箱。
+// ただの div だとインライン要素の行の余りで中身が下にずれ、バーの高さも伸びるため flex にする
+.wip-app-bar-leading,
+.wip-app-bar-trailing {
+  display: flex;
+  align-items: center;
+  gap: adapter.get-gap-size(xs);
+}
+
 .wip-app-bar-trailing {
   margin-left: auto;
 }
