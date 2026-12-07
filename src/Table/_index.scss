@@ -6,11 +6,11 @@
   @include table.style;
 
   // 見出し行は、ページの地と同じ neutral 50 を敷き、本文より一段小さい太字にして本文と分ける。
-  // 罫線は地との差が小さい neutral 100 にして、見出しの境目を線で主張しない
+  // 見出しの下の罫線は本文の行と同じ仕切りの既定（mid_emphasis）にして、線の濃さを 1 種類にする
   th {
     @include adapter.text($level: s, $density: dense);
     background-color: adapter.get-semantic-color(neutral, 50);
-    border-bottom: adapter.get-border-size(m) solid adapter.get-semantic-color(neutral, 100);
+    border-bottom: adapter.get-border-size(m) solid adapter.get-border-color(light, mid_emphasis);
     font-weight: bold;
 
     &[data-allows-sorting] {
