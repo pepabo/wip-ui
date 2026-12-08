@@ -50,36 +50,42 @@
 .wip-dialog {
   background: adapter.get-surface-color(light, primary);
   padding: adapter.get-spacing-size(l);
-  border-radius: adapter.get-radius-size(m);
+  border-radius: adapter.get-radius-size(l); // 面の段 l
   box-shadow: adapter.get-elevation-box-shadow(3);
   max-height: inherit;
   box-sizing: border-box;
   overflow: auto;
   outline: none;
-}
-
-.wip-dialog-header {
-  text-align: center;
+  // 間隔は箱の gap で付け、文字の要素には余白を持たせない（見出しや段落のブラウザ既定の余白も消す）
   display: flex;
   flex-direction: column;
   gap: adapter.get-gap-size(xs);
-  margin-bottom: adapter.get-spacing-size(l);
+}
+
+// 題と本文はひとまとまりに見せるため近づけ（gap 8px）、操作は本文から離す（footer の上 16px）。
+// 題と操作は Web のダイアログの慣例に合わせて左寄せ・右寄せにする（中央は iOS のアラートの形）
+.wip-dialog-header {
+  display: flex;
+  flex-direction: column;
+  gap: adapter.get-gap-size(xxs);
 }
 
 .wip-dialog-title {
-  @include adapter.text($level: xl);
+  @include adapter.text($level: l, $density: dense);
+  margin: 0;
   color: adapter.get-text-color(light, high_emphasis);
   font-weight: bold;
 }
 
 .wip-dialog-description {
-  @include adapter.text($level: m, $density: comfort);
+  @include adapter.text($level: m, $density: normal);
+  margin: 0;
   color: adapter.get-text-color(light, mid_emphasis);
 }
 
 .wip-dialog-footer {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   gap: adapter.get-gap-size(xs);
-  margin-top: adapter.get-spacing-size(l);
+  margin-top: adapter.get-spacing-size(m);
 }
