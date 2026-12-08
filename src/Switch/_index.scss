@@ -26,13 +26,14 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
   }
 }
 
+// つまみは溝の内側いっぱい（枠 2px ＋ 隙間 1px）。小さいとスイッチ感が弱い
 @function get-switch-thumb-size($size) {
   @if $size == 's' {
-    @return 0.75rem;
+    @return 0.875rem;
   } @else if $size == 'm' {
-    @return 1rem;
+    @return 1.125rem;
   } @else if $size == 'l' {
-    @return 1.25rem;
+    @return 1.375rem;
   }
 }
 
@@ -118,7 +119,7 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
     pointer-events: none;
     top: 50%;
     transform: translateY(-50%);
-    left: 0.25rem;
+    left: 0.0625rem;
     background: get-switch-thumb-color(default);
     transition: transform 200ms ease-in-out, box-shadow 300ms ease-out, opacity 200ms ease-in-out;
   }
