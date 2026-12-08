@@ -39,10 +39,11 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
 
 @function get-switch-thumb-color($state) {
   @if $state == 'default' {
-    // オフのつまみ。枠（neutral 200）より一段濃いブラウンで、オフと分かる程度にとどめる
-    @return adapter.get-semantic-color(neutral, 400);
+    // オフのつまみは枠と同じ色（Fluent と同じ考え方。枠線のあるスイッチはつまみ＝枠色）。濃いとオフなのに主張する
+    @return adapter.get-border-color(light, mid_emphasis);
   } @else if $state == 'disabled' {
-    @return adapter.get-semantic-color(neutral, 300);
+    // disabled は全体の透過で区別する
+    @return adapter.get-border-color(light, mid_emphasis);
   } @else if $state == 'selected' {
     @return adapter.get-surface-color(light, primary);
   } @else if $state == 'selected-disabled' {
