@@ -11,7 +11,7 @@ $icon-size: 1.25rem;
   display: flex;
   align-items: flex-start;
   padding: adapter.get-spacing-size(s);
-  border-radius: adapter.get-radius-size(m);
+  border-radius: adapter.get-radius-size(l); // 面の段 l
   gap: adapter.get-gap-size(s);
   // ページに埋め込む部品なので影は付けない（フラットが原則。影は浮いているものだけ）。
   // outline の枠は border ではなく内側の box-shadow で描き、flat と高さをそろえる
