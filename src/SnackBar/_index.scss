@@ -44,7 +44,8 @@
     .wip-snackbar-content {
       display: flex;
       align-items: center;
-      gap: adapter.get-gap-size(m);
+      // アイコンと文の間は Callout と同じ s（部品の内側の余白）
+      gap: adapter.get-gap-size(s);
 
       .wip-snackbar-icon {
         font-size: adapter.get-font-size(l);
