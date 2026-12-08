@@ -1,8 +1,8 @@
-import React from 'react'
 import clsx from 'clsx'
 
 import { Icon } from '../Icon'
 
+import type React from 'react'
 import type { HTMLAttributes } from 'react'
 import './_index.scss'
 
@@ -21,7 +21,9 @@ export interface CalloutProps extends HTMLAttributes<HTMLDivElement> {
 
 const getIcon = (color: CalloutColor) => {
   switch (color) {
+    // 失敗は丸に ×、警告は三角。色だけでなく形でも見分けられるようにする
     case 'negative':
+      return 'cross_on_circle'
     case 'notice':
       return 'exclamation_on_triangle'
     case 'positive':
@@ -47,13 +49,11 @@ export const Callout = ({
     className
   )
 
-  const actionElement = action ? React.cloneElement(action as React.ReactElement) : null
-
   return (
     <div className={classNames} {...props}>
       <Icon name={getIcon(color)} className="wip-callout-icon" />
       <div className="wip-callout-content">{children}</div>
-      {actionElement}
+      {action && <div className="wip-callout-action">{action}</div>}
     </div>
   )
 }

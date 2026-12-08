@@ -1,26 +1,29 @@
+@use 'sass:math';
 @use '@pepabo-inhouse/adapter' as adapter;
+
+// adapter.text($level: s) の行高
+$line-height: 1.5rem;
+// 状態アイコンの大きさ（20px）。Icon の段階（16 / 24 / 32）の間の値
+$icon-size: 1.25rem;
 
 .wip-callout {
   @include adapter.text($level: s);
   display: flex;
   align-items: flex-start;
   padding: adapter.get-spacing-size(s);
-  border-radius: adapter.get-radius-size(m);
+  border-radius: adapter.get-radius-size(l); // 面の段 l
   gap: adapter.get-gap-size(s);
-  box-shadow: adapter.get-elevation-box-shadow(1);
-
-  &.-appearance-outline {
-    box-shadow: none;
-  }
+  // ページに埋め込む部品なので影は付けない（フラットが原則。影は浮いているものだけ）。
+  // outline の枠は border ではなく内側の box-shadow で描き、flat と高さをそろえる
 
   &.-color {
     &-informative {
-      background-color: adapter.get-semantic-color(informative, 50);
+      background-color: adapter.get-semantic-color(informative, 100);
       color: adapter.get-semantic-color(informative, 800);
 
       &.-appearance-outline {
         background-color: transparent;
-        border: adapter.get-border-size(s) solid adapter.get-semantic-color(informative, 800);
+        box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-semantic-color(informative, 800);
       }
     }
     &-neutral {
@@ -29,7 +32,7 @@
 
       &.-appearance-outline {
         background-color: transparent;
-        border: adapter.get-border-size(s) solid adapter.get-semantic-color(neutral, 800);
+        box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-semantic-color(neutral, 800);
       }
     }
     &-negative {
@@ -38,8 +41,7 @@
 
       &.-appearance-outline {
         background-color: transparent;
-        color: adapter.get-semantic-color(negative, 600);
-        border: adapter.get-border-size(s) solid adapter.get-semantic-color(negative, 600);
+        box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-semantic-color(negative, 800);
       }
     }
     &-notice {
@@ -48,7 +50,7 @@
 
       &.-appearance-outline {
         background-color: transparent;
-        border: adapter.get-border-size(s) solid adapter.get-semantic-color(notice, 900);
+        box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-semantic-color(notice, 900);
       }
     }
     &-positive {
@@ -57,15 +59,17 @@
 
       &.-appearance-outline {
         background-color: transparent;
-        border: adapter.get-border-size(s) solid adapter.get-semantic-color(positive, 800);
+        box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-semantic-color(positive, 800);
       }
     }
   }
 
+  // アイコンと操作は、本文が何行になっても先頭行にそろえる（中央に寄せない）
   &-icon {
-    align-items: center;
-    font-size: adapter.get-font-size(m);
-    padding: adapter.get-spacing-size(xxs) 0;
+    // 本文 14px に対して 20px（Primer Banner / Spectrum InlineAlert と同じ）。
+    // 上下の余白で行高と同じ高さにして、先頭行にそろえる
+    font-size: $icon-size;
+    padding: math.div($line-height - $icon-size, 2) 0;
   }
 
   &-content {
@@ -73,7 +77,9 @@
   }
 
   &-action {
-    align-self: center;
-    margin-left: auto;
+    // 先頭行と同じ高さの箱の中央に置く。ボタンの余りは上下の余白にはみ出す
+    display: flex;
+    align-items: center;
+    height: $line-height;
   }
 }

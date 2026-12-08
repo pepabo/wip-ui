@@ -68,7 +68,7 @@ export const Action: Story = {
       <Callout
         color="negative"
         action={
-          <Button appearance="outlined" color="negative">
+          <Button appearance="transparent" color="negative" size="s">
             再試行
           </Button>
         }
