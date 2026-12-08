@@ -20,4 +20,11 @@
 .wip-checkbox {
   @include checkbox.style;
   @include flavor.icon-font('../icon/dist');
+
+  // 20px の箱に部品の段（8px）は丸すぎるので、4px を直書きする。
+  // inhouse の mixin が状態ごとに radius を書いているので !important で上書きする
+  &,
+  &::before {
+    border-radius: 0.25rem !important;
+  }
 }
