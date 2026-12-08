@@ -4,7 +4,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: adapter.get-gap-size(m);
+  // 輪と文の間は、部品の中のアイコンと文字の間と同じ xs
+  gap: adapter.get-gap-size(xs);
 
   &__spinner {
     border-radius: 50%;
