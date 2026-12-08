@@ -72,6 +72,8 @@
     background-color: adapter.get-primitive-color(white);
     border: 1px solid adapter.get-field-border-color(neutral, enabled);
     border-radius: adapter.get-radius-size(m); // figma上で6pxになってるの確認
+    // 重なる UI の影。Menu / Tooltip / SnackBar と同じ 2
+    box-shadow: adapter.get-elevation-box-shadow(2);
     min-width: var(--trigger-width);
 
     @each $size in (s, m, l) {
