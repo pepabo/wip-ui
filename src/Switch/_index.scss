@@ -5,13 +5,14 @@ $switch-radius-size: adapter.get-radius-size($level: m) * 4; // 1rem
 // 輪郭の色は Checkbox / Radio と同じ。太さは細い溝が見えるよう 2px のまま
 $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
 
+// 溝は高さの 2 倍（Carbon / Primer / Fluent と同じ比）。短いと つまみの移動が見えずスイッチ感が弱い
 @function get-switch-width($size) {
   @if $size == 's' {
-    @return 2rem;
-  } @else if $size == 'm' {
     @return 2.5rem;
-  } @else if $size == 'l' {
+  } @else if $size == 'm' {
     @return 3rem;
+  } @else if $size == 'l' {
+    @return 3.5rem;
   }
 }
 
@@ -139,15 +140,15 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
 
   // Selected state - thumb position
   .aria-switch[data-selected] &.-size-s ._thumb {
-    transform: translate(0.75rem, -50%);
+    transform: translate(1.25rem, -50%);
   }
 
   .aria-switch[data-selected] &.-size-m ._thumb {
-    transform: translate(1rem, -50%);
+    transform: translate(1.5rem, -50%);
   }
 
   .aria-switch[data-selected] &.-size-l ._thumb {
-    transform: translate(1.25rem, -50%);
+    transform: translate(1.75rem, -50%);
   }
 
   // Disabled state
