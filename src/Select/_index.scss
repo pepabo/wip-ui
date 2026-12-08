@@ -69,7 +69,7 @@
   }
 
   &-popover {
-    background-color: adapter.get-primitive-color(white);
+    background-color: adapter.get-surface-color(light, primary);
     border: 1px solid adapter.get-field-border-color(neutral, enabled);
     border-radius: adapter.get-radius-size(m); // figma上で6pxになってるの確認
     // 重なる UI の影。Menu / Tooltip / SnackBar と同じ 2
