@@ -4,7 +4,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: adapter.get-gap-size(m);
+  // 輪と文の間は、部品の中のアイコンと文字の間と同じ xs
+  gap: adapter.get-gap-size(xs);
 
   &__spinner {
     border-radius: 50%;
@@ -14,6 +15,8 @@
     opacity: 0.7;
   }
 
+  // 大きさは 3 段。s と m は Icon の s / m と同じ径で、文字の横や区画の中に置く。
+  // l はページ全体や空の領域の中央に置く大きさで、線も一段太くする
   &.-size-s &__spinner {
     width: 1rem;
     height: 1rem;
@@ -25,19 +28,8 @@
   }
 
   &.-size-l &__spinner {
-    width: 2rem;
-    height: 2rem;
-  }
-
-  &.-size-xl &__spinner {
     width: 3rem;
     height: 3rem;
-    border-width: adapter.get-border-size(l);
-  }
-
-  &.-size-xxl &__spinner {
-    width: 5rem;
-    height: 5rem;
     border-width: adapter.get-border-size(l);
   }
 
@@ -51,17 +43,12 @@
     font-size: adapter.get-font-size(s);
   }
 
-  &.-size-m &__message,
-  &.-size-l &__message {
+  &.-size-m &__message {
     font-size: adapter.get-font-size(m);
   }
 
-  &.-size-xl &__message {
+  &.-size-l &__message {
     font-size: adapter.get-font-size(l);
-  }
-
-  &.-size-xxl &__message {
-    font-size: adapter.get-font-size(xl);
   }
 }
 
