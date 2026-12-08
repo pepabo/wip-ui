@@ -42,7 +42,7 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
   } @else if $state == 'disabled' {
     @return adapter.get-semantic-color(neutral, 300);
   } @else if $state == 'selected' {
-    @return adapter.get-primitive-color(white);
+    @return adapter.get-surface-color(light, primary);
   } @else if $state == 'selected-disabled' {
     @return adapter.get-semantic-color(neutral, 400);
   }
