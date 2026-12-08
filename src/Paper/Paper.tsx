@@ -19,7 +19,8 @@ export interface PaperProps extends ComponentProps<'div'> {
 }
 
 export function Paper({
-  elevation = 1,
+  // 既定は影なし。フラットが原則で、浮かせたいときだけ elevation を渡す
+  elevation = 0,
   outlined = false,
   square = false,
   padding = 'l',
