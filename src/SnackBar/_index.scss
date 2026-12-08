@@ -21,16 +21,16 @@
     pointer-events: auto;
     gap: adapter.get-gap-size(m);
     padding: adapter.get-spacing-size(m);
-    border-radius: adapter.get-radius-size(m);
+    border-radius: adapter.get-radius-size(l); // 面の段 l
     box-shadow: adapter.get-elevation-box-shadow(2);
 
     &.-state-positive {
-      background: adapter.get-semantic-color(positive, 50);
+      background: adapter.get-semantic-color(positive, 100);
       color: adapter.get-semantic-color(positive, 800);
     }
     &.-state-negative {
-      background: adapter.get-semantic-color(negative, 200);
-      color: adapter.get-semantic-color(negative, 700);
+      background: adapter.get-semantic-color(negative, 100);
+      color: adapter.get-semantic-color(negative, 800);
     }
     &.-state-notice {
       background: adapter.get-semantic-color(notice, 100);
@@ -44,10 +44,12 @@
     .wip-snackbar-content {
       display: flex;
       align-items: center;
-      gap: adapter.get-gap-size(m);
+      // アイコンと文の間は Callout と同じ s（部品の内側の余白）
+      gap: adapter.get-gap-size(s);
 
       .wip-snackbar-icon {
-        font-size: adapter.get-font-size(l);
+        // 状態アイコンは Callout と同じ 20px（文字 14px の横。Icon の段 16 / 24 の間の値）
+        font-size: 1.25rem;
       }
     }
 
