@@ -26,7 +26,7 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
   }
 }
 
-// つまみは溝の内側いっぱい（枠 2px ＋ 隙間 1px）。小さいとスイッチ感が弱い
+// つまみは上下の隙間 1px まで大きく（左右は 4px のまま）。小さいとスイッチ感が弱い
 @function get-switch-thumb-size($size) {
   @if $size == 's' {
     @return 0.875rem;
@@ -119,7 +119,7 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
     pointer-events: none;
     top: 50%;
     transform: translateY(-50%);
-    left: 0.0625rem;
+    left: 0.25rem;
     background: get-switch-thumb-color(default);
     transition: transform 200ms ease-in-out, box-shadow 300ms ease-out, opacity 200ms ease-in-out;
   }
@@ -141,15 +141,15 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
 
   // Selected state - thumb position
   .aria-switch[data-selected] &.-size-s ._thumb {
-    transform: translate(1.25rem, -50%);
+    transform: translate(0.875rem, -50%);
   }
 
   .aria-switch[data-selected] &.-size-m ._thumb {
-    transform: translate(1.5rem, -50%);
+    transform: translate(1.125rem, -50%);
   }
 
   .aria-switch[data-selected] &.-size-l ._thumb {
-    transform: translate(1.75rem, -50%);
+    transform: translate(1.375rem, -50%);
   }
 
   // Disabled state
