@@ -16,8 +16,8 @@ $track-padding: adapter.get-border-size(l); // 0.125rem
   padding: $track-padding;
   vertical-align: middle;
   background-color: adapter.get-surface-color(light);
-  // 枠は Checkbox・Radio と同じ濃さ。入力欄の枠（TextField）より薄くし、Button の並びに見せない
-  box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-border-color(light, mid_emphasis);
+  // 枠は仕切りの既定（low_emphasis）。入力欄の枠（TextField）より薄くし、Button の並びに見せない
+  box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-border-color(light, low_emphasis);
   border-radius: adapter.get-radius-size(m);
 
   &.-width-full {
