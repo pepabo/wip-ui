@@ -18,12 +18,22 @@
     white-space: nowrap;
   }
 
+  // 行の罫線は inhouse の mixin だと mid_emphasis。仕切りの既定の low_emphasis に落とす
+  td {
+    border-bottom-color: adapter.get-border-color(light, low_emphasis);
+  }
+
+  // Paper（padding none）に載せる前提なので、最終行の線は引かない。面の枠と二重にならないようにする
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
   // 見出し行は、ページの地と同じ neutral 50 を敷き、本文より一段小さい太字にして本文と分ける。
-  // 見出しの下の罫線は本文の行と同じ仕切りの既定（mid_emphasis）にして、線の濃さを 1 種類にする
+  // 見出しの下の罫線は本文の行と同じ仕切りの既定（low_emphasis）にして、線の濃さを 1 種類にする
   th {
     @include adapter.text($level: s, $density: dense);
     background-color: adapter.get-semantic-color(neutral, 50);
-    border-bottom: adapter.get-border-size(m) solid adapter.get-border-color(light, mid_emphasis);
+    border-bottom: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
     font-weight: bold;
 
     &[data-allows-sorting] {
