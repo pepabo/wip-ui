@@ -1,6 +1,30 @@
 @use '@pepabo-inhouse/table' as table;
+@use '@pepabo-inhouse/adapter' as adapter;
 @use "@pepabo-inhouse/adapter/functions" as adapter-functions;
 
 .wip-table {
   @include table.style;
+
+  // 見出し行は、ページの地と同じ neutral 50 を敷き、本文より一段小さい太字にして本文と分ける。
+  // 見出しの下の罫線は本文の行と同じ仕切りの既定（mid_emphasis）にして、線の濃さを 1 種類にする
+  th {
+    @include adapter.text($level: s, $density: dense);
+    background-color: adapter.get-semantic-color(neutral, 50);
+    border-bottom: adapter.get-border-size(m) solid adapter.get-border-color(light, mid_emphasis);
+    font-weight: bold;
+
+    &[data-allows-sorting] {
+      cursor: pointer;
+    }
+
+    &[data-allows-sorting][data-hovered] {
+      background-color: adapter.get-semantic-color(neutral, 100);
+    }
+
+    &[data-focus-visible] {
+      // フォーカスリングは inhouse の関数にそろえる。行の中に収めるため内側に出す
+      outline: adapter.get-focus-ring-outline();
+      outline-offset: -1 * adapter.get-focus-ring-size();
+    }
+  }
 }
