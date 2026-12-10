@@ -1,13 +1,13 @@
 @use '@pepabo-inhouse/adapter' as adapter;
 
 .wip-divider {
-  // 仕切りの既定の線（mid_emphasis）。high_emphasis は線には使わない
+  // 仕切りの既定の線（low_emphasis）。地（well）の上では使わず余白で分ける。high_emphasis は線には使わない
   border: none;
   margin: 0;
 
   &.-orientation-horizontal {
     width: 100%;
-    border-bottom: adapter.get-border-size(m) solid adapter.get-border-color(light, mid_emphasis);
+    border-bottom: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
 
     &.-variant-fullWidth {
       margin-left: 0;
@@ -27,7 +27,7 @@
   &.-orientation-vertical {
     width: auto;
     height: 100%;
-    border-left: adapter.get-border-size(m) solid adapter.get-border-color(light, mid_emphasis);
+    border-left: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
     display: inline-block;
 
     &.-variant-fullWidth {
