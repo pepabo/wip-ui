@@ -27,7 +27,7 @@ import { Paper, Typography } from 'wip-ui'
 ### 区切り方
 
 - [should] 同じ画面の中では、まとまりの区切り方（影、線、背景色）をそろえる
-- [should] 影で区切る場合は elevation、線で区切る場合は outlined、背景色だけで区切る場合は elevation={0} を使う
+- [should] 既定は線で区切る。影で区切る場合は elevation、背景色だけで区切る場合は outlined={false} を使う
 
 ### 影の強さ
 

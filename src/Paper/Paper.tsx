@@ -10,7 +10,7 @@ export type PaperPadding = 'none' | 'xxs' | 'xs' | 's' | 'm' | 'l' | 'xl' | 'xxl
 export interface PaperProps extends ComponentProps<'div'> {
   /** 影の強さ（0-6）。値が大きいほど浮き上がって見える */
   elevation?: 0 | 1 | 2 | 3 | 4 | 5 | 6
-  /** trueにするとボーダー表示になり影が無効化される */
+  /** trueにするとボーダー表示になり影が無効化される。elevation が 0 のときの既定は true */
   outlined?: boolean
   /** trueにすると角丸を無効化する */
   square?: boolean
@@ -19,9 +19,9 @@ export interface PaperProps extends ComponentProps<'div'> {
 }
 
 export function Paper({
-  // 既定は影なし。フラットが原則で、浮かせたいときだけ elevation を渡す
+  // 既定は影なしの線あり。フラットが原則で、浮かせたいときだけ elevation を渡す（渡すと線は消える）
   elevation = 0,
-  outlined = false,
+  outlined = elevation === 0,
   square = false,
   padding = 'l',
   className,
