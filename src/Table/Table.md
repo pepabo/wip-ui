@@ -59,7 +59,6 @@ import { Cell, Column, Row, Table, TableBody, TableHeader } from 'wip-ui'
 ### レイアウト
 
 - 見出し行は、ページの地と同じ色（neutral 50）を敷き、本文より一段小さい太字にして本文と分ける。並び替えできる列は hover で一段濃くなる
-- [should] Paper に載せるときは padding を none にする。最終行の線は引かないので、面の枠と二重にならない
 - [should] 画面幅が広い場合は、Container などで Table の外側の最大幅を制限する。Table を極端に横に広げると読みにくくなる
 
 ## アクセシビリティ
