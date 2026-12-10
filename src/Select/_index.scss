@@ -13,7 +13,7 @@
   &[data-invalid] {
     & ._select {
       box-shadow: none;
-      border: 1px solid adapter.get-semantic-color(negative, 500);
+      border: 1px solid adapter.get-semantic-color(negative, 600);
     }
   }
 
@@ -37,8 +37,9 @@
 
   & ._select {
     &:focus-visible {
-      outline: 0.25rem solid color-mix(in lch, adapter.get-semantic-color(neutral, 500) 15%, transparent);
-      outline-offset: 0;
+      // フォーカスリングは inhouse の関数にそろえる
+      outline: adapter.get-focus-ring-outline();
+      outline-offset: adapter.get-focus-ring-outline-offset();
     }
   }
 
@@ -62,15 +63,18 @@
 
   & .react-aria-FieldError {
     @include adapter.text($level: xs);
-    color: adapter.get-semantic-color(negative, 500);
+    color: adapter.get-semantic-color(negative, 600);
     display: block;
     margin-top: adapter.get-gap-size($level: xxs);
   }
 
   &-popover {
-    background-color: adapter.get-primitive-color(white);
-    border: 1px solid adapter.get-field-border-color(neutral, enabled);
-    border-radius: adapter.get-radius-size(m); // figma上で6pxになってるの確認
+    background-color: adapter.get-surface-color(light, primary);
+    // 浮いた面の枠。入力欄の枠ではなく、Menu の popover と同じ面の中の線（low_emphasis）。浮きは影で見せる
+    border: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
+    border-radius: adapter.get-radius-size(l); // 面の段 l
+    // 重なる UI の影。Menu / Tooltip / SnackBar と同じ 2
+    box-shadow: adapter.get-elevation-box-shadow(2);
     min-width: var(--trigger-width);
 
     @each $size in (s, m, l) {
@@ -98,13 +102,14 @@
         outline: none;
       }
 
+      // Menu / List と同じく、選択中とフォーカス中の地は inhouse の overlay で重ねる
       &[data-selected] {
-        background: adapter.get-semantic-color(neutral, 100);
+        background: adapter.get-background-overlay-color(light, $state: selected);
       }
 
       &[data-focused],
       &[data-pressed] {
-        background: adapter.get-semantic-color(informative, 200);
+        background: adapter.get-background-overlay-color(light, $state: hover);
         outline: none;
       }
     }
