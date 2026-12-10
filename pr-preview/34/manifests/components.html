@@ -582,7 +582,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-docgen-typescript</code>. Generation took <strong>1.4s</strong>.
+              Using <code>react-docgen-typescript</code>. Generation took <strong>1.5s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -643,9 +643,9 @@
 elevation?: 0 | 1 | 2 | 3 | 4 | 5 | 6 = 0
 
 /**
- * trueにするとボーダー表示になり影が無効化される
+ * trueにするとボーダー表示になり影が無効化される。elevation が 0 のときの既定は true
  */
-outlined?: boolean = false
+outlined?: boolean = elevation === 0
 
 /**
  * 面の内側の余白。レスポンシブ対応
@@ -678,7 +678,7 @@ square?: boolean = false</code></pre>
               </div>
               
               
-              <pre><code>const Playground = () =&gt; &lt;Paper elevation={1} outlined={false} square={false} padding=&quot;l&quot;&gt;Paper&lt;/Paper&gt;;</code></pre>
+              <pre><code>const Playground = () =&gt; &lt;Paper elevation={0} outlined square={false} padding=&quot;l&quot;&gt;Paper&lt;/Paper&gt;;</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
