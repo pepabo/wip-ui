@@ -26,7 +26,7 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
   }
 }
 
-// つまみは上下の隙間 1px まで大きく（左右は 4px のまま）。小さいとスイッチ感が弱い
+// つまみは溝の内側から全周 3px（枠 2px ＋ 1px。Carbon と同じ間合い）。小さいとスイッチ感が弱い
 @function get-switch-thumb-size($size) {
   @if $size == 's' {
     @return 0.875rem;
@@ -38,16 +38,16 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
 }
 
 @function get-switch-thumb-color($state) {
+  // つまみはどの状態でも白（surface primary）。溝の塗りでオン／オフを見せる（Carbon / iOS と同じ型）
   @if $state == 'default' {
-    // オフのつまみは枠と同じ色（Fluent と同じ考え方。枠線のあるスイッチはつまみ＝枠色）。濃いとオフなのに主張する
-    @return adapter.get-border-color(light, mid_emphasis);
+    @return adapter.get-surface-color(light, primary);
   } @else if $state == 'disabled' {
     // disabled は全体の透過で区別する
-    @return adapter.get-border-color(light, mid_emphasis);
+    @return adapter.get-surface-color(light, primary);
   } @else if $state == 'selected' {
     @return adapter.get-surface-color(light, primary);
   } @else if $state == 'selected-disabled' {
-    @return adapter.get-semantic-color(neutral, 400);
+    @return adapter.get-surface-color(light, primary);
   }
 }
 
@@ -90,9 +90,10 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
   flex-shrink: 0;
   transition: background-color 200ms, border-color 200ms;
   forced-color-adjust: none;
-  background: none;
-  // 未選択の輪郭は Checkbox / Radio と同じ border mid_emphasis。選択で黒塗りになる関係をそろえる
-  border: $switch-border-size solid adapter.get-border-color(light, mid_emphasis);
+  // オフの溝は neutral 200 で塗る（Checkbox / Radio の枠と同じ色。50 / 100 だと白いつまみや well の上で消える）。
+  // 枠も同じ色にして、つまみの間合いだけを枠の太さで作る。選択で黒塗りになる
+  background: adapter.get-semantic-color(neutral, 200);
+  border: $switch-border-size solid adapter.get-semantic-color(neutral, 200);
 
   // Size variants
   &.-size-s {
@@ -120,7 +121,7 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
     pointer-events: none;
     top: 50%;
     transform: translateY(-50%);
-    left: 0.25rem;
+    left: 0.0625rem;
     background: get-switch-thumb-color(default);
     transition: transform 200ms ease-in-out, box-shadow 300ms ease-out, opacity 200ms ease-in-out;
   }
@@ -140,24 +141,24 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
     height: get-switch-thumb-size(l);
   }
 
-  // Selected state - thumb position（content-box なので内側の幅 = width。右の隙間も 4px になる距離）
+  // Selected state - thumb position（content-box なので内側の幅 = width。右も 1px 残る距離）
   .aria-switch[data-selected] &.-size-s ._thumb {
-    transform: translate(1.125rem, -50%);
+    transform: translate(1.5rem, -50%);
   }
 
   .aria-switch[data-selected] &.-size-m ._thumb {
-    transform: translate(1.375rem, -50%);
+    transform: translate(1.75rem, -50%);
   }
 
   .aria-switch[data-selected] &.-size-l ._thumb {
-    transform: translate(1.625rem, -50%);
+    transform: translate(2rem, -50%);
   }
 
   // Disabled state
   .aria-switch[data-disabled] & {
     opacity: adapter.get-disabled-surface-opacity();
-    background: none;
-    border: $switch-border-size solid adapter.get-border-color(light, mid_emphasis);
+    background: adapter.get-semantic-color(neutral, 200);
+    border: $switch-border-size solid adapter.get-semantic-color(neutral, 200);
 
     ._thumb {
       background: get-switch-thumb-color(disabled);
