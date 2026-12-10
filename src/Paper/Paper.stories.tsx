@@ -34,8 +34,8 @@ type Story = StoryObj<typeof meta>
 export const Playground: Story = {
   args: {
     children: 'Paper',
-    elevation: 1,
-    outlined: false,
+    elevation: 0,
+    outlined: true,
     square: false,
     padding: 'l',
   },
