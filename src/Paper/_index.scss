@@ -37,8 +37,8 @@ $padding-sizes: (xxs, xs, s, m, l, xl, xxl);
   }
 
   &--outlined {
-    // 面の輪郭。沈んだ地（well）の上に置くので、仕切りの既定の mid_emphasis にする。low だと地との差が小さく見えない
-    border: adapter.get-border-size(m) solid adapter.get-border-color(light, mid_emphasis);
+    // 面の輪郭は low_emphasis。縁取りが目立たない方がよく、well の上でも面の白さで区切りは分かる
+    border: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
   }
 
   &--square {
