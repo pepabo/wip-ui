@@ -4,11 +4,17 @@
 .wip-tab {
   @include tab.style;
 
+  // 一覧の下の罫線は inhouse だと border high_emphasis で濃い。仕切りの既定（mid_emphasis）にそろえる
+  & ._list {
+    box-shadow: inset 0 (-1 * adapter-functions.get-border-size(m)) 0 0 adapter-functions.get-border-color(light, mid_emphasis);
+  }
+
   & ._item {
     &.--activated {
       &::after {
-        // TODO: TabのColorをpackage側に追加する
-        background: adapter-functions.get-button-surface-color($color: interactive);
+        // inhouse の下線は border high_emphasis で薄い。選択中の塗りは
+        // Checkbox / Radio と同じく button.neutral にそろえる
+        background: adapter-functions.get-button-surface-color($color: neutral);
       }
     }
   }
