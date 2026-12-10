@@ -26,14 +26,14 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
   }
 }
 
-// つまみは溝の内側から全周 3px（枠 2px ＋ 1px。Carbon と同じ間合い）。小さいとスイッチ感が弱い
+// つまみは溝の端から全周 3px（枠 2px ＋ 1px。Carbon と同じ間合い）。高さの約 8 割。小さいとスイッチ感が弱い
 @function get-switch-thumb-size($size) {
   @if $size == 's' {
-    @return 0.875rem;
-  } @else if $size == 'm' {
     @return 1.125rem;
-  } @else if $size == 'l' {
+  } @else if $size == 'm' {
     @return 1.375rem;
+  } @else if $size == 'l' {
+    @return 1.625rem;
   }
 }
 
@@ -143,15 +143,15 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
 
   // Selected state - thumb position（content-box なので内側の幅 = width。右も 1px 残る距離）
   .aria-switch[data-selected] &.-size-s ._thumb {
-    transform: translate(1.5rem, -50%);
+    transform: translate(1.25rem, -50%);
   }
 
   .aria-switch[data-selected] &.-size-m ._thumb {
-    transform: translate(1.75rem, -50%);
+    transform: translate(1.5rem, -50%);
   }
 
   .aria-switch[data-selected] &.-size-l ._thumb {
-    transform: translate(2rem, -50%);
+    transform: translate(1.75rem, -50%);
   }
 
   // Disabled state
