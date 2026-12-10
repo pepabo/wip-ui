@@ -5,8 +5,8 @@
   max-width: 20rem;
   padding: adapter.get-spacing-size(xxs);
   background-color: adapter.get-surface-color(light, primary);
-  // ポップオーバーの枠。どんな地の上にも浮くので、仕切りの既定の mid_emphasis にする（中の区切り線は low のまま）
-  border: adapter.get-border-size(m) solid adapter.get-border-color(light, mid_emphasis);
+  // ポップオーバーの枠は low_emphasis（Paper の枠と同じ）。浮いていることは影で見せ、縁取りは目立たせない
+  border: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
   border-radius: adapter.get-radius-size(l); // 面の段 l（項目は部品の段 m のまま）
   box-shadow: adapter.get-elevation-box-shadow(2);
   // 画面に収まらないときは、react-aria が付ける max-height の中でスクロールさせる
