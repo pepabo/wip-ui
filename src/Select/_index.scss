@@ -70,7 +70,8 @@
 
   &-popover {
     background-color: adapter.get-surface-color(light, primary);
-    border: 1px solid adapter.get-field-border-color(neutral, enabled);
+    // 浮いた面の枠。入力欄の枠ではなく、Menu の popover と同じ面の中の線（low_emphasis）。浮きは影で見せる
+    border: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
     border-radius: adapter.get-radius-size(l); // 面の段 l
     // 重なる UI の影。Menu / Tooltip / SnackBar と同じ 2
     box-shadow: adapter.get-elevation-box-shadow(2);
