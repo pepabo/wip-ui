@@ -49,6 +49,16 @@
   }
 
   // アイコンの大きさが違っても、ラベルの開始位置がそろうように幅を固定する
+  ._shortcut {
+    flex-shrink: 0;
+    @include adapter.text($level: s, $density: dense);
+    color: adapter.get-text-color(light, mid_emphasis);
+
+    kbd {
+      font-family: inherit;
+    }
+  }
+
   ._leading,
   ._trailing {
     display: inline-flex;

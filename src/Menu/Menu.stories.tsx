@@ -1,7 +1,7 @@
 import { Button } from '../Button'
 import { Grid, GridItem } from '../Grid'
 import { Icon } from '../Icon'
-import { Menu, MenuDivider, MenuItem, MenuSection, MenuTrigger } from './index'
+import { Keyboard, Menu, MenuDivider, MenuItem, MenuSection, MenuTrigger } from './index'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -119,10 +119,28 @@ export const ItemTrailing: Story = {
     <MenuTrigger>
       <Button appearance="outlined">ファイルの操作</Button>
       <Menu>
-        <MenuItem trailing="⌘E">編集</MenuItem>
-        <MenuItem trailing="⌘D">複製</MenuItem>
         <MenuItem href="#" trailing={<Icon name="launch" />}>
           ヘルプを開く
+        </MenuItem>
+        <MenuItem href="#" trailing={<Icon name="launch" />}>
+          ドキュメントを開く
+        </MenuItem>
+      </Menu>
+    </MenuTrigger>
+  ),
+}
+
+export const ItemKeyboard: Story = {
+  name: 'Keyboard',
+  render: () => (
+    <MenuTrigger>
+      <Button appearance="outlined">ファイルの操作</Button>
+      <Menu>
+        <MenuItem>
+          編集<Keyboard>⌘E</Keyboard>
+        </MenuItem>
+        <MenuItem>
+          複製<Keyboard>⌘D</Keyboard>
         </MenuItem>
       </Menu>
     </MenuTrigger>

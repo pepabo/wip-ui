@@ -32,6 +32,7 @@ import { Button, Menu, MenuItem, MenuTrigger } from 'wip-ui'
 | MenuItem | 1つの操作 |
 | MenuSection | 見出しを付けた、操作のまとまり |
 | MenuDivider | 見出しを付けずに、操作のまとまりを区切る線 |
+| Keyboard | 項目のキーボードショートカット。MenuItem の中に置くと末尾に表示され、読み上げにも含まれる |
 
 ## 使う場面
 
@@ -79,6 +80,7 @@ import { Button, Menu, MenuItem, MenuTrigger } from 'wip-ui'
 
 - [should] 開くボタンは、wip-ui の Button を MenuTrigger の最初の子に置く。押したときの開閉は、MenuTrigger が自動で行う
 - [should] 項目を選んだときの処理は、MenuItem の onAction か、Menu の onAction（項目の id を受け取る）に書く
+- [should] キーボードショートカットは trailing ではなく Keyboard で置く。trailing は読み上げから隠されるため
 - [should] ページ遷移する項目は、MenuItem に href を指定する
 - [should] Next.js などのルーターでページを移動する場合は、react-aria-components の RouterProvider でアプリを囲む。囲まない場合は、ページ全体が読み込み直される
 - [should] 表示する位置は placement で指定する。右側にある開くボタンは "bottom end"、下に開くとほかの内容を隠す場合は "top start" / "top end" にする
