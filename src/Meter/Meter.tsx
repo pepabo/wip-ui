@@ -37,7 +37,6 @@ export const Meter = ({
   ...props
 }: MeterProps) => {
   const descriptionId = useId()
-  // 使う側が渡した説明と description の両方を、読み上げの説明として結び付ける
   const describedby =
     [ariaDescribedby, description ? descriptionId : undefined].filter(Boolean).join(' ') ||
     undefined
@@ -50,12 +49,10 @@ export const Meter = ({
     >
       {({ percentage, valueText }) => (
         <>
-          {/* label があるときだけ名前と値の文字を出す */}
           {label && (
             <div className="_header">
               <AriaLabel className="_label">{label}</AriaLabel>
               <span className="_value">
-                {/* 色だけに頼らないよう、注意と危険のときはアイコンも出す */}
                 {color !== 'neutral' && (
                   <Icon name="exclamation_on_triangle" className="_icon" aria-hidden="true" />
                 )}
