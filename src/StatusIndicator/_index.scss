@@ -15,7 +15,7 @@
     height: adapter.get-sizing-scale-size(12);
     border: adapter.get-border-size(m) solid transparent;
     border-radius: 50%;
-    background-color: adapter.get-semantic-color(neutral, 500);
+    background-color: adapter.get-semantic-color(neutral, 800);
     background-clip: padding-box;
 
     // 強制カラーモードでは塗りが消えるので、文字色の輪郭と塗りで印を残す
@@ -31,7 +31,7 @@
     box-sizing: border-box;
     width: adapter.get-sizing-scale-size(12);
     height: adapter.get-sizing-scale-size(12);
-    border: adapter.get-border-size(l) solid adapter.get-semantic-color(neutral, 500);
+    border: adapter.get-border-size(l) solid adapter.get-semantic-color(neutral, 800);
     border-top-color: transparent;
     border-radius: 50%;
     animation: wip-status-indicator-spin 1s linear infinite;
@@ -55,11 +55,11 @@
   @each $color in (informative, positive, negative, notice) {
     &.-color-#{$color} {
       ._dot {
-        background-color: adapter.get-semantic-color($color, 600);
+        background-color: adapter.get-semantic-color($color, 800);
       }
 
       ._spinner {
-        border-color: adapter.get-semantic-color($color, 600);
+        border-color: adapter.get-semantic-color($color, 800);
         border-top-color: transparent;
       }
     }
