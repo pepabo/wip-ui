@@ -21,12 +21,15 @@ import './_index.scss'
 
 type TableAlign = 'start' | 'center' | 'end'
 
-interface Props extends AriaTableProps {}
+interface Props extends AriaTableProps {
+  /** セルの文字を折り返さず、収まらない分を横スクロールで見せる */
+  nowrap?: boolean
+}
 
-export const Table: FC<Props> = ({ className, children, ...props }) => {
+export const Table: FC<Props> = ({ nowrap = true, className, children, ...props }) => {
   return (
     // ルートは横スクロールの箱。列が置いた場所の幅に収まらないときは、この中で横にスクロールさせる
-    <div className={clsx('wip-table', className)}>
+    <div className={clsx('wip-table', nowrap && '-nowrap', className)}>
       <AriaTable className="_table" {...props}>
         {children}
       </AriaTable>

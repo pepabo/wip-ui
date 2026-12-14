@@ -8,8 +8,10 @@
   & ._table {
     @include table.style;
     width: 100%;
+  }
 
-    // セルの文字は折り返さない。収まらない分は横スクロールに任せる
+  // 既定ではセルの文字を折り返さず、収まらない分は横スクロールに任せる（nowrap={false} で折り返す）
+  &.-nowrap ._table {
     th,
     td {
       white-space: nowrap;
