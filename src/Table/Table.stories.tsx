@@ -97,7 +97,7 @@ export const SelectionMode: Story = {
 }
 
 export const Align: Story = {
-  name: 'Column / Cell align',
+  name: 'align',
   render: () => (
     <Table aria-label="請求一覧">
       <TableHeader>
