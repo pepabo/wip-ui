@@ -1,11 +1,6 @@
 'use client'
 
-import {
-  Button as AriaButton,
-  type ButtonProps as AriaButtonProps,
-  Link as AriaLink,
-  type LinkProps as AriaLinkProps,
-} from 'react-aria-components'
+import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components'
 import clsx from 'clsx'
 
 import { Paper } from '../Paper'
@@ -16,7 +11,11 @@ import type { PaperProps } from '../Paper'
 // Paper の padding と同じ段
 export type CardPadding = 'none' | 'xxs' | 'xs' | 's' | 'm' | 'l' | 'xl' | 'xxl'
 
-export interface CardProps extends Omit<AriaLinkProps, 'children' | 'className' | 'style'> {
+// Card は常にリンク（<a>）
+export interface CardProps
+  extends Omit<AriaLinkProps, 'children' | 'className' | 'style' | 'href'> {
+  /** 遷移先の URL */
+  href: string
   /** true で枠線、false で影（elevation）で面を区切る */
   outlined?: boolean
   /** 影の強さ（0-6）。outlined が false のときだけ効く */
@@ -36,23 +35,15 @@ export const Card = ({
   children,
   ...props
 }: CardProps) => {
-  const actionArea = props.href ? (
-    <AriaLink className="_action-area" {...props}>
-      {children}
-    </AriaLink>
-  ) : (
-    <AriaButton className="_action-area" {...(props as unknown as AriaButtonProps)}>
-      {children}
-    </AriaButton>
-  )
-
   return (
     <Paper
       outlined={outlined}
       elevation={elevation}
       className={clsx('wip-card', `-padding-${padding}`, className)}
     >
-      {actionArea}
+      <AriaLink className="_action-area" {...props}>
+        {children}
+      </AriaLink>
     </Paper>
   )
 }

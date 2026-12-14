@@ -103,8 +103,7 @@ export const Href: Story = {
   name: 'href',
   render: () => (
     <Stack flexDirection="row" gap="m">
-      <Card href="#">{body('href（リンク）')}</Card>
-      <Card onPress={() => {}}>{body('onPress（ボタン）')}</Card>
+      <Card href="#">{body('href="#"')}</Card>
     </Stack>
   ),
 }
