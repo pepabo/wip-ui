@@ -1,8 +1,8 @@
 @use '@pepabo-inhouse/adapter' as adapter;
 
 .wip-menu-popover {
-  min-width: 12rem;
-  max-width: 20rem;
+  min-width: adapter.get-sizing-scale-size(192);
+  max-width: 20rem; // 320px は sizing scale にない値
   padding: adapter.get-spacing-size(xxs);
   background-color: adapter.get-surface-color(light, primary);
   // ポップオーバーの枠は low_emphasis にして縁取りを目立たせず、浮いていることは影で見せる
@@ -59,9 +59,9 @@
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    min-width: 1rem;
-    font-size: 1rem;
-    line-height: 1;
+    min-width: adapter.get-sizing-scale-size(16);
+    font-size: adapter.get-font-size(m);
+    line-height: 1; // token は rem を返すため、1 文字分に収める unitless の 1 は token にない値
   }
 
   ._body {
