@@ -18,9 +18,16 @@ const meta = {
     },
   },
   args: {
-    'aria-label': '並び順',
+    'aria-label': '期間',
     children: null,
   },
+  render: (args) => (
+    <SegmentedControl {...args}>
+      <SegmentedControlItem id="day">日</SegmentedControlItem>
+      <SegmentedControlItem id="week">週</SegmentedControlItem>
+      <SegmentedControlItem id="month">月</SegmentedControlItem>
+    </SegmentedControl>
+  ),
 } satisfies Meta<typeof SegmentedControl>
 
 export default meta
@@ -31,13 +38,6 @@ export const Playground: Story = {
     width: 'auto',
     isDisabled: false,
   },
-  render: (args) => (
-    <SegmentedControl {...args}>
-      <SegmentedControlItem id="newest">新着順</SegmentedControlItem>
-      <SegmentedControlItem id="name">名前順</SegmentedControlItem>
-      <SegmentedControlItem id="updated">更新順</SegmentedControlItem>
-    </SegmentedControl>
-  ),
 }
 
 export const Width: Story = {
@@ -62,24 +62,16 @@ export const Width: Story = {
 
 export const DefaultSelectedKey: Story = {
   name: 'defaultSelectedKey',
-  render: () => (
-    <SegmentedControl aria-label="期間" defaultSelectedKey="month">
-      <SegmentedControlItem id="day">日</SegmentedControlItem>
-      <SegmentedControlItem id="week">週</SegmentedControlItem>
-      <SegmentedControlItem id="month">月</SegmentedControlItem>
-    </SegmentedControl>
-  ),
+  args: {
+    defaultSelectedKey: 'month',
+  },
 }
 
 export const IsDisabled: Story = {
   name: 'isDisabled',
-  render: () => (
-    <SegmentedControl aria-label="期間" isDisabled>
-      <SegmentedControlItem id="day">日</SegmentedControlItem>
-      <SegmentedControlItem id="week">週</SegmentedControlItem>
-      <SegmentedControlItem id="month">月</SegmentedControlItem>
-    </SegmentedControl>
-  ),
+  args: {
+    isDisabled: true,
+  },
 }
 
 export const SegmentedControlItemIsDisabled: Story = {
