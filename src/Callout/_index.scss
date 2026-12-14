@@ -4,7 +4,6 @@
 
 // adapter.text($level: s) の行高
 $line-height: adapter.get-line-height($level: s, $density: normal);
-// 状態アイコンの大きさ（20px）。Icon の段階（16 / 24 / 32）の間の値
 $icon-size: adapter.get-sizing-scale-size(20);
 
 .wip-callout {
@@ -12,10 +11,10 @@ $icon-size: adapter.get-sizing-scale-size(20);
   display: flex;
   align-items: flex-start;
   padding: adapter.get-spacing-size(s);
-  border-radius: adapter.get-radius-size(l); // 面の段 l
+  border-radius: adapter.get-radius-size(l);
   gap: adapter.get-gap-size(s);
 
-  // 地 / 文字の段。neutral だけ地を 50、notice だけ文字を 900 にする
+  // 地 / 文字の段
   @each $color,
     $levels
       in (
@@ -32,17 +31,13 @@ $icon-size: adapter.get-sizing-scale-size(20);
     }
   }
 
-  // ページに埋め込む部品なので影は付けない（フラットが原則。影は浮いているものだけ）。
-  // outline の枠は border ではなく内側の box-shadow で描き、flat と高さをそろえる。
-  // 枠の色は文字色（currentColor）と同じ段にそろえる
+  // outline の枠は border ではなく内側の box-shadow で描き、flat と高さをそろえる
   &.-appearance-outline {
     background-color: transparent;
     box-shadow: inset 0 0 0 adapter.get-border-size(m) currentColor;
   }
 
-  // アイコンと操作は、本文が何行になっても先頭行にそろえる（中央に寄せない）
   &-icon {
-    // 本文 14px に対して 20px（Primer Banner / Spectrum InlineAlert と同じ）。
     // 上下の余白で行高と同じ高さにして、先頭行にそろえる
     font-size: $icon-size;
     padding: math.div($line-height - $icon-size, 2) 0;
