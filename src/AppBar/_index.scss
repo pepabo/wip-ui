@@ -11,6 +11,12 @@
     padding-right: adapter.get-spacing-size(m);
     padding-left: adapter.get-spacing-size(m);
   }
+
+  // inhouse の app-bar は transparent で影と文字色しか変えず、基底の白い背景が残る。
+  // appearance="transparent" の名前どおり、背景を透かして下の面を見せる
+  &.-appearance-transparent {
+    background-color: transparent;
+  }
 }
 
 // Leading / Trailing は中身（ロゴ・ボタン・パンくず）を縦の中央にそろえる箱。
