@@ -2,8 +2,7 @@ import clsx from 'clsx'
 
 import { Icon } from '../Icon'
 
-import type React from 'react'
-import type { HTMLAttributes } from 'react'
+import type { HTMLAttributes, ReactNode } from 'react'
 import './_index.scss'
 
 type CalloutColor = 'informative' | 'neutral' | 'negative' | 'notice' | 'positive'
@@ -14,9 +13,9 @@ export interface CalloutProps extends HTMLAttributes<HTMLDivElement> {
   color?: CalloutColor
   /** コールアウトの外観スタイル */
   appearance?: CalloutAppearance
-  children: React.ReactNode
+  children: ReactNode
   /** 右側に表示するアクション要素（ボタンやアイコン） */
-  action?: React.ReactNode
+  action?: ReactNode
 }
 
 const getIcon = (color: CalloutColor) => {
@@ -41,13 +40,7 @@ export const Callout = ({
   className,
   ...props
 }: CalloutProps) => {
-  const classNames = clsx(
-    'wip-callout',
-    `-color-${color}`,
-    `-appearance-${appearance}`,
-    action && '-has-action',
-    className
-  )
+  const classNames = clsx('wip-callout', `-color-${color}`, `-appearance-${appearance}`, className)
 
   return (
     <div className={classNames} {...props}>
