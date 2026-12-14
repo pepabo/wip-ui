@@ -1,7 +1,6 @@
 @use '@pepabo-inhouse/adapter' as adapter;
 
-// トラック（外枠）の内側の余白。この分だけ段がトラックより小さくなる
-$track-padding: adapter.get-border-size(l); // 0.125rem
+$track-padding: adapter.get-border-size(l);
 
 .wip-segmented-control {
   // 段の幅をそろえる。auto のときは一番長いラベルに合わせ、full のときは親の幅を等分する
