@@ -1,8 +1,23 @@
+@use 'sass:list';
 @use '@pepabo-inhouse/adapter' as adapter;
 @use '@pepabo-inhouse/adapter/mixins' as adapter-mixins;
 
-$breakpoints: (xs, s, m, l, xl, xxl);
-$padding-sizes: (none, xxs, xs, s, m, l, xl, xxl);
+// 段の一覧は手書きせず、トークンから取る
+// 余白の段 = spacing トークンにある段 + none
+$padding-sizes: (none);
+@each $size in adapter.get-sizes() {
+  @if adapter.get-spacing-size($size) != null {
+    $padding-sizes: list.append($padding-sizes, $size);
+  }
+}
+
+// 画面幅の段 = boundary トークンの段。一番小さい段は基準（メディアクエリなし）なので除く
+$breakpoints: ();
+@each $bp in adapter.get-boundary-sizes() {
+  @if $bp != adapter.get-boundary-size-first-key() {
+    $breakpoints: list.append($breakpoints, $bp);
+  }
+}
 
 @function padding-size($size) {
   // none は余白なし。0 は token にない値
