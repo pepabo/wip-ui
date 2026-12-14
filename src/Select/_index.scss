@@ -13,7 +13,7 @@
   &[data-invalid] {
     & ._select {
       box-shadow: none;
-      border: 1px solid adapter.get-semantic-color(negative, 600);
+      border: adapter.get-border-size(m) solid adapter.get-semantic-color(negative, 600);
     }
   }
 
@@ -36,20 +36,18 @@
   }
 
   & ._select {
-    &:focus-visible {
-      // フォーカスリングは inhouse の関数にそろえる
-      outline: adapter.get-focus-ring-outline();
-      outline-offset: adapter.get-focus-ring-outline-offset();
-    }
-  }
-
-  & ._select {
     display: flex;
     align-items: center;
     justify-content: space-between;
     width: 100%;
     cursor: pointer;
     position: relative;
+
+    &:focus-visible {
+      // フォーカスリングは inhouse の関数にそろえる
+      outline: adapter.get-focus-ring-outline();
+      outline-offset: adapter.get-focus-ring-outline-offset();
+    }
   }
 
   & ._value {
