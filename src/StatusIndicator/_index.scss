@@ -7,12 +7,22 @@
   position: relative;
   vertical-align: middle;
 
+  // 丸の箱は回る印と同じ 12px にし、見える丸は透明の枠で 10px に絞る（処理中の行と並んでもラベルの位置がそろう）
   ._dot {
     flex-shrink: 0;
-    width: 0.625rem;
-    height: 0.625rem;
+    box-sizing: border-box;
+    width: adapter.get-sizing-scale-size(12);
+    height: adapter.get-sizing-scale-size(12);
+    border: adapter.get-border-size(m) solid transparent;
     border-radius: 50%;
     background-color: adapter.get-semantic-color(neutral, 500);
+    background-clip: padding-box;
+
+    // 強制カラーモードでは塗りが消えるので、文字色の輪郭と塗りで印を残す
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+      background-color: CanvasText;
+    }
   }
 
   // 処理中の印
@@ -25,6 +35,11 @@
     border-top-color: transparent;
     border-radius: 50%;
     animation: wip-status-indicator-spin 1s linear infinite;
+
+    @media (forced-colors: active) {
+      border-color: CanvasText;
+      border-top-color: transparent;
+    }
 
     // 動きを減らす設定のときは、回さずに欠けた円のまま止める
     @media (prefers-reduced-motion: reduce) {

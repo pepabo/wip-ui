@@ -40,6 +40,7 @@ import { StatusIndicator } from 'wip-ui'
 ### 処理中
 
 - [should] ビルド中・起動中など、終わるのを待っている状態は isPending にする
+- [must] isPending のときは、label（丸だけなら aria-label）を「ビルド中」のように処理中と分かる文言にする。回る印は読み上げられないため
 
 ### 丸だけの形
 
