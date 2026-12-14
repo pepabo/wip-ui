@@ -40,7 +40,6 @@ export const Card = ({
       {children}
     </AriaLink>
   ) : (
-    // Link と Button の props は、onClick などの DOM のイベントの要素の型だけが違う。動きは同じなので読み替える
     <AriaButton className="_action-area" {...(props as unknown as AriaButtonProps)}>
       {children}
     </AriaButton>

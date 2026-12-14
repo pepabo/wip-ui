@@ -7,7 +7,6 @@
   min-width: 0;
   overflow: hidden;
 
-  // リンクとボタンで見た目をそろえるため、ボタンの既定の見た目を消す
   > ._action-area {
     display: flex;
     flex: 1;
