@@ -50,7 +50,7 @@ export const Meter = ({
     >
       {({ percentage, valueText }) => (
         <>
-          {/* React Spectrum と同じく、label があるときだけ名前と値の文字を出す。ないときはバーだけにする */}
+          {/* label があるときだけ名前と値の文字を出す */}
           {label && (
             <div className="_header">
               <AriaLabel className="_label">{label}</AriaLabel>
