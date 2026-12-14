@@ -8,6 +8,41 @@
 - `npm run build-storybook` — Storybook ビルド
 - `npm run typecheck` — TypeScript 型チェック
 - `npm run lint:staged <files>` — Biome による lint（ステージング済みファイル対象）
+- `npm run lint` — 型チェック、Biome、body に描画される部品の `data-flavor` のチェックをまとめて実行（CI と同じ）
+
+## 実装のルール
+
+### className
+
+- クラスの結合には、`composeClassName` を使う（`src/utils/composeClassName.ts`）。使い方は `clsx` と同じ
+- 利用側から受け取った `className` は、最後の引数に渡す
+- `clsx` と `composeRenderProps` は直接使わない。import すると Biome のエラーになる（`biome.json` の `noRestrictedImports`）
+
+react-aria-components の部品の `className` は、文字列のほかに、描画時の状態を受け取る関数でも渡せる。`clsx` は関数を読み飛ばすので、関数で渡された `className` が消える。`composeRenderProps` は文字列も関数にして返すので、React Aria が Context（`ButtonContext` など）のクラスと結合できず、親から渡されたクラスが消える。`composeClassName` は、関数が渡されたときだけ関数を返す。
+
+```tsx
+// react-aria-components の部品に、利用側の className を結合する
+<AriaButton className={composeClassName('wip-button', `-size-${size}`, className)} {...props} />
+
+// 素の要素に、利用側の className を結合する
+<div className={composeClassName('wip-dialog-header', className)} {...props} />
+
+// 部品の内部のクラスを組み立てる
+<div className={composeClassName('_body', iconOnly && '_leading')} />
+```
+
+### body に描画される部品のフレーバー
+
+react-aria-components の Popover・ModalOverlay・Modal・Tooltip・ToastRegion は body の直下に描画され、FlavorProvider が出す要素の外に出る。
+
+- これらの部品には、`useFlavor()` の値を `data-flavor` に渡す。渡さないと、FlavorProvider のフレーバーが当たらない
+- 付け忘れは `npm run lint:overlay-flavor`（`scripts/check-overlay-flavor.mjs`）で検出する。`npm run lint` と CI に含まれる
+
+```tsx
+const flavor = useFlavor()
+
+<AriaPopover className={popoverClassNames} data-flavor={flavor}>
+```
 
 ## ドキュメントのルール
 

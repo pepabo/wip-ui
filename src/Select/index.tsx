@@ -12,7 +12,6 @@ import {
   SelectValue as AriaSelectValue,
   Text as AriaText,
 } from 'react-aria-components'
-import clsx from 'clsx'
 
 import { useFlavor } from '../FlavorProvider'
 import { composeClassName } from '../utils/composeClassName'
@@ -49,9 +48,9 @@ export const Select = <T extends object>(props: Props<T>) => {
     ...ariaProps
   } = props
 
-  const classNames = composeClassName(className, 'wip-select', `-size-${size}`, `-width-${width}`)
+  const classNames = composeClassName('wip-select', `-size-${size}`, `-width-${width}`, className)
 
-  const popoverClassNames = clsx('wip-select-popover', `-size-${size}`)
+  const popoverClassNames = composeClassName('wip-select-popover', `-size-${size}`)
 
   // 一覧は body の直下に描画されるので、フレーバーを自分の要素に付ける
   const flavor = useFlavor()

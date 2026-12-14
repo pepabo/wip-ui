@@ -1,7 +1,6 @@
 'use client'
 
 import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react-aria-components'
-import clsx from 'clsx'
 
 import { composeClassName } from '../utils/composeClassName'
 
@@ -38,12 +37,12 @@ export const Button: FC<Props> = ({
   ...props
 }) => {
   const classNames = composeClassName(
-    className,
     'wip-button',
     `-appearance-${appearance}`,
     `-color-${color}`,
     `-size-${size}`,
-    `-width-${width}`
+    `-width-${width}`,
+    className
   )
 
   // leading または trailing が指定されている場合
@@ -65,7 +64,7 @@ export const Button: FC<Props> = ({
         }
 
         // 従来の children のみを使用する場合
-        const bodyClassName = clsx('_body', iconOnly && '_leading')
+        const bodyClassName = composeClassName('_body', iconOnly && '_leading')
         return <div className={bodyClassName}>{content}</div>
       }}
     </AriaButton>

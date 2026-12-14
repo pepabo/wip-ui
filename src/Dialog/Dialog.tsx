@@ -29,7 +29,7 @@ export const Dialog = ({
   return (
     <AriaModalOverlay
       isDismissable={isDismissable}
-      className={composeClassName(className, 'wip-dialog-overlay')}
+      className={composeClassName('wip-dialog-overlay', className)}
       data-flavor={flavor}
       {...props}
     >
