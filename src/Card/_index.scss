@@ -36,9 +36,8 @@ $paddings: (s: m, m: l, l: xl);
     }
 
     &[data-focus-visible] {
-      // 面の内側に細く出すため、focus ring の token（0.25rem・外側）とは値が違う
-      outline: 0.125rem solid adapter.get-semantic-color(informative, 500);
-      outline-offset: -0.125rem;
+      outline: adapter.get-focus-ring-outline();
+      outline-offset: adapter.get-focus-ring-outline-offset();
     }
 
     &[data-disabled] {
