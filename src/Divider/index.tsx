@@ -1,7 +1,8 @@
 'use client'
 
 import { forwardRef } from 'react'
-import clsx from 'clsx'
+
+import { cx } from '../utils/cx'
 import './_index.scss'
 
 export type DividerOrientation = 'horizontal' | 'vertical'
@@ -51,7 +52,7 @@ export const Divider = forwardRef<HTMLHRElement, DividerProps>(function Divider(
   },
   ref
 ) {
-  const classNames = clsx(
+  const classNames = cx(
     'wip-divider',
     `-orientation-${orientation}`,
     `-variant-${variant}`,

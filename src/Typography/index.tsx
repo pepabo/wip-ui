@@ -1,5 +1,4 @@
-import clsx from 'clsx'
-
+import { cx } from '../utils/cx'
 import { responsiveClasses } from '../utils/responsiveClasses'
 
 import type { ElementType, FC, HTMLAttributes, ReactNode } from 'react'
@@ -41,7 +40,7 @@ export const Typography: FC<Props> = ({
   component: Component = 'p',
   className,
 }) => {
-  const classNames = clsx(
+  const classNames = cx(
     'wip-typography',
     responsiveClasses('size', size, 'm'),
     `-density-${density}`,

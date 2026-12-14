@@ -12,9 +12,9 @@ import {
   SelectValue as AriaSelectValue,
   Text as AriaText,
 } from 'react-aria-components'
-import clsx from 'clsx'
 
 import { composeClassName } from '../utils/composeClassName'
+import { cx } from '../utils/cx'
 
 import type { FC } from 'react'
 import './_index.scss'
@@ -50,7 +50,7 @@ export const Select = <T extends object>(props: Props<T>) => {
 
   const classNames = composeClassName(className, 'wip-select', `-size-${size}`, `-width-${width}`)
 
-  const popoverClassNames = clsx('wip-select-popover', `-size-${size}`)
+  const popoverClassNames = cx('wip-select-popover', `-size-${size}`)
 
   return (
     <AriaSelect className={classNames} {...ariaProps}>

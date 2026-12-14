@@ -1,4 +1,4 @@
-import clsx from 'clsx'
+import { cx } from '../utils/cx'
 
 import type { HTMLAttributes } from 'react'
 import './_index.scss'
@@ -125,7 +125,7 @@ export const Icon = ({ name, className, size, color, ...props }: IconProps) => {
 
   return (
     <span
-      className={clsx('wip-icon', className)}
+      className={cx('wip-icon', className)}
       data-icon={name}
       style={{ fontSize, color }}
       {...props}

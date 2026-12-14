@@ -1,7 +1,8 @@
 'use client'
 
 import { DisclosurePanel as AriaDisclosurePanel } from 'react-aria-components'
-import clsx from 'clsx'
+
+import { cx } from '../utils/cx'
 
 import type { ReactNode } from 'react'
 
@@ -14,7 +15,7 @@ export interface AccordionContentProps {
 
 export const AccordionContent = ({ children, className }: AccordionContentProps) => {
   return (
-    <AriaDisclosurePanel className={clsx('wip-accordion-content', className)}>
+    <AriaDisclosurePanel className={cx('wip-accordion-content', className)}>
       <div className="_inner">{children}</div>
     </AriaDisclosurePanel>
   )

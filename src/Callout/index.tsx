@@ -1,7 +1,7 @@
 import React from 'react'
-import clsx from 'clsx'
 
 import { Icon } from '../Icon'
+import { cx } from '../utils/cx'
 
 import type { HTMLAttributes } from 'react'
 import './_index.scss'
@@ -39,7 +39,7 @@ export const Callout = ({
   className,
   ...props
 }: CalloutProps) => {
-  const classNames = clsx(
+  const classNames = cx(
     'wip-callout',
     `-color-${color}`,
     `-appearance-${appearance}`,

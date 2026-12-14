@@ -23,6 +23,20 @@
         "noUnknownAtRules": "off",
         "noExplicitAny": "error",
         "noConsole": "error"
+      },
+      "style": {
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "clsx": "clsx は関数の className を読み飛ばします。src/utils/cx.ts の cx を使ってください。",
+              "react-aria-components": {
+                "importNames": ["composeRenderProps"],
+                "message": "className の結合には、src/utils/composeClassName.ts の composeClassName を使ってください。"
+              }
+            }
+          }
+        }
       }
     }
   },

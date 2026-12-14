@@ -1,11 +1,11 @@
-import clsx from 'clsx'
+import { cx } from '../utils/cx'
 
 import type { HTMLAttributes } from 'react'
 
 interface Props extends HTMLAttributes<HTMLDivElement> {}
 
 const AppBarTrailing = ({ children, className, ...props }: Props) => {
-  const classNames = clsx('wip-app-bar-trailing', className)
+  const classNames = cx('wip-app-bar-trailing', className)
   return (
     <div className={classNames} {...props}>
       {children}

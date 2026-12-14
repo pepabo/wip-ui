@@ -1,9 +1,9 @@
 'use client'
 
 import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react-aria-components'
-import clsx from 'clsx'
 
 import { composeClassName } from '../utils/composeClassName'
+import { cx } from '../utils/cx'
 
 import type { FC, ReactNode } from 'react'
 import type { ButtonAppearance, ButtonColor, ButtonSize, ButtonWidth } from './types'
@@ -65,7 +65,7 @@ export const Button: FC<Props> = ({
         }
 
         // 従来の children のみを使用する場合
-        const bodyClassName = clsx('_body', iconOnly && '_leading')
+        const bodyClassName = cx('_body', iconOnly && '_leading')
         return <div className={bodyClassName}>{content}</div>
       }}
     </AriaButton>
