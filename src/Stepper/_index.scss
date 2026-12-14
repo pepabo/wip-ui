@@ -27,10 +27,10 @@ $line-size: adapter.get-border-size(m);
     box-sizing: border-box;
     width: $marker-size;
     height: $marker-size;
-    border: $line-size solid adapter.get-border-color(light, high_emphasis);
+    border: $line-size solid adapter.get-border-color(light, mid_emphasis);
     border-radius: 50%;
     background-color: adapter.get-primitive-color(white);
-    color: adapter.get-text-color(light, mid_emphasis);
+    color: adapter.get-text-color(light, low_emphasis);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
@@ -52,19 +52,6 @@ $line-size: adapter.get-border-size(m);
     color: adapter.get-text-color(light, mid_emphasis);
   }
 
-  // 読み上げ専用の「完了:」「エラー:」
-  ._status {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    border: 0;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-
   // 現在地は塗り、完了は枠とチェック、これからは薄い枠と番号。
   // 色は Switch の ON と同じ neutral 800（文字の high_emphasis と同じ黒）
   ._item[data-state='current'] {
@@ -84,15 +71,8 @@ $line-size: adapter.get-border-size(m);
     color: adapter.get-semantic-color(neutral, 800);
   }
 
-  ._item[data-state='upcoming'] {
-    ._marker {
-      border-color: adapter.get-border-color(light, mid_emphasis);
-      color: adapter.get-text-color(light, low_emphasis);
-    }
-
-    ._label {
-      color: adapter.get-text-color(light, mid_emphasis);
-    }
+  ._item[data-state='upcoming'] ._label {
+    color: adapter.get-text-color(light, mid_emphasis);
   }
 
   // エラーは状態にかかわらず負の色で示す
@@ -108,12 +88,19 @@ $line-size: adapter.get-border-size(m);
     }
   }
 
-  // つなぐ線。終わったところまでを現在地と同じ色にする
-  ._item::before,
+  // つなぐ線。自分の丸から次の丸まで引く。終わったステップの先の線だけ現在地と同じ色にする
   ._item::after {
     position: absolute;
     background-color: adapter.get-border-color(light, mid_emphasis);
     content: '';
+  }
+
+  ._item:last-child::after {
+    display: none;
+  }
+
+  ._item[data-state='completed']::after {
+    background-color: adapter.get-semantic-color(neutral, 800);
   }
 
   &.-orientation-horizontal {
@@ -126,25 +113,15 @@ $line-size: adapter.get-border-size(m);
       text-align: center;
     }
 
+    // 自分の丸の右端から次の丸の左端まで。
+    // 項目は等幅（flex: 1 1 0）で丸は項目の中央にあるので、
+    // 左端 = 自分の中央（left: 50%）+ 丸の半径 + 間隔
+    // 右端 = 次の中央（自分の右端から項目幅の半分だけ外 = right: -50%）- 丸の半径 - 間隔
     ._item::after {
-      display: none;
-    }
-
-    // 前の丸の右端から自分の丸の左端まで
-    ._item::before {
       top: calc(#{$marker-size} / 2 - #{$line-size} / 2);
-      right: calc(50% + #{$marker-size} / 2 + #{$marker-gap});
-      left: calc(-50% + #{$marker-size} / 2 + #{$marker-gap});
+      right: calc(-50% + #{$marker-size} / 2 + #{$marker-gap});
+      left: calc(50% + #{$marker-size} / 2 + #{$marker-gap});
       height: $line-size;
-    }
-
-    ._item:first-child::before {
-      display: none;
-    }
-
-    ._item[data-state='completed']::before,
-    ._item[data-state='current']::before {
-      background-color: adapter.get-semantic-color(neutral, 800);
     }
   }
 
@@ -161,24 +138,12 @@ $line-size: adapter.get-border-size(m);
       padding-bottom: 0;
     }
 
-    ._item::before {
-      display: none;
-    }
-
     // 自分の丸の下端から次の丸の上端まで
     ._item::after {
       top: calc(#{$marker-size} + 0.25rem);
       bottom: 0.25rem;
       left: calc(#{$marker-size} / 2 - #{$line-size} / 2);
       width: $line-size;
-    }
-
-    ._item:last-child::after {
-      display: none;
-    }
-
-    ._item[data-state='completed']::after {
-      background-color: adapter.get-semantic-color(neutral, 800);
     }
 
     ._body {

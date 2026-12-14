@@ -1,5 +1,7 @@
 'use client'
 
+import { VisuallyHidden } from 'react-aria-components'
+
 import { Icon } from '../Icon'
 import { useStepContext } from './Stepper'
 
@@ -32,7 +34,7 @@ export const StepperItem = ({ description, isInvalid = false, children }: Steppe
       </span>
       <span className="_body">
         <span className="_label">
-          {statusText && <span className="_status">{statusText}: </span>}
+          {statusText && <VisuallyHidden elementType="span">{statusText}: </VisuallyHidden>}
           {children}
         </span>
         {description && <span className="_description">{description}</span>}

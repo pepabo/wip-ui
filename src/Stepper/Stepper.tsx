@@ -50,7 +50,7 @@ export const Stepper = ({
     >
       {items.map((child, index) => (
         <StepContext.Provider
-          key={child.key ?? index}
+          key={child.key}
           value={{ number: index + 1, state: stateOf(index, activeIndex) }}
         >
           {child}
