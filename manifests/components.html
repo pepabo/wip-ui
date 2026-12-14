@@ -576,17 +576,300 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/24 prop type error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">24/24 infos</a><span class="filter-pill ok" aria-disabled="true">112 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">9 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/25 prop type error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">25/25 infos</a><span class="filter-pill ok" aria-disabled="true">118 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">9 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-docgen-typescript</code>. Generation took <strong>1.6s</strong>.
+              Using <code>react-docgen-typescript</code>. Generation took <strong>2.1s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
       
+<article
+  class="card 
+  no-error 
+  has-info 
+  no-story-error
+  no-doc-error"
+  role="listitem"
+  aria-label="Accordion">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Accordion</h2>
+      <div class="badges">
+        <label for="c-0-components-surfaces-accordion-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-0-components-surfaces-accordion-info" class="badge info as-toggle">1 info</label>
+        <label for="c-0-components-surfaces-accordion-stories" class="badge ok as-toggle">6 stories</label>
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/Accordion/Accordion.stories.tsx">components-surfaces-accordion · ./src/Accordion/Accordion.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-0-components-surfaces-accordion-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-0-components-surfaces-accordion-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  <input id="c-0-components-surfaces-accordion-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
+              <span class="badge ok">4 prop types</span>
+            </div>
+            <pre><code>Component: src/Accordion/index.tsx::Accordion</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * The children of the component. A function may be provided to alter the children based on component state.
+ */
+children?: ChildrenOrFunction&lt;DisclosureGroupRenderProps&gt;
+
+/**
+ * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state.
+ */
+className?: ClassNameOrFunction&lt;DisclosureGroupRenderProps&gt;
+
+/**
+ * セクションの間に区切り線を入れるか
+ */
+divided?: boolean = false
+
+/**
+ * The inline [style](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style) for the element. A function may be provided to compute the style based on component state.
+ */
+style?: StyleOrFunction&lt;DisclosureGroupRenderProps&gt;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import {
+    Accordion,
+    AccordionContent,
+    AccordionItem,
+    AccordionTrigger,
+    Stack,
+    Typography,
+} from "wip-ui";</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Playground = () =&gt; &lt;Accordion allowsMultipleExpanded divided={false} isDisabled={false}&gt;(&lt;&gt;
+      &lt;AccordionItem id=&quot;users&quot;&gt;
+        &lt;AccordionTrigger&gt;追加済みのユーザー&lt;/AccordionTrigger&gt;
+        &lt;AccordionContent&gt;
+          &lt;Typography&gt;ユーザーの一覧&lt;/Typography&gt;
+        &lt;/AccordionContent&gt;
+      &lt;/AccordionItem&gt;
+      &lt;AccordionItem id=&quot;ports&quot;&gt;
+        &lt;AccordionTrigger&gt;開放済みのポート&lt;/AccordionTrigger&gt;
+        &lt;AccordionContent&gt;
+          &lt;Typography&gt;ポートの一覧&lt;/Typography&gt;
+        &lt;/AccordionContent&gt;
+      &lt;/AccordionItem&gt;
+      &lt;AccordionItem id=&quot;backups&quot;&gt;
+        &lt;AccordionTrigger&gt;バックアップ&lt;/AccordionTrigger&gt;
+        &lt;AccordionContent&gt;
+          &lt;Typography&gt;バックアップの設定&lt;/Typography&gt;
+        &lt;/AccordionContent&gt;
+      &lt;/AccordionItem&gt;
+    &lt;/&gt;)&lt;/Accordion&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">allowsMultipleExpanded</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const AllowsMultipleExpanded = () =&gt; &lt;Stack gap=&quot;m&quot;&gt;
+    &lt;Accordion
+        divided={false}
+        isDisabled={false}
+        allowsMultipleExpanded
+        defaultExpandedKeys={[&#39;true-1&#39;, &#39;true-2&#39;]}&gt;
+        &lt;AccordionItem id=&quot;true-1&quot;&gt;
+            &lt;AccordionTrigger&gt;true（初期値）：1つめ&lt;/AccordionTrigger&gt;
+            &lt;AccordionContent&gt;
+                &lt;Typography&gt;ほかのセクションを開いても閉じない&lt;/Typography&gt;
+            &lt;/AccordionContent&gt;
+        &lt;/AccordionItem&gt;
+        &lt;AccordionItem id=&quot;true-2&quot;&gt;
+            &lt;AccordionTrigger&gt;true（初期値）：2つめ&lt;/AccordionTrigger&gt;
+            &lt;AccordionContent&gt;
+                &lt;Typography&gt;ほかのセクションを開いても閉じない&lt;/Typography&gt;
+            &lt;/AccordionContent&gt;
+        &lt;/AccordionItem&gt;
+    &lt;/Accordion&gt;
+    &lt;Accordion
+        divided={false}
+        isDisabled={false}
+        allowsMultipleExpanded={false}
+        defaultExpandedKeys={[&#39;false-1&#39;]}&gt;
+        &lt;AccordionItem id=&quot;false-1&quot;&gt;
+            &lt;AccordionTrigger&gt;false：1つめ&lt;/AccordionTrigger&gt;
+            &lt;AccordionContent&gt;
+                &lt;Typography&gt;ほかのセクションを開くと閉じる&lt;/Typography&gt;
+            &lt;/AccordionContent&gt;
+        &lt;/AccordionItem&gt;
+        &lt;AccordionItem id=&quot;false-2&quot;&gt;
+            &lt;AccordionTrigger&gt;false：2つめ&lt;/AccordionTrigger&gt;
+            &lt;AccordionContent&gt;
+                &lt;Typography&gt;ほかのセクションを開くと閉じる&lt;/Typography&gt;
+            &lt;/AccordionContent&gt;
+        &lt;/AccordionItem&gt;
+    &lt;/Accordion&gt;
+&lt;/Stack&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">defaultExpandedKeys</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const DefaultExpandedKeys = () =&gt; &lt;Accordion
+    allowsMultipleExpanded
+    divided={false}
+    isDisabled={false}
+    defaultExpandedKeys={[&#39;users&#39;]}&gt;
+    &lt;AccordionItem id=&quot;users&quot;&gt;
+        &lt;AccordionTrigger&gt;defaultExpandedKeys に含める&lt;/AccordionTrigger&gt;
+        &lt;AccordionContent&gt;
+            &lt;Typography&gt;開いた状態で表示する&lt;/Typography&gt;
+        &lt;/AccordionContent&gt;
+    &lt;/AccordionItem&gt;
+    &lt;AccordionItem id=&quot;ports&quot;&gt;
+        &lt;AccordionTrigger&gt;含めない&lt;/AccordionTrigger&gt;
+        &lt;AccordionContent&gt;
+            &lt;Typography&gt;閉じた状態で表示する&lt;/Typography&gt;
+        &lt;/AccordionContent&gt;
+    &lt;/AccordionItem&gt;
+&lt;/Accordion&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">divided</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Divided = () =&gt; &lt;Stack gap=&quot;m&quot;&gt;
+    &lt;Accordion allowsMultipleExpanded isDisabled={false} divided&gt;
+        &lt;AccordionItem&gt;
+            &lt;AccordionTrigger&gt;true：1つめ&lt;/AccordionTrigger&gt;
+            &lt;AccordionContent&gt;
+                &lt;Typography&gt;セクションの間に区切り線を入れる&lt;/Typography&gt;
+            &lt;/AccordionContent&gt;
+        &lt;/AccordionItem&gt;
+        &lt;AccordionItem&gt;
+            &lt;AccordionTrigger&gt;true：2つめ&lt;/AccordionTrigger&gt;
+            &lt;AccordionContent&gt;
+                &lt;Typography&gt;セクションの間に区切り線を入れる&lt;/Typography&gt;
+            &lt;/AccordionContent&gt;
+        &lt;/AccordionItem&gt;
+    &lt;/Accordion&gt;
+    &lt;Accordion allowsMultipleExpanded isDisabled={false} divided={false}&gt;
+        &lt;AccordionItem&gt;
+            &lt;AccordionTrigger&gt;false（初期値）：1つめ&lt;/AccordionTrigger&gt;
+            &lt;AccordionContent&gt;
+                &lt;Typography&gt;区切り線を入れない&lt;/Typography&gt;
+            &lt;/AccordionContent&gt;
+        &lt;/AccordionItem&gt;
+        &lt;AccordionItem&gt;
+            &lt;AccordionTrigger&gt;false（初期値）：2つめ&lt;/AccordionTrigger&gt;
+            &lt;AccordionContent&gt;
+                &lt;Typography&gt;区切り線を入れない&lt;/Typography&gt;
+            &lt;/AccordionContent&gt;
+        &lt;/AccordionItem&gt;
+    &lt;/Accordion&gt;
+&lt;/Stack&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">AccordionItem isDisabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ItemIsDisabled = () =&gt; &lt;Accordion allowsMultipleExpanded divided={false} isDisabled={false}&gt;
+    &lt;AccordionItem isDisabled&gt;
+        &lt;AccordionTrigger&gt;isDisabled&lt;/AccordionTrigger&gt;
+        &lt;AccordionContent&gt;
+            &lt;Typography&gt;開けない&lt;/Typography&gt;
+        &lt;/AccordionContent&gt;
+    &lt;/AccordionItem&gt;
+    &lt;AccordionItem&gt;
+        &lt;AccordionTrigger&gt;なし&lt;/AccordionTrigger&gt;
+        &lt;AccordionContent&gt;
+            &lt;Typography&gt;開ける&lt;/Typography&gt;
+        &lt;/AccordionContent&gt;
+    &lt;/AccordionItem&gt;
+&lt;/Accordion&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">AccordionTrigger indicator</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const TriggerIndicator = () =&gt; &lt;Accordion allowsMultipleExpanded divided={false} isDisabled={false}&gt;
+    &lt;AccordionItem&gt;
+        &lt;AccordionTrigger indicator=&quot;end&quot;&gt;end（初期値）&lt;/AccordionTrigger&gt;
+        &lt;AccordionContent&gt;
+            &lt;Typography&gt;末尾に矢印を置く&lt;/Typography&gt;
+        &lt;/AccordionContent&gt;
+    &lt;/AccordionItem&gt;
+    &lt;AccordionItem&gt;
+        &lt;AccordionTrigger indicator=&quot;start&quot;&gt;start&lt;/AccordionTrigger&gt;
+        &lt;AccordionContent&gt;
+            &lt;Typography&gt;先頭に矢印を置く&lt;/Typography&gt;
+        &lt;/AccordionContent&gt;
+    &lt;/AccordionItem&gt;
+    &lt;AccordionItem&gt;
+        &lt;AccordionTrigger indicator=&quot;none&quot;&gt;none&lt;/AccordionTrigger&gt;
+        &lt;AccordionContent&gt;
+            &lt;Typography&gt;矢印を置かない&lt;/Typography&gt;
+        &lt;/AccordionContent&gt;
+    &lt;/AccordionItem&gt;
+&lt;/Accordion&gt;;</code></pre>
+            </div>
+        </div>
+    
+  </div>
+</article>
 <article
   class="card 
   no-error 
@@ -599,9 +882,9 @@
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> AppBar</h2>
       <div class="badges">
-        <label for="c-0-components-navigation-appbar-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-0-components-navigation-appbar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-0-components-navigation-appbar-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-1-components-navigation-appbar-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-1-components-navigation-appbar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-1-components-navigation-appbar-stories" class="badge ok as-toggle">3 stories</label>
         
       </div>
     </div>
@@ -613,10 +896,10 @@
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-0-components-navigation-appbar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-0-components-navigation-appbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-1-components-navigation-appbar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-1-components-navigation-appbar-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-0-components-navigation-appbar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-1-components-navigation-appbar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -723,9 +1006,9 @@ position?: &quot;fixed&quot; | &quot;relative&quot; = relative</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Avatar</h2>
       <div class="badges">
-        <label for="c-1-components-data-display-avatar-err" class="badge err as-toggle">prop type error</label>
-        <label for="c-1-components-data-display-avatar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-1-components-data-display-avatar-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-2-components-data-display-avatar-err" class="badge err as-toggle">prop type error</label>
+        <label for="c-2-components-data-display-avatar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-2-components-data-display-avatar-stories" class="badge ok as-toggle">2 stories</label>
         
       </div>
     </div>
@@ -736,9 +1019,9 @@ position?: &quot;fixed&quot; | &quot;relative&quot; = relative</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-1-components-data-display-avatar-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-1-components-data-display-avatar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-1-components-data-display-avatar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-2-components-data-display-avatar-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-2-components-data-display-avatar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-2-components-data-display-avatar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
 
@@ -871,9 +1154,9 @@ export const Size: Story = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Breadcrumbs</h2>
       <div class="badges">
-        <label for="c-2-components-navigation-breadcrumbs-props" class="badge ok as-toggle">7 prop types</label>
-        <label for="c-2-components-navigation-breadcrumbs-info" class="badge info as-toggle">1 info</label>
-        <label for="c-2-components-navigation-breadcrumbs-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-3-components-navigation-breadcrumbs-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-3-components-navigation-breadcrumbs-info" class="badge info as-toggle">1 info</label>
+        <label for="c-3-components-navigation-breadcrumbs-stories" class="badge ok as-toggle">1 story</label>
         
       </div>
     </div>
@@ -885,10 +1168,10 @@ export const Size: Story = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-2-components-navigation-breadcrumbs-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-2-components-navigation-breadcrumbs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-3-components-navigation-breadcrumbs-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-3-components-navigation-breadcrumbs-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-2-components-navigation-breadcrumbs-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-3-components-navigation-breadcrumbs-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -990,9 +1273,9 @@ style?: StyleOrFunction&lt;LinkRenderProps&gt;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Button</h2>
       <div class="badges">
-        <label for="c-3-components-actions-button-props" class="badge ok as-toggle">12 prop types</label>
-        <label for="c-3-components-actions-button-info" class="badge info as-toggle">1 info</label>
-        <label for="c-3-components-actions-button-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-4-components-actions-button-props" class="badge ok as-toggle">12 prop types</label>
+        <label for="c-4-components-actions-button-info" class="badge info as-toggle">1 info</label>
+        <label for="c-4-components-actions-button-stories" class="badge ok as-toggle">8 stories</label>
         
       </div>
     </div>
@@ -1004,10 +1287,10 @@ style?: StyleOrFunction&lt;LinkRenderProps&gt;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-3-components-actions-button-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-3-components-actions-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-4-components-actions-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-4-components-actions-button-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-3-components-actions-button-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-4-components-actions-button-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1234,9 +1517,9 @@ width?: ButtonWidth = auto</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Callout</h2>
       <div class="badges">
-        <label for="c-4-components-feedback-callout-props" class="badge ok as-toggle">3 prop types</label>
-        <label for="c-4-components-feedback-callout-info" class="badge info as-toggle">1 info</label>
-        <label for="c-4-components-feedback-callout-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-5-components-feedback-callout-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-5-components-feedback-callout-info" class="badge info as-toggle">1 info</label>
+        <label for="c-5-components-feedback-callout-stories" class="badge ok as-toggle">4 stories</label>
         
       </div>
     </div>
@@ -1248,10 +1531,10 @@ width?: ButtonWidth = auto</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-4-components-feedback-callout-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-4-components-feedback-callout-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-5-components-feedback-callout-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-5-components-feedback-callout-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-4-components-feedback-callout-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-5-components-feedback-callout-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1389,9 +1672,9 @@ color?: CalloutColor = informative</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Checkbox</h2>
       <div class="badges">
-        <label for="c-5-components-forms-checkbox-props" class="badge ok as-toggle">6 prop types</label>
-        <label for="c-5-components-forms-checkbox-info" class="badge info as-toggle">1 info</label>
-        <label for="c-5-components-forms-checkbox-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-6-components-forms-checkbox-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-6-components-forms-checkbox-info" class="badge info as-toggle">1 info</label>
+        <label for="c-6-components-forms-checkbox-stories" class="badge ok as-toggle">5 stories</label>
         
       </div>
     </div>
@@ -1403,10 +1686,10 @@ color?: CalloutColor = informative</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-5-components-forms-checkbox-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-5-components-forms-checkbox-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-6-components-forms-checkbox-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-components-forms-checkbox-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-5-components-forms-checkbox-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-6-components-forms-checkbox-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1547,9 +1830,9 @@ validationBehavior?: &quot;native&quot; | &quot;aria&quot; = &#39;native&#39;</c
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Container</h2>
       <div class="badges">
-        <label for="c-6-components-layout-container-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-6-components-layout-container-info" class="badge info as-toggle">1 info</label>
-        <label for="c-6-components-layout-container-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-7-components-layout-container-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-7-components-layout-container-info" class="badge info as-toggle">1 info</label>
+        <label for="c-7-components-layout-container-stories" class="badge ok as-toggle">4 stories</label>
         
       </div>
     </div>
@@ -1561,10 +1844,10 @@ validationBehavior?: &quot;native&quot; | &quot;aria&quot; = &#39;native&#39;</c
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-6-components-layout-container-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-6-components-layout-container-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-7-components-layout-container-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-components-layout-container-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-6-components-layout-container-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-7-components-layout-container-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1699,9 +1982,9 @@ size?: Size = l</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Dialog</h2>
       <div class="badges">
-        <label for="c-7-components-feedback-dialog-props" class="badge ok as-toggle">7 prop types</label>
-        <label for="c-7-components-feedback-dialog-info" class="badge info as-toggle">1 info</label>
-        <label for="c-7-components-feedback-dialog-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-8-components-feedback-dialog-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-8-components-feedback-dialog-info" class="badge info as-toggle">1 info</label>
+        <label for="c-8-components-feedback-dialog-stories" class="badge ok as-toggle">3 stories</label>
         
       </div>
     </div>
@@ -1713,10 +1996,10 @@ size?: Size = l</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-7-components-feedback-dialog-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-7-components-feedback-dialog-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-8-components-feedback-dialog-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-components-feedback-dialog-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-7-components-feedback-dialog-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-8-components-feedback-dialog-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1846,9 +2129,9 @@ UNSTABLE_portalContainer?: Element = document.body</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Divider</h2>
       <div class="badges">
-        <label for="c-8-components-data-display-divider-props" class="badge ok as-toggle">5 prop types</label>
-        <label for="c-8-components-data-display-divider-info" class="badge info as-toggle">1 info</label>
-        <label for="c-8-components-data-display-divider-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-9-components-data-display-divider-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-9-components-data-display-divider-info" class="badge info as-toggle">1 info</label>
+        <label for="c-9-components-data-display-divider-stories" class="badge ok as-toggle">3 stories</label>
         
       </div>
     </div>
@@ -1860,10 +2143,10 @@ UNSTABLE_portalContainer?: Element = document.body</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-8-components-data-display-divider-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-8-components-data-display-divider-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-9-components-data-display-divider-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-9-components-data-display-divider-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-8-components-data-display-divider-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-9-components-data-display-divider-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -1998,9 +2281,9 @@ variant?: DividerVariant = fullWidth</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FlavorProvider</h2>
       <div class="badges">
-        <label for="c-9-introduction-flavorprovider-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-9-introduction-flavorprovider-info" class="badge info as-toggle">1 info</label>
-        <label for="c-9-introduction-flavorprovider-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-10-introduction-flavorprovider-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-10-introduction-flavorprovider-info" class="badge info as-toggle">1 info</label>
+        <label for="c-10-introduction-flavorprovider-stories" class="badge ok as-toggle">2 stories</label>
         
       </div>
     </div>
@@ -2012,10 +2295,10 @@ variant?: DividerVariant = fullWidth</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-9-introduction-flavorprovider-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-9-introduction-flavorprovider-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-10-introduction-flavorprovider-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-10-introduction-flavorprovider-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-9-introduction-flavorprovider-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-10-introduction-flavorprovider-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2107,9 +2390,9 @@ flavor?: Flavor = pepper</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Grid</h2>
       <div class="badges">
-        <label for="c-10-components-layout-grid-props" class="badge ok as-toggle">7 prop types</label>
-        <label for="c-10-components-layout-grid-info" class="badge info as-toggle">1 info</label>
-        <label for="c-10-components-layout-grid-stories" class="badge ok as-toggle">11 stories</label>
+        <label for="c-11-components-layout-grid-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-11-components-layout-grid-info" class="badge info as-toggle">1 info</label>
+        <label for="c-11-components-layout-grid-stories" class="badge ok as-toggle">11 stories</label>
         
       </div>
     </div>
@@ -2121,10 +2404,10 @@ flavor?: Flavor = pepper</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-10-components-layout-grid-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-10-components-layout-grid-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-11-components-layout-grid-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-11-components-layout-grid-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-10-components-layout-grid-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-11-components-layout-grid-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2470,9 +2753,9 @@ wrap?: GridWrap = wrap</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> LinkButton</h2>
       <div class="badges">
-        <label for="c-11-components-actions-linkbutton-props" class="badge ok as-toggle">11 prop types</label>
-        <label for="c-11-components-actions-linkbutton-info" class="badge info as-toggle">1 info</label>
-        <label for="c-11-components-actions-linkbutton-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-12-components-actions-linkbutton-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-12-components-actions-linkbutton-info" class="badge info as-toggle">1 info</label>
+        <label for="c-12-components-actions-linkbutton-stories" class="badge ok as-toggle">7 stories</label>
         
       </div>
     </div>
@@ -2484,10 +2767,10 @@ wrap?: GridWrap = wrap</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-11-components-actions-linkbutton-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-11-components-actions-linkbutton-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-12-components-actions-linkbutton-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-12-components-actions-linkbutton-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-11-components-actions-linkbutton-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-12-components-actions-linkbutton-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2736,9 +3019,9 @@ width?: ButtonWidth = auto</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Loader</h2>
       <div class="badges">
-        <label for="c-12-components-feedback-loader-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-12-components-feedback-loader-info" class="badge info as-toggle">1 info</label>
-        <label for="c-12-components-feedback-loader-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-13-components-feedback-loader-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-13-components-feedback-loader-info" class="badge info as-toggle">1 info</label>
+        <label for="c-13-components-feedback-loader-stories" class="badge ok as-toggle">3 stories</label>
         
       </div>
     </div>
@@ -2750,10 +3033,10 @@ width?: ButtonWidth = auto</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-12-components-feedback-loader-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-12-components-feedback-loader-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-13-components-feedback-loader-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-13-components-feedback-loader-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-12-components-feedback-loader-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-13-components-feedback-loader-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2849,9 +3132,9 @@ size?: LoaderSize = m</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Paper</h2>
       <div class="badges">
-        <label for="c-13-components-surfaces-paper-props" class="badge ok as-toggle">3 prop types</label>
-        <label for="c-13-components-surfaces-paper-info" class="badge info as-toggle">1 info</label>
-        <label for="c-13-components-surfaces-paper-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-14-components-surfaces-paper-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-14-components-surfaces-paper-info" class="badge info as-toggle">1 info</label>
+        <label for="c-14-components-surfaces-paper-stories" class="badge ok as-toggle">4 stories</label>
         
       </div>
     </div>
@@ -2863,10 +3146,10 @@ size?: LoaderSize = m</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-13-components-surfaces-paper-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-13-components-surfaces-paper-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-14-components-surfaces-paper-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-14-components-surfaces-paper-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-13-components-surfaces-paper-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-14-components-surfaces-paper-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -2976,9 +3259,9 @@ square?: boolean = false</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> RadioGroup</h2>
       <div class="badges">
-        <label for="c-14-components-forms-radio-props" class="badge ok as-toggle">5 prop types</label>
-        <label for="c-14-components-forms-radio-info" class="badge info as-toggle">1 info</label>
-        <label for="c-14-components-forms-radio-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-15-components-forms-radio-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-15-components-forms-radio-info" class="badge info as-toggle">1 info</label>
+        <label for="c-15-components-forms-radio-stories" class="badge ok as-toggle">4 stories</label>
         
       </div>
     </div>
@@ -2990,10 +3273,10 @@ square?: boolean = false</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-14-components-forms-radio-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-14-components-forms-radio-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-15-components-forms-radio-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-15-components-forms-radio-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-14-components-forms-radio-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-15-components-forms-radio-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3128,9 +3411,9 @@ validationBehavior?: &quot;native&quot; | &quot;aria&quot; = &#39;native&#39;</c
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Select</h2>
       <div class="badges">
-        <label for="c-15-components-forms-select-props" class="badge ok as-toggle">9 prop types</label>
-        <label for="c-15-components-forms-select-info" class="badge info as-toggle">1 info</label>
-        <label for="c-15-components-forms-select-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-16-components-forms-select-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-16-components-forms-select-info" class="badge info as-toggle">1 info</label>
+        <label for="c-16-components-forms-select-stories" class="badge ok as-toggle">6 stories</label>
         
       </div>
     </div>
@@ -3142,10 +3425,10 @@ validationBehavior?: &quot;native&quot; | &quot;aria&quot; = &#39;native&#39;</c
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-15-components-forms-select-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-15-components-forms-select-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-16-components-forms-select-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-16-components-forms-select-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-15-components-forms-select-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-16-components-forms-select-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3343,9 +3626,9 @@ width?: SelectWidth</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SnackBar</h2>
       <div class="badges">
-        <label for="c-16-components-feedback-snackbar-props" class="badge ok as-toggle">3 prop types</label>
-        <label for="c-16-components-feedback-snackbar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-16-components-feedback-snackbar-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-17-components-feedback-snackbar-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-17-components-feedback-snackbar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-17-components-feedback-snackbar-stories" class="badge ok as-toggle">2 stories</label>
         
       </div>
     </div>
@@ -3357,10 +3640,10 @@ width?: SelectWidth</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-16-components-feedback-snackbar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-16-components-feedback-snackbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-17-components-feedback-snackbar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-17-components-feedback-snackbar-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-16-components-feedback-snackbar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-17-components-feedback-snackbar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3477,9 +3760,9 @@ style?: StyleOrFunction&lt;ToastRegionRenderProps&lt;SnackBarContent&gt;&gt;</co
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Stack</h2>
       <div class="badges">
-        <label for="c-17-components-layout-stack-props" class="badge ok as-toggle">5 prop types</label>
-        <label for="c-17-components-layout-stack-info" class="badge info as-toggle">1 info</label>
-        <label for="c-17-components-layout-stack-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-18-components-layout-stack-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-18-components-layout-stack-info" class="badge info as-toggle">1 info</label>
+        <label for="c-18-components-layout-stack-stories" class="badge ok as-toggle">7 stories</label>
         
       </div>
     </div>
@@ -3491,10 +3774,10 @@ style?: StyleOrFunction&lt;ToastRegionRenderProps&lt;SnackBarContent&gt;&gt;</co
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-17-components-layout-stack-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-17-components-layout-stack-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-18-components-layout-stack-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-18-components-layout-stack-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-17-components-layout-stack-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-18-components-layout-stack-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3703,9 +3986,9 @@ justifyContent?: StackJustifyContent = normal</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Sticker</h2>
       <div class="badges">
-        <label for="c-18-components-data-display-sticker-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-18-components-data-display-sticker-info" class="badge info as-toggle">1 info</label>
-        <label for="c-18-components-data-display-sticker-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-19-components-data-display-sticker-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-19-components-data-display-sticker-info" class="badge info as-toggle">1 info</label>
+        <label for="c-19-components-data-display-sticker-stories" class="badge ok as-toggle">3 stories</label>
         
       </div>
     </div>
@@ -3717,10 +4000,10 @@ justifyContent?: StackJustifyContent = normal</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-18-components-data-display-sticker-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-18-components-data-display-sticker-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-19-components-data-display-sticker-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-19-components-data-display-sticker-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-18-components-data-display-sticker-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-19-components-data-display-sticker-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3822,9 +4105,9 @@ size?: StickerSize = m</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Switch</h2>
       <div class="badges">
-        <label for="c-19-components-forms-switch-props" class="badge ok as-toggle">8 prop types</label>
-        <label for="c-19-components-forms-switch-info" class="badge info as-toggle">1 info</label>
-        <label for="c-19-components-forms-switch-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-20-components-forms-switch-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-20-components-forms-switch-info" class="badge info as-toggle">1 info</label>
+        <label for="c-20-components-forms-switch-stories" class="badge ok as-toggle">6 stories</label>
         
       </div>
     </div>
@@ -3836,10 +4119,10 @@ size?: StickerSize = m</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-19-components-forms-switch-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-19-components-forms-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-20-components-forms-switch-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-20-components-forms-switch-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-19-components-forms-switch-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-20-components-forms-switch-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4012,9 +4295,9 @@ style?: StyleOrFunction&lt;SwitchRenderProps&gt;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Table</h2>
       <div class="badges">
-        <label for="c-20-components-data-display-table-props" class="badge ok as-toggle">8 prop types</label>
-        <label for="c-20-components-data-display-table-info" class="badge info as-toggle">1 info</label>
-        <label for="c-20-components-data-display-table-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-21-components-data-display-table-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-21-components-data-display-table-info" class="badge info as-toggle">1 info</label>
+        <label for="c-21-components-data-display-table-stories" class="badge ok as-toggle">2 stories</label>
         
       </div>
     </div>
@@ -4026,10 +4309,10 @@ style?: StyleOrFunction&lt;SwitchRenderProps&gt;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-20-components-data-display-table-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-20-components-data-display-table-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-21-components-data-display-table-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-21-components-data-display-table-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-20-components-data-display-table-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-21-components-data-display-table-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4199,9 +4482,9 @@ style?: StyleOrFunction&lt;TableRenderProps&gt;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tabs</h2>
       <div class="badges">
-        <label for="c-21-components-navigation-tabs-props" class="badge ok as-toggle">5 prop types</label>
-        <label for="c-21-components-navigation-tabs-info" class="badge info as-toggle">1 info</label>
-        <label for="c-21-components-navigation-tabs-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-22-components-navigation-tabs-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-22-components-navigation-tabs-info" class="badge info as-toggle">1 info</label>
+        <label for="c-22-components-navigation-tabs-stories" class="badge ok as-toggle">3 stories</label>
         
       </div>
     </div>
@@ -4213,10 +4496,10 @@ style?: StyleOrFunction&lt;TableRenderProps&gt;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-21-components-navigation-tabs-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-21-components-navigation-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-22-components-navigation-tabs-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-22-components-navigation-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-21-components-navigation-tabs-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-22-components-navigation-tabs-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4339,9 +4622,9 @@ style?: StyleOrFunction&lt;TabRenderProps&gt;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TextField</h2>
       <div class="badges">
-        <label for="c-22-components-forms-textfield-props" class="badge ok as-toggle">12 prop types</label>
-        <label for="c-22-components-forms-textfield-info" class="badge info as-toggle">1 info</label>
-        <label for="c-22-components-forms-textfield-stories" class="badge ok as-toggle">13 stories</label>
+        <label for="c-23-components-forms-textfield-props" class="badge ok as-toggle">12 prop types</label>
+        <label for="c-23-components-forms-textfield-info" class="badge info as-toggle">1 info</label>
+        <label for="c-23-components-forms-textfield-stories" class="badge ok as-toggle">13 stories</label>
         
       </div>
     </div>
@@ -4353,10 +4636,10 @@ style?: StyleOrFunction&lt;TabRenderProps&gt;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-22-components-forms-textfield-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-22-components-forms-textfield-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-23-components-forms-textfield-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-23-components-forms-textfield-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-22-components-forms-textfield-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-23-components-forms-textfield-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4641,9 +4924,9 @@ width?: TextFieldWidth</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Typography</h2>
       <div class="badges">
-        <label for="c-23-components-data-display-typography-props" class="badge ok as-toggle">5 prop types</label>
-        <label for="c-23-components-data-display-typography-info" class="badge info as-toggle">1 info</label>
-        <label for="c-23-components-data-display-typography-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-24-components-data-display-typography-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-24-components-data-display-typography-info" class="badge info as-toggle">1 info</label>
+        <label for="c-24-components-data-display-typography-stories" class="badge ok as-toggle">6 stories</label>
         
       </div>
     </div>
@@ -4655,10 +4938,10 @@ width?: TextFieldWidth</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-23-components-data-display-typography-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-23-components-data-display-typography-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-24-components-data-display-typography-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-24-components-data-display-typography-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-23-components-data-display-typography-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-24-components-data-display-typography-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
