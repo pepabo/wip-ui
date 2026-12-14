@@ -25,7 +25,7 @@
     width: adapter.get-radio-child-background-width();
     height: adapter.get-radio-child-background-height();
     border-radius: 50%;
-    box-shadow: 0 0 0 .0625rem adapter.get-radio-border-color();
+    box-shadow: 0 0 0 adapter.get-radio-border-size() adapter.get-radio-border-color();
     background-image: radial-gradient(circle closest-side, adapter.get-radio-text-color($states: (selected)) 98%, transparent);
     background-repeat: no-repeat;
     background-position: center;
@@ -35,7 +35,7 @@
 
   &[data-selected] {
     &:before {
-      box-shadow: 0 0 0 .0625rem adapter.get-radio-border-color($states: (selected));
+      box-shadow: 0 0 0 adapter.get-radio-border-size() adapter.get-radio-border-color($states: (selected));
       background-size: adapter.get-radio-child-foreground-width() adapter.get-radio-child-foreground-height();
     }
   }
