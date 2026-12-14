@@ -1,8 +1,64 @@
+@use 'sass:list';
 @use '@pepabo-inhouse/adapter' as adapter;
+@use '@pepabo-inhouse/adapter/mixins' as adapter-mixins;
 
 $marker-size: adapter.get-sizing-scale-size(24);
 $marker-gap: adapter.get-spacing-size(xs);
 $line-size: adapter.get-border-size(m);
+
+// 画面幅の段 = boundary トークンの段。一番小さい段は基準（メディアクエリなし）なので除く
+$breakpoints: ();
+@each $bp in adapter.get-boundary-sizes() {
+  @if $bp != adapter.get-boundary-size-first-key() {
+    $breakpoints: list.append($breakpoints, $bp);
+  }
+}
+
+@mixin horizontal {
+  flex-direction: row;
+
+  ._item {
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 0;
+    text-align: center;
+  }
+
+  ._item::after {
+    top: calc(#{$marker-size} / 2 - #{$line-size} / 2);
+    right: calc(-50% + #{$marker-size} / 2 + #{$marker-gap});
+    bottom: auto;
+    left: calc(50% + #{$marker-size} / 2 + #{$marker-gap});
+    width: auto;
+    height: $line-size;
+  }
+}
+
+@mixin vertical {
+  flex-direction: column;
+
+  ._item {
+    flex: 0 1 auto;
+    flex-direction: row;
+    align-items: flex-start;
+    padding-bottom: adapter.get-spacing-size(l);
+    text-align: start;
+  }
+
+  ._item:last-child {
+    padding-bottom: 0;
+  }
+
+  ._item::after {
+    top: calc(#{$marker-size} + #{adapter.get-spacing-size(xxs)});
+    right: auto;
+    bottom: adapter.get-spacing-size(xxs);
+    left: calc(#{$marker-size} / 2 - #{$line-size} / 2);
+    width: $line-size;
+    height: auto;
+  }
+}
 
 .wip-stepper {
   display: flex;
@@ -29,7 +85,7 @@ $line-size: adapter.get-border-size(m);
     border: $line-size solid adapter.get-border-color(light, mid_emphasis);
     border-radius: 50%;
     background-color: adapter.get-primitive-color(white);
-    color: adapter.get-text-color(light, low_emphasis);
+    color: adapter.get-text-color(light, mid_emphasis);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
@@ -40,7 +96,6 @@ $line-size: adapter.get-border-size(m);
     min-width: 0;
   }
 
-  // 文字の大きさは List の title と description にそろえる
   ._label {
     @include adapter.text($level: s);
     color: adapter.get-text-color(light, high_emphasis);
@@ -51,8 +106,6 @@ $line-size: adapter.get-border-size(m);
     color: adapter.get-text-color(light, mid_emphasis);
   }
 
-  // 現在地は塗り、完了は枠とチェック、これからは薄い枠と番号。
-  // 色は Switch の ON と同じ neutral 800（文字の high_emphasis と同じ黒）
   ._item[data-state='current'] {
     ._marker {
       border-color: adapter.get-semantic-color(neutral, 800);
@@ -74,7 +127,6 @@ $line-size: adapter.get-border-size(m);
     color: adapter.get-text-color(light, mid_emphasis);
   }
 
-  // エラーは状態にかかわらず負の色で示す
   ._item[data-invalid] {
     ._marker {
       border-color: adapter.get-semantic-color(negative, 500);
@@ -103,46 +155,22 @@ $line-size: adapter.get-border-size(m);
   }
 
   &.-orientation-horizontal {
-    flex-direction: row;
-
-    ._item {
-      flex: 1 1 0;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    ._item::after {
-      top: calc(#{$marker-size} / 2 - #{$line-size} / 2);
-      right: calc(-50% + #{$marker-size} / 2 + #{$marker-gap});
-      left: calc(50% + #{$marker-size} / 2 + #{$marker-gap});
-      height: $line-size;
-    }
+    @include horizontal;
   }
 
   &.-orientation-vertical {
-    flex-direction: column;
+    @include vertical;
+  }
 
-    ._item {
-      flex-direction: row;
-      align-items: flex-start;
-      padding-bottom: adapter.get-spacing-size(l);
-    }
+  @each $bp in $breakpoints {
+    @include adapter-mixins.mq-boundary(up, $bp) {
+      &.-orientation-#{$bp}-horizontal {
+        @include horizontal;
+      }
 
-    ._item:last-child {
-      padding-bottom: 0;
-    }
-
-    ._item::after {
-      top: calc(#{$marker-size} + #{adapter.get-spacing-size(xxs)});
-      bottom: adapter.get-spacing-size(xxs);
-      left: calc(#{$marker-size} / 2 - #{$line-size} / 2);
-      width: $line-size;
-    }
-
-    // 1.5em はラベルの行の高さ（text s の line-height）。em の token はない
-    ._body {
-      padding-top: calc((#{$marker-size} - 1.5em) / 2);
+      &.-orientation-#{$bp}-vertical {
+        @include vertical;
+      }
     }
   }
 }
