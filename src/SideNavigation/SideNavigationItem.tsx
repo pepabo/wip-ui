@@ -29,7 +29,6 @@ export const SideNavigationItem = ({
   children,
   ...props
 }: SideNavigationItemProps) => {
-  // 新しいタブで開く項目は、Link と同じく、アイコンと読み上げ用の文をコンポーネントが付ける
   const opensInNewTab = props.target === '_blank'
 
   return (

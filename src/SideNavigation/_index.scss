@@ -30,19 +30,16 @@
       background-color: adapter.get-background-overlay-color(light, $state: hover);
     }
 
-    // 現在地は、hover より濃い selected の状態の色と太字で示す
     &[aria-current='page'] {
       background-color: adapter.get-background-overlay-color(light, $state: selected);
       font-weight: bold;
     }
 
     &[data-focus-visible] {
-      // フォーカスリングは inhouse の関数にそろえる。行の中に収めるため内側に出す
       outline: adapter.get-focus-ring-outline();
       outline-offset: -1 * adapter.get-focus-ring-size();
     }
 
-    // 使えない状態は、Checkbox や Select と同じ inhouse の透明度で示す
     &[data-disabled] {
       opacity: adapter.get-disabled-surface-opacity();
       cursor: default;
@@ -58,8 +55,7 @@
     justify-content: center;
     min-width: adapter.get-sizing-scale-size(16);
     font-size: adapter.get-font-size(m);
-    line-height: 1; // token にない値（単位なしの 1。アイコンの行の高さを文字サイズと同じにする）
-  }
+    line-height: 1;  }
 
   ._label {
     flex: 1;
@@ -72,7 +68,6 @@
 }
 
 .wip-side-navigation-section {
-  // まとまりの間を空け、見出しが下の項目に付いて見えるようにする
   &:not(:first-child) {
     margin-top: adapter.get-spacing-size(s);
   }
