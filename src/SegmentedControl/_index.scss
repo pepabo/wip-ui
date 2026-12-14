@@ -14,7 +14,7 @@ $track-padding: adapter.get-border-size(l); // 0.125rem
   width: max-content;
   max-width: 100%;
   // 高さは Button・TextField の m と合わせる
-  height: 2.5rem;
+  height: adapter.get-interactive-component-height(m);
   padding: $track-padding;
   vertical-align: middle;
   background-color: adapter.get-surface-color(light);
