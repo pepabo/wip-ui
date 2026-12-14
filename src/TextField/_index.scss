@@ -1,6 +1,5 @@
 @use "@pepabo-inhouse/textfield" as textfield;
 @use '@pepabo-inhouse/adapter' as adapter;
-@use "@pepabo-inhouse/adapter/functions" as adapter-functions;
 
 .wip-textfield {
   @include textfield.style();
@@ -15,7 +14,7 @@
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
-    margin-bottom: adapter-functions.get-gap-size($level: xs);;
+    margin-bottom: adapter.get-gap-size($level: xs);;
   }
 
   & ._label {
@@ -51,6 +50,6 @@
     @include adapter.text($level: xs);
     color: adapter.get-semantic-color(negative, 600);
     display: block;
-    margin-top: adapter-functions.get-gap-size($level: xxs);
+    margin-top: adapter.get-gap-size($level: xxs);
   }
 }
