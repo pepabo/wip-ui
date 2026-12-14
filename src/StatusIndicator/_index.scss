@@ -7,20 +7,12 @@
   position: relative;
   vertical-align: middle;
 
-  --wip-status-indicator-color: #{adapter.get-semantic-color(neutral, 500)};
-
-  @each $color in (informative, positive, negative, notice) {
-    &.-color-#{$color} {
-      --wip-status-indicator-color: #{adapter.get-semantic-color($color, 600)};
-    }
-  }
-
   ._dot {
     flex-shrink: 0;
     width: 0.625rem;
     height: 0.625rem;
     border-radius: 50%;
-    background-color: var(--wip-status-indicator-color);
+    background-color: adapter.get-semantic-color(neutral, 500);
   }
 
   // 処理中の印
@@ -29,7 +21,7 @@
     box-sizing: border-box;
     width: adapter.get-sizing-scale-size(12);
     height: adapter.get-sizing-scale-size(12);
-    border: adapter.get-border-size(l) solid var(--wip-status-indicator-color);
+    border: adapter.get-border-size(l) solid adapter.get-semantic-color(neutral, 500);
     border-top-color: transparent;
     border-radius: 50%;
     animation: wip-status-indicator-spin 1s linear infinite;
@@ -43,6 +35,19 @@
   ._label {
     @include adapter.text($level: s, $density: dense);
     color: adapter.get-text-color(light, mid_emphasis);
+  }
+
+  @each $color in (informative, positive, negative, notice) {
+    &.-color-#{$color} {
+      ._dot {
+        background-color: adapter.get-semantic-color($color, 600);
+      }
+
+      ._spinner {
+        border-color: adapter.get-semantic-color($color, 600);
+        border-top-color: transparent;
+      }
+    }
   }
 }
 
