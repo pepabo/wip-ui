@@ -5,13 +5,15 @@ import { GLOBALS_UPDATED } from 'storybook/internal/core-events'
 import { Cell, Column, Row, Table, TableBody, TableHeader } from '../Table'
 import { type FlavorName, getColorsByFlavor } from '../Token/Color/byFlavor'
 
-const capitalize = (name: string) => name.charAt(0).toUpperCase() + name.slice(1)
+export const capitalize = (name: string) => name.charAt(0).toUpperCase() + name.slice(1)
+
+type GlobalsHandler = (payload: { globals: { flavor?: string } }) => void
 
 type DocsContextValue = {
   store?: { userGlobals?: { globals?: { flavor?: string } } }
   channel?: {
-    on: (event: string, handler: (payload: { globals: { flavor?: string } }) => void) => void
-    off: (event: string, handler: (payload: { globals: { flavor?: string } }) => void) => void
+    on: (event: string, handler: GlobalsHandler) => void
+    off: (event: string, handler: GlobalsHandler) => void
   }
 }
 
@@ -25,7 +27,7 @@ const useDocsFlavor = (): FlavorName => {
   useEffect(() => {
     const channel = context.channel
     if (!channel) return
-    const handle = ({ globals }: { globals: { flavor?: string } }) => {
+    const handle: GlobalsHandler = ({ globals }) => {
       if (globals.flavor) setFlavor(globals.flavor as FlavorName)
     }
     channel.on(GLOBALS_UPDATED, handle)
@@ -34,16 +36,13 @@ const useDocsFlavor = (): FlavorName => {
   return flavor
 }
 
-/** プリミティブカラーの系統とレベル範囲。系統はフレーバーによって違うため、選んでいるフレーバーのトークンから作る */
 export const PrimitiveColorTable = () => {
   const flavor = useDocsFlavor()
   const { primitive } = getColorsByFlavor(flavor)
   const rows = Object.entries(primitive).map(([name, colorObj]) => {
-    const levels = Object.keys(colorObj)
-      .map((level) => Number.parseInt(level, 10))
-      .sort((a, b) => a - b)
-    const first = levels[0]
-    const last = levels[levels.length - 1]
+    const levels = Object.keys(colorObj).map(Number)
+    const first = Math.min(...levels)
+    const last = Math.max(...levels)
     return { name: capitalize(name), range: first === last ? `${first}` : `${first}〜${last}` }
   })
   return (

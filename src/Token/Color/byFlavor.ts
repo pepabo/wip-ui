@@ -32,17 +32,15 @@ const rgbaToHex = (rgba: { r: number; g: number; b: number }): string => {
   return `#${toHex(rgba.r)}${toHex(rgba.g)}${toHex(rgba.b)}`
 }
 
-const convertToHexColors = (
-  colorTokens: Record<string, { value: { r: number; g: number; b: number } }>
-): Record<string, string> => {
+type ColorScale = Record<string, { value: { r: number; g: number; b: number } }>
+
+const convertToHexColors = (colorTokens: ColorScale): Record<string, string> => {
   const result: Record<string, string> = {}
   for (const [level, token] of Object.entries(colorTokens)) {
     result[level] = rgbaToHex(token.value)
   }
   return result
 }
-
-type ColorScale = Record<string, { value: { r: number; g: number; b: number } }>
 
 // 色の系統（brown など）はフレーバーによって違うため、名前を決め打ちせずトークンにあるものをすべて取り出す
 const convertAll = (group: Record<string, ColorScale>): Record<string, Record<string, string>> => {

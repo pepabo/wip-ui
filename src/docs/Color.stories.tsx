@@ -2,10 +2,9 @@ import { Divider } from '../Divider'
 import { Stack } from '../Stack'
 import { type FlavorName, getColorsByFlavor } from '../Token/Color/byFlavor'
 import { Typography } from '../Typography'
+import { capitalize } from './PrimitiveColorTable'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
-
-const capitalize = (name: string) => name.charAt(0).toUpperCase() + name.slice(1)
 
 const ColorStrip = ({ name, colorObj }: { name: string; colorObj: Record<string, string> }) => {
   const levels = Object.keys(colorObj).sort(
