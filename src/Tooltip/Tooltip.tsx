@@ -6,7 +6,6 @@ import {
 } from 'react-aria-components'
 import clsx from 'clsx'
 
-// トリガーとの距離は固定で、使う側に変えさせない
 export type TooltipProps = Omit<AriaTooltipProps, 'offset' | 'crossOffset'>
 
 export const Tooltip = ({ className, ...props }: TooltipProps) => {

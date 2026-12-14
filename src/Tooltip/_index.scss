@@ -2,10 +2,8 @@
 
 .wip-tooltip {
   @include adapter.text($level: xs, $density: dense);
-  // token にない値（sizing scale は 312px の次が存在しない）
   max-width: 20rem;
   padding: adapter.get-spacing-size(xxs) adapter.get-spacing-size(xs);
-  // 背景の色によらず目立つように、暗い面に白い文字で表示する
   background-color: adapter.get-surface-color(dark, primary);
   color: adapter.get-text-color(dark, high_emphasis);
   border-radius: adapter.get-radius-size(m);
