@@ -30,16 +30,7 @@ export const ListItem = ({
   trailing,
   className,
   children,
-  // リンクだけが持つ props。ボタンの行には渡さない
   href,
-  hrefLang,
-  target,
-  rel,
-  download,
-  ping,
-  referrerPolicy,
-  routerOptions,
-  onClick,
   ...props
 }: ListItemProps) => {
   const content = (
@@ -62,19 +53,7 @@ export const ListItem = ({
 
   // href があればリンク、onPress があればボタン、どちらもなければ押せない行にする
   const row = href ? (
-    <AriaLink
-      className="_row -interactive"
-      href={href}
-      hrefLang={hrefLang}
-      target={target}
-      rel={rel}
-      download={download}
-      ping={ping}
-      referrerPolicy={referrerPolicy}
-      routerOptions={routerOptions}
-      onClick={onClick}
-      {...props}
-    >
+    <AriaLink className="_row -interactive" href={href} {...props}>
       {content}
     </AriaLink>
   ) : props.onPress ? (
