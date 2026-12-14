@@ -20,7 +20,7 @@
 
   ._label {
     @include adapter.text($level: s);
-    font-weight: 600;
+    font-weight: bold;
   }
 
   ._caption {
@@ -170,7 +170,7 @@
     @include adapter.text($level: xs);
     padding: adapter.get-spacing-size(s) adapter.get-spacing-size(m) adapter.get-spacing-size(xxs);
     color: adapter.get-text-color(light, mid_emphasis);
-    font-weight: 600;
+    font-weight: bold;
   }
 
   ._item {
