@@ -2,7 +2,11 @@
 @use '@pepabo-inhouse/adapter/mixins' as adapter-mixins;
 
 $breakpoints: (xs, s, m, l, xl, xxl);
-$padding-sizes: (xxs, xs, s, m, l, xl, xxl);
+$padding-sizes: (none, xxs, xs, s, m, l, xl, xxl);
+
+@function padding-size($size) {
+  @return if($size == none, 0, adapter.get-spacing-size($size));
+}
 
 .wip-paper {
   border-radius: adapter.get-radius-size(l);
@@ -45,25 +49,17 @@ $padding-sizes: (xxs, xs, s, m, l, xl, xxl);
     border-radius: 0;
   }
 
-  &.-padding-none {
-    padding: 0;
-  }
-
   @each $size in $padding-sizes {
     &.-padding-#{$size} {
-      padding: adapter.get-spacing-size($size);
+      padding: padding-size($size);
     }
   }
 
   @each $bp in $breakpoints {
     @include adapter-mixins.mq-boundary(up, $bp) {
-      &.-padding-#{$bp}-none {
-        padding: 0;
-      }
-
       @each $size in $padding-sizes {
         &.-padding-#{$bp}-#{$size} {
-          padding: adapter.get-spacing-size($size);
+          padding: padding-size($size);
         }
       }
     }

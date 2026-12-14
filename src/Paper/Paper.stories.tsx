@@ -3,6 +3,9 @@ import { Paper } from './Paper'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+const elevations = [0, 1, 2, 3, 4, 5, 6] as const
+const paddings = ['none', 'xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl'] as const
+
 const meta = {
   title: 'Components/Surfaces/Paper',
   component: Paper,
@@ -13,7 +16,7 @@ const meta = {
   argTypes: {
     elevation: {
       control: 'select',
-      options: [0, 1, 2, 3, 4, 5, 6],
+      options: elevations,
     },
     outlined: {
       control: 'boolean',
@@ -23,7 +26,7 @@ const meta = {
     },
     padding: {
       control: 'select',
-      options: ['none', 'xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl'],
+      options: paddings,
     },
   },
 } satisfies Meta<typeof Paper>
@@ -45,7 +48,7 @@ export const Elevation: Story = {
   name: 'elevation',
   render: () => (
     <Stack flexDirection="row" gap="s">
-      {([0, 1, 2, 3, 4, 5, 6] as const).map((elevation) => (
+      {elevations.map((elevation) => (
         <Paper key={elevation} elevation={elevation}>
           {elevation}
         </Paper>
@@ -56,7 +59,12 @@ export const Elevation: Story = {
 
 export const Outlined: Story = {
   name: 'outlined',
-  render: () => <Paper outlined>outlined</Paper>,
+  render: () => (
+    <Stack flexDirection="row" gap="s">
+      <Paper outlined>outlined</Paper>
+      <Paper outlined={false}>outlined=false</Paper>
+    </Stack>
+  ),
 }
 
 export const Square: Story = {
@@ -68,7 +76,7 @@ export const Padding: Story = {
   name: 'padding',
   render: () => (
     <Stack flexDirection="row" gap="s" alignItems="flex-start">
-      {(['none', 'xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl'] as const).map((padding) => (
+      {paddings.map((padding) => (
         <Paper key={padding} outlined padding={padding}>
           {padding}
         </Paper>
