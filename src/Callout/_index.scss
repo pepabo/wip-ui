@@ -16,14 +16,16 @@ $icon-size: adapter.get-sizing-scale-size(20);
   gap: adapter.get-gap-size(s);
 
   // 地 / 文字の段。neutral だけ地を 50、notice だけ文字を 900 にする
-  $colors: (
-    informative: (100, 800),
-    neutral: (50, 800),
-    negative: (100, 800),
-    notice: (100, 900),
-    positive: (100, 800),
-  );
-  @each $color, $levels in $colors {
+  @each $color,
+    $levels
+      in (
+        informative: (100, 800),
+        neutral: (50, 800),
+        negative: (100, 800),
+        notice: (100, 900),
+        positive: (100, 800)
+      )
+  {
     &.-color-#{$color} {
       background-color: adapter.get-semantic-color($color, list.nth($levels, 1));
       color: adapter.get-semantic-color($color, list.nth($levels, 2));
