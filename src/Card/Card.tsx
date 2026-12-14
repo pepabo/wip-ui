@@ -33,32 +33,10 @@ export const Card = ({
   size = 'm',
   className,
   children,
-  // リンクだけが持つ props。ボタンには渡さない
-  href,
-  hrefLang,
-  target,
-  rel,
-  download,
-  ping,
-  referrerPolicy,
-  routerOptions,
-  onClick,
   ...props
 }: CardProps) => {
-  const actionArea = href ? (
-    <AriaLink
-      className="_action-area"
-      href={href}
-      hrefLang={hrefLang}
-      target={target}
-      rel={rel}
-      download={download}
-      ping={ping}
-      referrerPolicy={referrerPolicy}
-      routerOptions={routerOptions}
-      onClick={onClick}
-      {...props}
-    >
+  const actionArea = props.href ? (
+    <AriaLink className="_action-area" {...props}>
       {children}
     </AriaLink>
   ) : (
