@@ -183,6 +183,11 @@
       background: adapter.get-background-overlay-color(light, $state: hover);
     }
 
+    &[data-focus-visible] {
+      outline: adapter.get-focus-ring-outline();
+      outline-offset: calc(-1 * #{adapter.get-focus-ring-size()});
+    }
+
     &[data-disabled] {
       cursor: default;
 

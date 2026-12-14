@@ -66,7 +66,8 @@ import { MultiSelect, MultiSelectItem } from 'wip-ui'
 ### 状態
 
 - [should] 権限不足や他の選択に依存して変更できない場合は isDisabled を指定する
-- [should] 特定の選択肢だけを選べなくする場合は、その MultiSelectItem に isDisabled を指定する
+- [should] 特定の選択肢だけを選べなくする場合は、その MultiSelectItem に isDisabled を指定する。isDisabled の選択肢は「すべて選択」の対象にならない
+- 必須（isRequired）と、エラーの表示には対応していない
 
 ## 文言
 
@@ -76,7 +77,7 @@ import { MultiSelect, MultiSelectItem } from 'wip-ui'
 ## アクセシビリティ
 
 - [must] label を省略する場合は aria-label を付与する
-- 開くと検索欄にフォーカスが移り、矢印キーで選択肢を移動し、Space か Enter でチェックを切り替える。「すべて選択」には Tab で移動する。Escape で閉じる
+- 開くと検索欄にフォーカスが移り、矢印キーで選択肢を移動し、Enter でチェックを切り替える（Space は検索欄に空白が入る）。「すべて選択」には Tab で移動する。Escape で閉じる（選択は変わらない）
 
 ## 実装
 

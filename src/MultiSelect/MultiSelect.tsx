@@ -1,6 +1,15 @@
 'use client'
 
-import { Children, isValidElement, type ReactNode, useId, useState } from 'react'
+import {
+  Children,
+  Fragment,
+  isValidElement,
+  type ReactNode,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from 'react'
 import {
   Autocomplete as AriaAutocomplete,
   Button as AriaButton,
@@ -59,21 +68,27 @@ export interface MultiSelectProps {
 interface ItemEntry {
   id: Key
   label: string
+  isDisabled: boolean
 }
 
 const collectItems = (children: ReactNode): ItemEntry[] => {
   const entries: ItemEntry[] = []
   for (const child of Children.toArray(children)) {
     if (!isValidElement(child)) continue
+    if (child.type === Fragment) {
+      entries.push(...collectItems((child.props as { children?: ReactNode }).children))
+      continue
+    }
     if (child.type === MultiSelectSection) {
       entries.push(...collectItems((child.props as MultiSelectSectionProps).children))
       continue
     }
     if (child.type === MultiSelectItem) {
-      const { id, textValue, children: label } = child.props as MultiSelectItemProps
+      const { id, textValue, children: label, isDisabled } = child.props as MultiSelectItemProps
       entries.push({
         id,
         label: textValue ?? (typeof label === 'string' ? label : String(id)),
+        isDisabled: isDisabled === true,
       })
     }
   }
@@ -98,10 +113,20 @@ export const MultiSelect = ({
   const labelId = useId()
   const captionId = useId()
   const valueId = useId()
+  const buttonId = useId()
+  const rootRef = useRef<HTMLDivElement>(null)
+  const defaultKeys = useRef(new Set(defaultSelectedKeys ?? []))
   const [inputValue, setInputValue] = useState('')
-  const [internalKeys, setInternalKeys] = useState<Set<Key>>(
-    () => new Set(defaultSelectedKeys ?? [])
-  )
+  const [internalKeys, setInternalKeys] = useState<Set<Key>>(() => new Set(defaultKeys.current))
+
+  // フォームのリセットで、非制御の選択を初期値に戻す
+  useEffect(() => {
+    const form = rootRef.current?.closest('form')
+    if (!form) return
+    const reset = () => setInternalKeys(new Set(defaultKeys.current))
+    form.addEventListener('reset', reset)
+    return () => form.removeEventListener('reset', reset)
+  }, [])
   const { contains } = useFilter({ sensitivity: 'base' })
 
   const items = collectItems(children)
@@ -114,10 +139,15 @@ export const MultiSelect = ({
 
   // ListBox の Ctrl+A などで 'all' が渡ることがあるため、常に id の集合にそろえる
   const handleListSelection = (keys: Selection) => {
-    updateSelection(keys === 'all' ? new Set(items.map((item) => item.id)) : new Set(keys))
+    updateSelection(
+      keys === 'all'
+        ? new Set(items.filter((item) => !item.isDisabled).map((item) => item.id))
+        : new Set(keys)
+    )
   }
 
-  const visibleItems = items.filter((item) => contains(item.label, inputValue))
+  // 「すべて選択」の対象は、検索で表示中かつ選べる（isDisabled でない）選択肢
+  const visibleItems = items.filter((item) => !item.isDisabled && contains(item.label, inputValue))
   const visibleSelectedCount = visibleItems.filter((item) => selected.has(item.id)).length
   const allVisibleSelected = visibleItems.length > 0 && visibleSelectedCount === visibleItems.length
 
@@ -137,14 +167,19 @@ export const MultiSelect = ({
 
   const classNames = clsx('wip-multi-select', `-size-${size}`, className)
   const popoverClassNames = clsx('wip-multi-select-popover', `-size-${size}`)
-  const labelledBy = label ? `${labelId} ${valueId}` : undefined
+  // 欄の名前は「ラベル + 選んだ値」。label が無いときは aria-label を自分の id で参照して値を続ける
+  const labelledBy = label
+    ? `${labelId} ${valueId}`
+    : ariaLabel
+      ? `${buttonId} ${valueId}`
+      : undefined
 
   return (
-    <div className={classNames} data-disabled={isDisabled || undefined}>
+    <div ref={rootRef} className={classNames} data-disabled={isDisabled || undefined}>
       {(label || caption) && (
         <span className="_label-container">
           {label && (
-            <AriaLabel id={labelId} className="_label">
+            <AriaLabel id={labelId} htmlFor={buttonId} className="_label">
               {label}
             </AriaLabel>
           )}
@@ -157,6 +192,7 @@ export const MultiSelect = ({
       )}
       <AriaDialogTrigger onOpenChange={(isOpen) => !isOpen && setInputValue('')}>
         <AriaButton
+          id={buttonId}
           className="_select"
           isDisabled={isDisabled}
           aria-label={label ? undefined : ariaLabel}
@@ -217,6 +253,7 @@ export const MultiSelect = ({
               <AriaListBox
                 className="_listbox"
                 selectionMode="multiple"
+                escapeKeyBehavior="none"
                 selectedKeys={selected}
                 onSelectionChange={handleListSelection}
                 renderEmptyState={() => <div className="_empty">一致する選択肢はありません</div>}
@@ -229,7 +266,13 @@ export const MultiSelect = ({
       </AriaDialogTrigger>
       {name &&
         [...selected].map((key) => (
-          <input key={String(key)} type="hidden" name={name} value={String(key)} />
+          <input
+            key={String(key)}
+            type="hidden"
+            name={name}
+            value={String(key)}
+            disabled={isDisabled}
+          />
         ))}
     </div>
   )
