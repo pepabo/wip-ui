@@ -49,7 +49,7 @@
 
   ._label {
     @include adapter.text($level: s, $density: dense);
-    color: adapter.get-text-color(light, mid_emphasis);
+    color: adapter.get-text-color(light, high_emphasis);
   }
 
   @each $color in (informative, positive, negative, notice) {
