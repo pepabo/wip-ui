@@ -1,7 +1,6 @@
 @use '@pepabo-inhouse/adapter' as adapter;
 
 .wip-divider {
-  // 線は控えめにし、地と面の境は余白で分ける
   $line: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
 
   border: none;
