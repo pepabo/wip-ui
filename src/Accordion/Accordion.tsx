@@ -3,9 +3,9 @@
 import {
   DisclosureGroup as AriaDisclosureGroup,
   type DisclosureGroupProps as AriaDisclosureGroupProps,
+  composeRenderProps,
 } from 'react-aria-components'
-
-import { composeClassName } from '../utils/composeClassName'
+import clsx from 'clsx'
 
 export interface AccordionProps extends AriaDisclosureGroupProps {
   /** セクションの間に区切り線を入れるか */
@@ -21,7 +21,9 @@ export const Accordion = ({
 }: AccordionProps) => {
   return (
     <AriaDisclosureGroup
-      className={composeClassName(className, 'wip-accordion', divided && '-divided')}
+      className={composeRenderProps(className, (className) =>
+        clsx('wip-accordion', divided && '-divided', className)
+      )}
       allowsMultipleExpanded={allowsMultipleExpanded}
       {...props}
     />

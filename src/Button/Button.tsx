@@ -1,9 +1,11 @@
 'use client'
 
-import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react-aria-components'
+import {
+  Button as AriaButton,
+  type ButtonProps as AriaButtonProps,
+  composeRenderProps,
+} from 'react-aria-components'
 import clsx from 'clsx'
-
-import { composeClassName } from '../utils/composeClassName'
 
 import type { FC, ReactNode } from 'react'
 import type { ButtonAppearance, ButtonColor, ButtonSize, ButtonWidth } from './types'
@@ -37,13 +39,15 @@ export const Button: FC<Props> = ({
   className,
   ...props
 }) => {
-  const classNames = composeClassName(
-    className,
-    'wip-button',
-    `-appearance-${appearance}`,
-    `-color-${color}`,
-    `-size-${size}`,
-    `-width-${width}`
+  const classNames = composeRenderProps(className, (className) =>
+    clsx(
+      'wip-button',
+      `-appearance-${appearance}`,
+      `-color-${color}`,
+      `-size-${size}`,
+      `-width-${width}`,
+      className
+    )
   )
 
   // leading または trailing が指定されている場合

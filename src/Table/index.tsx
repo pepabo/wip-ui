@@ -5,6 +5,7 @@ import {
   Cell,
   Column,
   ColumnResizer,
+  composeRenderProps,
   ResizableTableContainer,
   Row,
   TableBody,
@@ -12,8 +13,7 @@ import {
   TableLoadMoreItem,
   type TableProps,
 } from 'react-aria-components'
-
-import { composeClassName } from '../utils/composeClassName'
+import clsx from 'clsx'
 
 import type { FC } from 'react'
 import './_index.scss'
@@ -21,7 +21,7 @@ import './_index.scss'
 interface Props extends TableProps {}
 
 export const Table: FC<Props> = ({ className, children, ...props }) => {
-  const classNames = composeClassName(className, 'wip-table')
+  const classNames = composeRenderProps(className, (className) => clsx('wip-table', className))
 
   return (
     <AriaTable className={classNames} {...props}>

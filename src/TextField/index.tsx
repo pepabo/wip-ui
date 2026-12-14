@@ -8,9 +8,9 @@ import {
   TextArea as AriaTextArea,
   TextField as AriaTextField,
   type TextFieldProps as AriaTextFieldProps,
+  composeRenderProps,
 } from 'react-aria-components'
-
-import { composeClassName } from '../utils/composeClassName'
+import clsx from 'clsx'
 
 import type { FC } from 'react'
 import './_index.scss'
@@ -50,13 +50,15 @@ export const TextField: FC<Props> = (props) => {
     ...ariaProps
   } = props
 
-  const classNames = composeClassName(
-    className,
-    'wip-textfield',
-    '-appearance-outlined',
-    `-size-${size}`,
-    `-width-${width}`,
-    `-color-${color}`
+  const classNames = composeRenderProps(className, (className) =>
+    clsx(
+      'wip-textfield',
+      '-appearance-outlined',
+      `-size-${size}`,
+      `-width-${width}`,
+      `-color-${color}`,
+      className
+    )
   )
 
   return (
