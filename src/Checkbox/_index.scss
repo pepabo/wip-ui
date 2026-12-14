@@ -25,6 +25,6 @@
   // inhouse の mixin が状態ごとに radius を書いているので !important で上書きする
   &,
   &::before {
-    border-radius: 0.25rem !important;
+    border-radius: adapter.get-sizing-scale-size(4) !important;
   }
 }
