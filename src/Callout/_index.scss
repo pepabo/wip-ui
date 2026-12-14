@@ -1,3 +1,4 @@
+@use 'sass:list';
 @use 'sass:math';
 @use '@pepabo-inhouse/adapter' as adapter;
 
@@ -13,55 +14,28 @@ $icon-size: 1.25rem;
   padding: adapter.get-spacing-size(s);
   border-radius: adapter.get-radius-size(l); // 面の段 l
   gap: adapter.get-gap-size(s);
+
+  // 地 / 文字の段。neutral だけ地を 50、notice だけ文字を 900 にする
+  $colors: (
+    informative: (100, 800),
+    neutral: (50, 800),
+    negative: (100, 800),
+    notice: (100, 900),
+    positive: (100, 800),
+  );
+  @each $color, $levels in $colors {
+    &.-color-#{$color} {
+      background-color: adapter.get-semantic-color($color, list.nth($levels, 1));
+      color: adapter.get-semantic-color($color, list.nth($levels, 2));
+    }
+  }
+
   // ページに埋め込む部品なので影は付けない（フラットが原則。影は浮いているものだけ）。
-  // outline の枠は border ではなく内側の box-shadow で描き、flat と高さをそろえる
-
-  &.-color {
-    &-informative {
-      background-color: adapter.get-semantic-color(informative, 100);
-      color: adapter.get-semantic-color(informative, 800);
-
-      &.-appearance-outline {
-        background-color: transparent;
-        box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-semantic-color(informative, 800);
-      }
-    }
-    &-neutral {
-      background-color: adapter.get-semantic-color(neutral, 50);
-      color: adapter.get-semantic-color(neutral, 800);
-
-      &.-appearance-outline {
-        background-color: transparent;
-        box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-semantic-color(neutral, 800);
-      }
-    }
-    &-negative {
-      background-color: adapter.get-semantic-color(negative, 100);
-      color: adapter.get-semantic-color(negative, 800);
-
-      &.-appearance-outline {
-        background-color: transparent;
-        box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-semantic-color(negative, 800);
-      }
-    }
-    &-notice {
-      background-color: adapter.get-semantic-color(notice, 100);
-      color: adapter.get-semantic-color(notice, 900);
-
-      &.-appearance-outline {
-        background-color: transparent;
-        box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-semantic-color(notice, 900);
-      }
-    }
-    &-positive {
-      background-color: adapter.get-semantic-color(positive, 100);
-      color: adapter.get-semantic-color(positive, 800);
-
-      &.-appearance-outline {
-        background-color: transparent;
-        box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-semantic-color(positive, 800);
-      }
-    }
+  // outline の枠は border ではなく内側の box-shadow で描き、flat と高さをそろえる。
+  // 枠の色は文字色（currentColor）と同じ段にそろえる
+  &.-appearance-outline {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 adapter.get-border-size(m) currentColor;
   }
 
   // アイコンと操作は、本文が何行になっても先頭行にそろえる（中央に寄せない）
