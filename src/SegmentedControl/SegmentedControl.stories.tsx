@@ -19,6 +19,7 @@ const meta = {
   },
   args: {
     'aria-label': '期間',
+    defaultSelectedKey: 'day',
     children: null,
   },
   render: (args) => (
@@ -45,12 +46,12 @@ export const Width: Story = {
   render: () => (
     <div style={{ width: 400 }}>
       <Stack gap="m">
-        <SegmentedControl aria-label="期間" width="auto">
+        <SegmentedControl aria-label="期間" defaultSelectedKey="day" width="auto">
           <SegmentedControlItem id="day">日</SegmentedControlItem>
           <SegmentedControlItem id="week">週</SegmentedControlItem>
           <SegmentedControlItem id="month">月</SegmentedControlItem>
         </SegmentedControl>
-        <SegmentedControl aria-label="期間" width="full">
+        <SegmentedControl aria-label="期間" defaultSelectedKey="day" width="full">
           <SegmentedControlItem id="day">日</SegmentedControlItem>
           <SegmentedControlItem id="week">週</SegmentedControlItem>
           <SegmentedControlItem id="month">月</SegmentedControlItem>
@@ -77,7 +78,7 @@ export const IsDisabled: Story = {
 export const SegmentedControlItemIsDisabled: Story = {
   name: 'SegmentedControlItem isDisabled',
   render: () => (
-    <SegmentedControl aria-label="期間">
+    <SegmentedControl aria-label="期間" defaultSelectedKey="day">
       <SegmentedControlItem id="day">日</SegmentedControlItem>
       <SegmentedControlItem id="week">週</SegmentedControlItem>
       <SegmentedControlItem id="month" isDisabled>

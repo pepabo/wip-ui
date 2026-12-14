@@ -1,6 +1,5 @@
 'use client'
 
-import { Children, isValidElement, type ReactNode } from 'react'
 import {
   ToggleButtonGroup as AriaToggleButtonGroup,
   type ToggleButtonGroupProps as AriaToggleButtonGroupProps,
@@ -8,9 +7,11 @@ import {
 } from 'react-aria-components'
 import clsx from 'clsx'
 
+import type { ReactNode } from 'react'
+
 type SegmentedControlWidth = 'auto' | 'full'
 
-export interface SegmentedControlProps
+interface SegmentedControlBaseProps
   extends Omit<
     AriaToggleButtonGroupProps,
     | 'selectionMode'
@@ -23,12 +24,6 @@ export interface SegmentedControlProps
     | 'className'
     | 'style'
   > {
-  /** 選ばれている SegmentedControlItem の id（制御する場合） */
-  selectedKey?: Key
-  /** 初期に選ばれている SegmentedControlItem の id。省略すると先頭の項目 */
-  defaultSelectedKey?: Key
-  /** 選ばれている項目が変わったときに、その id を受け取る */
-  onSelectionChange?: (key: Key) => void
   /** 幅。full で親の幅いっぱいに広がる */
   width?: SegmentedControlWidth
   /** 追加するクラス */
@@ -36,14 +31,25 @@ export interface SegmentedControlProps
   children: ReactNode
 }
 
-const getFirstItemKey = (children: ReactNode): Key | undefined => {
-  for (const child of Children.toArray(children)) {
-    if (isValidElement<{ id?: Key }>(child) && child.props.id !== undefined) {
-      return child.props.id
-    }
-  }
-  return undefined
+interface UncontrolledProps {
+  /** 初期に選ばれている SegmentedControlItem の id */
+  defaultSelectedKey: Key
+  selectedKey?: never
+  /** 選ばれている項目が変わったときに、その id を受け取る */
+  onSelectionChange?: (key: Key) => void
 }
+
+interface ControlledProps {
+  defaultSelectedKey?: never
+  /** 選ばれている SegmentedControlItem の id */
+  selectedKey: Key
+  /** 選ばれている項目が変わったときに、その id を受け取る */
+  onSelectionChange: (key: Key) => void
+}
+
+// 常にどれか 1 つが選ばれている部品なので、初期値か選択中の id のどちらかを必ず渡す
+export type SegmentedControlProps = SegmentedControlBaseProps &
+  (UncontrolledProps | ControlledProps)
 
 export const SegmentedControl = ({
   selectedKey,
@@ -54,15 +60,13 @@ export const SegmentedControl = ({
   children,
   ...props
 }: SegmentedControlProps) => {
-  const initialKey = defaultSelectedKey ?? getFirstItemKey(children)
-
   return (
     <AriaToggleButtonGroup
       className={clsx('wip-segmented-control', `-width-${width}`, className)}
       selectionMode="single"
       disallowEmptySelection
       selectedKeys={selectedKey !== undefined ? [selectedKey] : undefined}
-      defaultSelectedKeys={initialKey !== undefined ? [initialKey] : undefined}
+      defaultSelectedKeys={defaultSelectedKey !== undefined ? [defaultSelectedKey] : undefined}
       onSelectionChange={(keys) => {
         // disallowEmptySelection のため、keys は常に 1 つの id を持つ
         const [key] = keys

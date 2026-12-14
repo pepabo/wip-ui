@@ -44,6 +44,7 @@ import { SegmentedControl, SegmentedControlItem } from 'wip-ui'
 
 - [should] 選択肢は、ラベルをすべて見せたまま 1 行に収まる数にする（目安は 5 個まで）
 - [should] 対象の現在の状態に合う選択肢を初期値にする
+- [avoid] 選ばれている選択肢を、あとから一覧から外さない。どれも選ばれていない状態になる
 
 ### 無効
 
@@ -65,9 +66,8 @@ import { SegmentedControl, SegmentedControlItem } from 'wip-ui'
 ## アクセシビリティ
 
 - [must] SegmentedControl に aria-label を付与し、何を切り替えるものかを伝える。見える見出しがある場合は aria-labelledby でそれを指す
-- ラジオボタンのグループとして読み上げられる。矢印キーで選択肢を移動し、Space か Enter で選択する
+- ラジオボタンのグループとして読み上げられる。Tab で先頭の選択肢に入り、矢印キーで選択肢を移動し、Space か Enter で選択する
 
 ## 実装
 
 - SegmentedControl は role="radiogroup"、SegmentedControlItem は role="radio" の `<button>` として描画される
-- [should] 初期値は defaultSelectedKey（制御する場合は selectedKey と onSelectionChange）で指定する
