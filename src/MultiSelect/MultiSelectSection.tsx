@@ -7,7 +7,6 @@ import type { ReactNode } from 'react'
 export interface MultiSelectSectionProps {
   /** グループの見出し */
   title: string
-  /** MultiSelectItem */
   children: ReactNode
 }
 

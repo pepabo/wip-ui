@@ -53,7 +53,6 @@ export interface MultiSelectProps {
   'aria-label'?: string
   /** 追加するクラス */
   className?: string
-  /** MultiSelectItem か MultiSelectSection */
   children: ReactNode
 }
 
