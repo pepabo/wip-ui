@@ -3,12 +3,13 @@
 .wip-link {
   // 文字の大きさと太さは、置いた場所から引き継ぐ
   text-decoration-line: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: adapter.get-border-size(m);
+  // 文字の大きさに合わせて動く値なので em で書く（token にない値）
   text-underline-offset: 0.2em;
   border-radius: adapter.get-radius-size(m);
   cursor: pointer;
 
-  // 下線は文字の色を薄めて引き、hover で文字と同じ濃さにする
+  // 下線は文字の色を薄めて引き、hover で文字と同じ濃さにする（40% は token にない値）
   text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
 
   &[data-hovered] {
@@ -44,6 +45,7 @@
     }
   }
 
+  // アイコンの位置と大きさは文字に合わせて動く値なので em で書く（token にない値）
   ._new-tab-icon {
     margin-left: 0.125em;
     font-size: 1em;
