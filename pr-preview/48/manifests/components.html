@@ -599,7 +599,7 @@
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Stepper</h2>
       <div class="badges">
-        <label for="c-0-components-data-display-stepper-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-0-components-data-display-stepper-props" class="badge ok as-toggle">3 prop types</label>
         <label for="c-0-components-data-display-stepper-info" class="badge info as-toggle">1 info</label>
         <label for="c-0-components-data-display-stepper-stories" class="badge ok as-toggle">5 stories</label>
         
@@ -633,7 +633,7 @@
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">4 prop types</span>
+              <span class="badge ok">3 prop types</span>
             </div>
             <pre><code>Component: src/Stepper/index.tsx::Stepper</code></pre>
             <pre><code>Props:</code></pre>
@@ -648,14 +648,9 @@ activeIndex: number
 aria-label: string
 
 /**
- * 追加するクラス
+ * 並べる向き。レスポンシブ対応
  */
-className?: string
-
-/**
- * 並べる向き
- */
-orientation?: StepperOrientation = horizontal</code></pre>
+orientation?: Responsive&lt;StepperOrientation&gt; = horizontal</code></pre>
           </div>
         </div>
     
