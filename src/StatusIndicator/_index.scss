@@ -19,7 +19,7 @@
     flex-shrink: 0;
     width: 0.625rem;
     height: 0.625rem;
-    border-radius: 50%; // 真円にする（token にない値）
+    border-radius: 50%;
     background-color: var(--wip-status-indicator-color);
   }
 
@@ -31,7 +31,7 @@
     height: adapter.get-sizing-scale-size(12);
     border: adapter.get-border-size(l) solid var(--wip-status-indicator-color);
     border-top-color: transparent;
-    border-radius: 50%; // 真円にする（token にない値）
+    border-radius: 50%;
     animation: wip-status-indicator-spin 1s linear infinite;
 
     // 動きを減らす設定のときは、回さずに欠けた円のまま止める
