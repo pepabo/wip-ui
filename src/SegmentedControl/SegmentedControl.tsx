@@ -33,7 +33,6 @@ export interface SegmentedControlProps
   width?: SegmentedControlWidth
   /** 追加するクラス */
   className?: string
-  /** SegmentedControlItem */
   children: ReactNode
 }
 
