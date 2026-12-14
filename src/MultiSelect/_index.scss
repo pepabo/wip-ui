@@ -114,11 +114,11 @@ $panel-padding: adapter.get-spacing-size(xs);
     outline: none;
   }
 
+  // 検索欄と「すべて選択」は、一覧の上に区切り線つきで並ぶ段
+  ._search,
   ._search {
     position: relative;
     display: block;
-    padding: $panel-padding;
-    border-bottom: 1px solid adapter.get-border-color(light, mid_emphasis);
   }
 
   ._search-icon {
@@ -155,11 +155,6 @@ $panel-padding: adapter.get-spacing-size(xs);
     &::-webkit-search-cancel-button {
       display: none;
     }
-  }
-
-  ._select-all {
-    padding: $panel-padding;
-    border-bottom: 1px solid adapter.get-border-color(light, mid_emphasis);
   }
 
   ._listbox {

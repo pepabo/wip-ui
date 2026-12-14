@@ -19,8 +19,12 @@ import {
 import clsx from 'clsx'
 
 import { Icon } from '../Icon'
-import { MultiSelectItem } from './MultiSelectItem'
-import { MultiSelectSection } from './MultiSelectSection'
+import {
+  MultiSelectItem,
+  MultiSelectItemContent,
+  type MultiSelectItemProps,
+} from './MultiSelectItem'
+import { MultiSelectSection, type MultiSelectSectionProps } from './MultiSelectSection'
 
 type MultiSelectSize = 's' | 'm' | 'l'
 
@@ -65,19 +69,11 @@ const collectItems = (children: ReactNode): ItemEntry[] => {
   for (const child of Children.toArray(children)) {
     if (!isValidElement(child)) continue
     if (child.type === MultiSelectSection) {
-      entries.push(...collectItems((child.props as { children?: ReactNode }).children))
+      entries.push(...collectItems((child.props as MultiSelectSectionProps).children))
       continue
     }
     if (child.type === MultiSelectItem) {
-      const {
-        id,
-        textValue,
-        children: label,
-      } = child.props as {
-        id: Key
-        textValue?: string
-        children?: ReactNode
-      }
+      const { id, textValue, children: label } = child.props as MultiSelectItemProps
       entries.push({
         id,
         label: textValue ?? (typeof label === 'string' ? label : String(id)),
@@ -138,9 +134,12 @@ export const MultiSelect = ({
     updateSelection(next)
   }
 
-  const selectedLabels = items.filter((item) => selected.has(item.id)).map((item) => item.label)
+  const valueText = items
+    .filter((item) => selected.has(item.id))
+    .map((item) => item.label)
+    .join('、')
 
-  const classNames = clsx('wip-multi-select', `-size-${size}`, isDisabled && '-disabled', className)
+  const classNames = clsx('wip-multi-select', `-size-${size}`, className)
   const popoverClassNames = clsx('wip-multi-select-popover', `-size-${size}`)
   const labelledBy = label ? `${labelId} ${valueId}` : undefined
 
@@ -168,13 +167,9 @@ export const MultiSelect = ({
           aria-labelledby={labelledBy}
           aria-describedby={caption ? captionId : undefined}
         >
-          <span className="_value" data-placeholder={selectedLabels.length === 0 || undefined}>
-            <span
-              id={valueId}
-              className="_value-text"
-              title={selectedLabels.length > 0 ? selectedLabels.join('、') : undefined}
-            >
-              {selectedLabels.length > 0 ? selectedLabels.join('、') : placeholder}
+          <span className="_value" data-placeholder={!valueText || undefined}>
+            <span id={valueId} className="_value-text" title={valueText || undefined}>
+              {valueText || placeholder}
             </span>
             {/* 親の幅が決まっていない場所でも選んだ数で幅が変わらないよう、プレースホルダーと選択肢の中でいちばん長いものを幅の基準にする */}
             <span aria-hidden="true" className="_value-sizer">
@@ -215,17 +210,13 @@ export const MultiSelect = ({
                     onChange={toggleVisible}
                   >
                     {({ isSelected, isIndeterminate, isDisabled: isCheckboxDisabled }) => (
-                      <>
-                        <span
-                          aria-hidden="true"
-                          className={clsx('wip-checkbox', '_checkbox', {
-                            '--selected': isSelected,
-                            '--mixed': isIndeterminate,
-                            '--disabled': isCheckboxDisabled,
-                          })}
-                        />
-                        <span className="_item-label">すべて選択</span>
-                      </>
+                      <MultiSelectItemContent
+                        isSelected={isSelected}
+                        isIndeterminate={isIndeterminate}
+                        isDisabled={isCheckboxDisabled}
+                      >
+                        すべて選択
+                      </MultiSelectItemContent>
                     )}
                   </AriaCheckbox>
                 </div>
