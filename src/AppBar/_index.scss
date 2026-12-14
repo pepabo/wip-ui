@@ -6,8 +6,6 @@
 
   ._content {
     justify-content: space-between;
-    // inhouse は左右 8px だが、wip-ui は inhouse の ._body（左右 8px）を描かないので端から 8px しかない。
-    // 他のライブラリ（Material / Primer / Carbon）と同じ 16px にする
     padding-right: adapter.get-spacing-size(m);
     padding-left: adapter.get-spacing-size(m);
   }
@@ -17,8 +15,6 @@
   }
 }
 
-// Leading / Trailing は中身（ロゴ・ボタン・パンくず）を縦の中央にそろえる箱。
-// ただの div だとインライン要素の行の余りで中身が下にずれ、バーの高さも伸びるため flex にする
 .wip-app-bar-leading,
 .wip-app-bar-trailing {
   display: flex;
