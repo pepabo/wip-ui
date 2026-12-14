@@ -7,6 +7,8 @@ import type { Responsive } from '../types/responsive'
 
 export type PaperPadding = 'none' | 'xxs' | 'xs' | 's' | 'm' | 'l' | 'xl' | 'xxl'
 
+const DEFAULT_PADDING: Responsive<PaperPadding> = { xxs: 'm', m: 'l' }
+
 export interface PaperProps extends ComponentProps<'div'> {
   /** 影の強さ（0-6）。値が大きいほど浮き上がって見える */
   elevation?: 0 | 1 | 2 | 3 | 4 | 5 | 6
@@ -14,7 +16,7 @@ export interface PaperProps extends ComponentProps<'div'> {
   outlined?: boolean
   /** trueにすると角丸を無効化する */
   square?: boolean
-  /** 面の内側の余白。レスポンシブ対応 */
+  /** 面の内側の余白。レスポンシブ対応。既定は 900px 未満で m、それ以上で l */
   padding?: Responsive<PaperPadding>
 }
 
@@ -23,7 +25,7 @@ export function Paper({
   elevation = 0,
   outlined = elevation === 0,
   square = false,
-  padding = 'l',
+  padding = DEFAULT_PADDING,
   className,
   ...props
 }: PaperProps) {
@@ -33,7 +35,7 @@ export function Paper({
     `wip-paper--elevation-${effectiveElevation}`,
     outlined && 'wip-paper--outlined',
     square && 'wip-paper--square',
-    responsiveClasses('padding', padding, 'l'),
+    responsiveClasses('padding', padding, 'm'),
     className
   )
 

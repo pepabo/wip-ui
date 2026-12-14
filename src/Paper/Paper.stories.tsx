@@ -40,7 +40,6 @@ export const Playground: Story = {
     elevation: 0,
     outlined: true,
     square: false,
-    padding: 'l',
   },
 }
 
