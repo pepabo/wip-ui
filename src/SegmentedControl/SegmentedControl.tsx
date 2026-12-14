@@ -36,7 +36,6 @@ export interface SegmentedControlProps
   children: ReactNode
 }
 
-// 常にどれか 1 つが選ばれている状態にするため、初期値には先頭の項目の id を使う
 const getFirstItemKey = (children: ReactNode): Key | undefined => {
   for (const child of Children.toArray(children)) {
     if (isValidElement<{ id?: Key }>(child) && child.props.id !== undefined) {
