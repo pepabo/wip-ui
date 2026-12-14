@@ -2,10 +2,7 @@
 @use 'sass:list';
 
 // InhouseにSwitchがないので、一時的に各自のスタイルを定義する
-// 輪郭の色は Checkbox / Radio と同じ。太さは細い溝が見えるよう 2px のまま
-$switch-border-size: adapter.get-border-size($level: l); // 0.125rem
-
-// つまみは溝の端から全周 3px（枠 2px ＋ この 1px。Carbon と同じ間合い）。高さの約 8 割。小さいとスイッチ感が弱い
+$switch-border-size: adapter.get-border-size($level: l);
 $switch-thumb-gap: adapter.get-border-size(m);
 
 // 押下時の波紋の半径（内側から外側へ）
@@ -16,7 +13,6 @@ $switch-ripple-radii: (
 );
 
 @function get-switch-color($color) {
-  // オンの塗りは Button の色にそろえる（Tab の下線と同じ考え方）
   @if $color == 'neutral' {
     @return adapter.get-button-surface-color($color: neutral);
   } @else if $color == 'interactive' {
@@ -55,8 +51,6 @@ $switch-ripple-radii: (
   // 200ms は token にない値（get-transition-value は 0）
   transition: background-color 200ms, border-color 200ms;
   forced-color-adjust: none;
-  // オフの溝は neutral 200 で塗る（Checkbox / Radio の枠と同じ色。50 / 100 だと白いつまみや well の上で消える）。
-  // 枠も同じ色にして、つまみの間合いだけを枠の太さで作る。選択で黒塗りになる
   background: adapter.get-semantic-color(neutral, 200);
   border: $switch-border-size solid adapter.get-semantic-color(neutral, 200);
 
@@ -68,13 +62,11 @@ $switch-ripple-radii: (
     top: 50%;
     transform: translateY(-50%);
     left: $switch-thumb-gap;
-    // つまみはどの状態でも白（surface primary）。溝の塗りでオン／オフを見せる（Carbon / iOS と同じ型）。disabled は全体の透過で区別する
     background: adapter.get-surface-color(light, primary);
     // 200ms / 300ms は token にない値
     transition: transform 200ms ease-in-out, box-shadow 300ms ease-out, opacity 200ms ease-in-out;
   }
 
-  // 寸法は高さから導く。溝の幅は高さの 2 倍（Carbon / Primer / Fluent と同じ比）。短いと つまみの移動が見えずスイッチ感が弱い
   @each $size,
     $height
       in (
@@ -94,13 +86,13 @@ $switch-ripple-radii: (
       height: $height - $switch-thumb-gap * 2;
     }
 
-    // Selected state - thumb position（content-box なので内側の幅 = width。移動量 = 幅 − つまみ − 1px × 2 = 高さ。右も 1px 残る）
+    // Selected state - thumb position
     .aria-switch[data-selected] &.-size-#{$size} ._thumb {
       transform: translate($height, -50%);
     }
   }
 
-  // Disabled state（溝の色は基底のまま。全体の透過だけで区別する）
+  // Disabled state
   .aria-switch[data-disabled] & {
     opacity: adapter.get-disabled-surface-opacity();
   }
@@ -112,7 +104,6 @@ $switch-ripple-radii: (
 
   // Focus state
   .aria-switch[data-focus-visible]:not([data-disabled]) & {
-    // フォーカスリングは inhouse の関数にそろえる
     outline: adapter.get-focus-ring-outline();
     outline-offset: adapter.get-focus-ring-outline-offset();
   }
@@ -131,7 +122,7 @@ $switch-ripple-radii: (
       0 0 0 list.nth($switch-ripple-radii, 3) color-mix(in lch, get-switch-color(neutral) 20%, transparent);
   }
 
-  // Color variants（選択時の塗りと、押下の波紋の透過率（内側から外側へ）だけが色ごとに変わる）
+  // Color variants
   @each $color,
     $ripple
       in (
