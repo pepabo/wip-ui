@@ -6,13 +6,9 @@ import {
 } from 'react-aria-components'
 import clsx from 'clsx'
 
-import type { ReactNode } from 'react'
-
-export interface AccordionProps extends Omit<AriaDisclosureGroupProps, 'children'> {
+export interface AccordionProps extends AriaDisclosureGroupProps {
   /** セクションの間に区切り線を入れるか */
   divided?: boolean
-  /** AccordionItem */
-  children: ReactNode
 }
 
 export const Accordion = ({
@@ -20,7 +16,6 @@ export const Accordion = ({
   allowsMultipleExpanded = true,
   divided = false,
   className,
-  children,
   ...props
 }: AccordionProps) => {
   return (
@@ -28,8 +23,6 @@ export const Accordion = ({
       className={clsx('wip-accordion', divided && '-divided', className)}
       allowsMultipleExpanded={allowsMultipleExpanded}
       {...props}
-    >
-      {children}
-    </AriaDisclosureGroup>
+    />
   )
 }

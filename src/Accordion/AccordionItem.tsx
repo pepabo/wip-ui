@@ -6,22 +6,10 @@ import {
 } from 'react-aria-components'
 import clsx from 'clsx'
 
-import type { ReactNode } from 'react'
-
 // 開閉の状態は Accordion の expandedKeys で決まり、項目ごとの指定は効かないため外す
 export interface AccordionItemProps
-  extends Omit<
-    AriaDisclosureProps,
-    'children' | 'isExpanded' | 'defaultExpanded' | 'onExpandedChange'
-  > {
-  /** AccordionTrigger と AccordionContent */
-  children: ReactNode
-}
+  extends Omit<AriaDisclosureProps, 'isExpanded' | 'defaultExpanded' | 'onExpandedChange'> {}
 
-export const AccordionItem = ({ className, children, ...props }: AccordionItemProps) => {
-  return (
-    <AriaDisclosure className={clsx('wip-accordion-item', className)} {...props}>
-      {children}
-    </AriaDisclosure>
-  )
+export const AccordionItem = ({ className, ...props }: AccordionItemProps) => {
+  return <AriaDisclosure className={clsx('wip-accordion-item', className)} {...props} />
 }
