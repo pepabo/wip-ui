@@ -2,7 +2,7 @@
 
 .wip-tooltip {
   @include adapter.text($level: xs, $density: dense);
-  max-width: 20rem;
+  max-width: adapter.get-sizing-scale-size(312);
   padding: adapter.get-spacing-size(xxs) adapter.get-spacing-size(xs);
   background-color: adapter.get-surface-color(dark, primary);
   color: adapter.get-text-color(dark, high_emphasis);
