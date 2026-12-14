@@ -3,7 +3,6 @@
 import {
   Disclosure as AriaDisclosure,
   type DisclosureProps as AriaDisclosureProps,
-  type Key,
 } from 'react-aria-components'
 import clsx from 'clsx'
 
@@ -15,10 +14,6 @@ export interface AccordionItemProps
     AriaDisclosureProps,
     'children' | 'isExpanded' | 'defaultExpanded' | 'onExpandedChange'
   > {
-  /** セクションの id。Accordion の defaultExpandedKeys と expandedKeys で、このセクションを指す */
-  id?: Key
-  /** セクションを使えない状態にするか */
-  isDisabled?: boolean
   /** AccordionTrigger と AccordionContent */
   children: ReactNode
 }
