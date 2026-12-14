@@ -30,17 +30,17 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-// ロゴの代わりの画像。LOGO の文字だけ。暗い地に重ねる例では白にする
-const logoSrc = (color: 'black' | 'white') =>
+// ロゴの代わりの画像。LOGO の文字だけ。fill は地の色に合わせて呼び出し側で決める
+const logoSrc = (fill: string) =>
   `data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="32"><text x="0" y="23" font-family="sans-serif" font-size="20" font-weight="bold" fill="${color === 'black' ? '#141414' : '#fff'}">LOGO</text></svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="32"><text x="0" y="23" font-family="sans-serif" font-size="20" font-weight="bold" fill="${fill}">LOGO</text></svg>`
   )}`
 
-const childrenOf = (logo: 'black' | 'white') => (
+const childrenOf = (logoFill: string) => (
   <>
     <AppBarLeading>
       <a href="/">
-        <img src={logoSrc(logo)} alt="サービス名" />
+        <img src={logoSrc(logoFill)} alt="サービス名" />
       </a>
     </AppBarLeading>
     <AppBarTrailing>
@@ -50,7 +50,7 @@ const childrenOf = (logo: 'black' | 'white') => (
     </AppBarTrailing>
   </>
 )
-const children = childrenOf('black')
+const children = childrenOf('#141414')
 
 export const Playground: Story = {
   args: {
@@ -66,7 +66,7 @@ export const Appearance: Story = {
     <Stack gap="s">
       <AppBar appearance="white">{children}</AppBar>
       <div style={{ background: '#333' }}>
-        <AppBar appearance="transparent">{childrenOf('white')}</AppBar>
+        <AppBar appearance="transparent">{childrenOf('#fff')}</AppBar>
       </div>
     </Stack>
   ),
