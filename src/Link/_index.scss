@@ -4,12 +4,10 @@
   // 文字の大きさと太さは、置いた場所から引き継ぐ
   text-decoration-line: underline;
   text-decoration-thickness: adapter.get-border-size(m);
-  // 文字の大きさに合わせて動く値なので em で書く（token にない値）
   text-underline-offset: 0.2em;
   border-radius: adapter.get-radius-size(m);
   cursor: pointer;
 
-  // 下線は文字の色を薄めて引き、hover で文字と同じ濃さにする（40% は token にない値）
   text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
 
   &[data-hovered] {
@@ -17,18 +15,15 @@
   }
 
   &[data-focus-visible] {
-    // フォーカスリングは inhouse の関数にそろえる
     outline: adapter.get-focus-ring-outline();
     outline-offset: adapter.get-focus-ring-outline-offset();
   }
 
-  // 使えない状態は、Checkbox や Select と同じ inhouse の透明度で示す
   &[data-disabled] {
     cursor: not-allowed;
     opacity: adapter.get-disabled-surface-opacity();
   }
 
-  // hover では、文字の色を一段薄くする
   &.-color-neutral {
     color: adapter.get-text-color(light, high_emphasis);
 
@@ -45,7 +40,6 @@
     }
   }
 
-  // アイコンの位置と大きさは文字に合わせて動く値なので em で書く（token にない値）
   ._new-tab-icon {
     margin-left: 0.125em;
     font-size: 1em;
