@@ -582,7 +582,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-docgen-typescript</code>. Generation took <strong>1.2s</strong>.
+              Using <code>react-docgen-typescript</code>. Generation took <strong>1.4s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -648,9 +648,9 @@ elevation?: 0 | 1 | 2 | 3 | 4 | 5 | 6 = 0
 outlined?: boolean = elevation === 0
 
 /**
- * 面の内側の余白。レスポンシブ対応
+ * 面の内側の余白。レスポンシブ対応。既定は 900px 未満で m、それ以上で l
  */
-padding?: Responsive&lt;PaperPadding&gt; = l
+padding?: Responsive&lt;PaperPadding&gt; = { xxs: &#39;m&#39;, m: &#39;l&#39; }
 
 /**
  * trueにすると角丸を無効化する
@@ -678,7 +678,7 @@ square?: boolean = false</code></pre>
               </div>
               
               
-              <pre><code>const Playground = () =&gt; &lt;Paper elevation={0} outlined square={false} padding=&quot;l&quot;&gt;Paper&lt;/Paper&gt;;</code></pre>
+              <pre><code>const Playground = () =&gt; &lt;Paper elevation={0} outlined square={false}&gt;Paper&lt;/Paper&gt;;</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
