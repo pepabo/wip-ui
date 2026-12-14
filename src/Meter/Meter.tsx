@@ -17,16 +17,6 @@ export type MeterColor = 'neutral' | 'notice' | 'negative'
 export type MeterSize = 's' | 'm'
 
 export interface MeterProps extends Omit<AriaMeterProps, 'children'> {
-  /** 今の値 */
-  value?: number
-  /** 範囲の最小値 */
-  minValue?: number
-  /** 範囲の最大値 */
-  maxValue?: number
-  /** 値の表示。指定しない場合は formatOptions の書式で表示する。読み上げにも使う */
-  valueLabel?: string
-  /** valueLabel を指定しない場合の、値の書式。初期値は % */
-  formatOptions?: Intl.NumberFormatOptions
   /** メーターのラベル。指定すると、名前と値の文字をバーの上に出す */
   label?: string
   /** バーの下に表示する補足の文 */

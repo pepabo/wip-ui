@@ -6,26 +6,25 @@
   gap: adapter.get-gap-size(xs);
   width: 100%;
 
+  // 名前と値の文字の段階と色は、親に 1 回書いて子に継承させる
   ._header {
+    @include adapter.text($level: s, $density: dense);
     display: flex;
     align-items: baseline;
     gap: adapter.get-gap-size(s);
+    color: adapter.get-text-color(light, high_emphasis);
   }
 
   ._label {
-    @include adapter.text($level: s, $density: dense);
-    color: adapter.get-text-color(light, high_emphasis);
     font-weight: bold;
   }
 
   // 数値の桁がそろうよう、等幅の数字にする
   ._value {
-    @include adapter.text($level: s, $density: dense);
     display: inline-flex;
     align-items: center;
     gap: adapter.get-gap-size(xxs);
     margin-left: auto;
-    color: adapter.get-text-color(light, high_emphasis);
     font-variant-numeric: tabular-nums;
   }
 
@@ -62,33 +61,20 @@
   }
 
   // 状態の色（バーの塗りと同じ色）は、バーとアイコンにだけ使う。ラベル・値・補足は、状態によらず通常の文字色にする
-  // トラックは、Callout の背景と同じ薄い色（100）にする
-  &.-color-notice {
-    ._track {
-      background-color: adapter.get-semantic-color(notice, 100);
-    }
+  // トラックは Callout の背景と同じ薄い色（100）、塗りは通常の灰色や危険の赤と見分けられる 600 にする
+  @each $color in (notice, negative) {
+    &.-color-#{$color} {
+      ._track {
+        background-color: adapter.get-semantic-color($color, 100);
+      }
 
-    // 塗りは、通常の灰色や危険の赤と見分けられるよう、黄色らしい 600 にする
-    ._fill {
-      background-color: adapter.get-semantic-color(notice, 600);
-    }
+      ._fill {
+        background-color: adapter.get-semantic-color($color, 600);
+      }
 
-    ._icon {
-      color: adapter.get-semantic-color(notice, 600);
-    }
-  }
-
-  &.-color-negative {
-    ._track {
-      background-color: adapter.get-semantic-color(negative, 100);
-    }
-
-    ._fill {
-      background-color: adapter.get-semantic-color(negative, 600);
-    }
-
-    ._icon {
-      color: adapter.get-semantic-color(negative, 600);
+      ._icon {
+        color: adapter.get-semantic-color($color, 600);
+      }
     }
   }
 }
