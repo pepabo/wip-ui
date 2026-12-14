@@ -8,7 +8,6 @@
   overflow: hidden;
   list-style: none;
 
-  // 区切り線は、Paper の枠線（high_emphasis）より薄くして、枠の中で目立ちすぎないようにする
   &.-divider > .wip-list-item + .wip-list-item {
     border-top: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
   }
@@ -46,12 +45,10 @@
     }
 
     &[data-focus-visible] {
-      // フォーカスリングは inhouse の関数にそろえる。行の中に収めるため内側に出す
       outline: adapter.get-focus-ring-outline();
       outline-offset: -1 * adapter.get-focus-ring-size();
     }
 
-    // 使えない状態は、Checkbox や Select と同じ inhouse の透明度で示す
     &[data-disabled] {
       opacity: adapter.get-disabled-surface-opacity();
       cursor: default;
@@ -65,21 +62,18 @@
     flex-shrink: 0;
   }
 
-  // 補足と右端まわりはラベルより一段弱くする
   ._description,
   ._trailing,
   ._chevron {
     color: adapter.get-text-color(light, mid_emphasis);
   }
 
-  // 先頭の Icon は m（1.5rem）で描く。Menu や SideNavigation の項目より行が大きいため、アイコンも一回り大きくする
   ._leading {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-width: adapter.get-sizing-scale-size(24);
     font-size: adapter.get-sizing-scale-size(24);
-    // 文字サイズと同じ高さにする比率。token にない値
     line-height: 1;
   }
 
