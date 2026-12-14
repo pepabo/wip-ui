@@ -582,7 +582,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-docgen-typescript</code>. Generation took <strong>1.3s</strong>.
+              Using <code>react-docgen-typescript</code>. Generation took <strong>1.5s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -643,17 +643,17 @@
 className?: string
 
 /**
- * 初期に選ばれている SegmentedControlItem の id。省略すると先頭の項目
+ * 初期に選ばれている SegmentedControlItem の id
  */
 defaultSelectedKey?: Key
 
 /**
  * 選ばれている項目が変わったときに、その id を受け取る
  */
-onSelectionChange?: ((key: Key) =&gt; void)
+onSelectionChange?: ((key: Key) =&gt; void) | ((key: Key) =&gt; void)
 
 /**
- * 選ばれている SegmentedControlItem の id（制御する場合）
+ * 選ばれている SegmentedControlItem の id
  */
 selectedKey?: Key
 
@@ -689,7 +689,7 @@ width?: SegmentedControlWidth = auto</code></pre>
               </div>
               
               
-              <pre><code>const Playground = () =&gt; &lt;SegmentedControl aria-label=&quot;期間&quot; width=&quot;auto&quot; isDisabled={false}&gt;
+              <pre><code>const Playground = () =&gt; &lt;SegmentedControl aria-label=&quot;期間&quot; defaultSelectedKey=&quot;day&quot; width=&quot;auto&quot; isDisabled={false}&gt;
     &lt;SegmentedControlItem id=&quot;day&quot;&gt;日&lt;/SegmentedControlItem&gt;
     &lt;SegmentedControlItem id=&quot;week&quot;&gt;週&lt;/SegmentedControlItem&gt;
     &lt;SegmentedControlItem id=&quot;month&quot;&gt;月&lt;/SegmentedControlItem&gt;
@@ -705,12 +705,12 @@ width?: SegmentedControlWidth = auto</code></pre>
               <pre><code>const Width = () =&gt; (
   &lt;div style={{ width: 400 }}&gt;
     &lt;Stack gap=&quot;m&quot;&gt;
-      &lt;SegmentedControl aria-label=&quot;期間&quot; width=&quot;auto&quot;&gt;
+      &lt;SegmentedControl aria-label=&quot;期間&quot; defaultSelectedKey=&quot;day&quot; width=&quot;auto&quot;&gt;
         &lt;SegmentedControlItem id=&quot;day&quot;&gt;日&lt;/SegmentedControlItem&gt;
         &lt;SegmentedControlItem id=&quot;week&quot;&gt;週&lt;/SegmentedControlItem&gt;
         &lt;SegmentedControlItem id=&quot;month&quot;&gt;月&lt;/SegmentedControlItem&gt;
       &lt;/SegmentedControl&gt;
-      &lt;SegmentedControl aria-label=&quot;期間&quot; width=&quot;full&quot;&gt;
+      &lt;SegmentedControl aria-label=&quot;期間&quot; defaultSelectedKey=&quot;day&quot; width=&quot;full&quot;&gt;
         &lt;SegmentedControlItem id=&quot;day&quot;&gt;日&lt;/SegmentedControlItem&gt;
         &lt;SegmentedControlItem id=&quot;week&quot;&gt;週&lt;/SegmentedControlItem&gt;
         &lt;SegmentedControlItem id=&quot;month&quot;&gt;月&lt;/SegmentedControlItem&gt;
@@ -739,7 +739,7 @@ width?: SegmentedControlWidth = auto</code></pre>
               </div>
               
               
-              <pre><code>const IsDisabled = () =&gt; &lt;SegmentedControl aria-label=&quot;期間&quot; isDisabled&gt;
+              <pre><code>const IsDisabled = () =&gt; &lt;SegmentedControl aria-label=&quot;期間&quot; defaultSelectedKey=&quot;day&quot; isDisabled&gt;
     &lt;SegmentedControlItem id=&quot;day&quot;&gt;日&lt;/SegmentedControlItem&gt;
     &lt;SegmentedControlItem id=&quot;week&quot;&gt;週&lt;/SegmentedControlItem&gt;
     &lt;SegmentedControlItem id=&quot;month&quot;&gt;月&lt;/SegmentedControlItem&gt;
@@ -753,7 +753,7 @@ width?: SegmentedControlWidth = auto</code></pre>
               
               
               <pre><code>const SegmentedControlItemIsDisabled = () =&gt; (
-  &lt;SegmentedControl aria-label=&quot;期間&quot;&gt;
+  &lt;SegmentedControl aria-label=&quot;期間&quot; defaultSelectedKey=&quot;day&quot;&gt;
     &lt;SegmentedControlItem id=&quot;day&quot;&gt;日&lt;/SegmentedControlItem&gt;
     &lt;SegmentedControlItem id=&quot;week&quot;&gt;週&lt;/SegmentedControlItem&gt;
     &lt;SegmentedControlItem id=&quot;month&quot; isDisabled&gt;
