@@ -1,7 +1,7 @@
 @use '@pepabo-inhouse/adapter' as adapter;
 
 // 番号を入れる丸の大きさと、丸とラベルの間隔
-$marker-size: 1.5rem;
+$marker-size: adapter.get-sizing-scale-size(24);
 $marker-gap: adapter.get-spacing-size(xs);
 $line-size: adapter.get-border-size(m);
 
@@ -28,7 +28,7 @@ $line-size: adapter.get-border-size(m);
     width: $marker-size;
     height: $marker-size;
     border: $line-size solid adapter.get-border-color(light, mid_emphasis);
-    border-radius: 50%;
+    border-radius: 50%; // 丸にする。token にない値
     background-color: adapter.get-primitive-color(white);
     color: adapter.get-text-color(light, low_emphasis);
     font-weight: 600;
@@ -140,12 +140,13 @@ $line-size: adapter.get-border-size(m);
 
     // 自分の丸の下端から次の丸の上端まで
     ._item::after {
-      top: calc(#{$marker-size} + 0.25rem);
-      bottom: 0.25rem;
+      top: calc(#{$marker-size} + #{adapter.get-spacing-size(xxs)});
+      bottom: adapter.get-spacing-size(xxs);
       left: calc(#{$marker-size} / 2 - #{$line-size} / 2);
       width: $line-size;
     }
 
+    // 1.5em はラベルの行の高さ（text s の line-height）。em の token はない
     ._body {
       padding-top: calc((#{$marker-size} - 1.5em) / 2);
     }
