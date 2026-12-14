@@ -32,11 +32,11 @@
     & ._input {
       &:user-invalid {
         box-shadow: none;
-        border: 1px solid adapter.get-semantic-color(negative, 600);
+        border: adapter.get-border-size(m) solid adapter.get-semantic-color(negative, 600);
       }
 
       &:hover:not(:user-invalid) {
-        box-shadow: inset 0 0 0 0.0625rem adapter.get-field-border-color(neutral, hover);
+        box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-field-border-color(neutral, hover);
       }
 
       &:focus-visible {
