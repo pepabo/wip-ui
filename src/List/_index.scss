@@ -77,8 +77,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 1.5rem;
-    font-size: 1.5rem;
+    min-width: adapter.get-sizing-scale-size(24);
+    font-size: adapter.get-sizing-scale-size(24);
+    // 文字サイズと同じ高さにする比率。token にない値
     line-height: 1;
   }
 
