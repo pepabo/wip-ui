@@ -8,6 +8,7 @@ import {
 import clsx from 'clsx'
 
 import { Typography } from '../Typography'
+import { composeClassName } from '../utils/composeClassName'
 import './_index.scss'
 
 interface CheckboxProps extends AriaCheckboxProps {
@@ -72,7 +73,7 @@ const Checkbox = ({ children, className, ...props }: CheckboxProps) => {
   })
 
   return (
-    <AriaCheckbox {...props} ref={ariaRef} className={clsx('aria-checkbox', className)}>
+    <AriaCheckbox {...props} ref={ariaRef} className={composeClassName(className, 'aria-checkbox')}>
       <div className={checkboxClasses} />
       {children && (
         <Typography component="span" className={labelClasses}>

@@ -3,6 +3,8 @@
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components'
 import clsx from 'clsx'
 
+import { composeClassName } from '../utils/composeClassName'
+
 import type { FC, ReactNode } from 'react'
 import type { ButtonAppearance, ButtonColor, ButtonSize, ButtonWidth } from './types'
 
@@ -35,13 +37,13 @@ export const LinkButton: FC<Props> = ({
   className,
   ...props
 }) => {
-  const classNames = clsx(
+  const classNames = composeClassName(
+    className,
     'wip-button',
     `-appearance-${appearance}`,
     `-color-${color}`,
     `-size-${size}`,
-    `-width-${width}`,
-    className
+    `-width-${width}`
   )
 
   // leading または trailing が指定されている場合
