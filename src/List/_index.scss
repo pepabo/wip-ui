@@ -58,10 +58,23 @@
     }
   }
 
+  // 行の両端は縮めず、ラベル側（_body）だけを縮める
+  ._leading,
+  ._trailing,
+  ._chevron {
+    flex-shrink: 0;
+  }
+
+  // 補足と右端まわりはラベルより一段弱くする
+  ._description,
+  ._trailing,
+  ._chevron {
+    color: adapter.get-text-color(light, mid_emphasis);
+  }
+
   // 先頭の Icon は m（1.5rem）で描く。Menu や SideNavigation の項目より行が大きいため、アイコンも一回り大きくする
   ._leading {
     display: inline-flex;
-    flex-shrink: 0;
     align-items: center;
     justify-content: center;
     min-width: 1.5rem;
@@ -78,19 +91,10 @@
 
   ._description {
     @include adapter.text($level: xs, $density: dense);
-    color: adapter.get-text-color(light, mid_emphasis);
   }
 
   ._trailing {
     display: inline-flex;
-    flex-shrink: 0;
     align-items: center;
-    gap: adapter.get-gap-size(xs);
-    color: adapter.get-text-color(light, mid_emphasis);
-  }
-
-  ._chevron {
-    flex-shrink: 0;
-    color: adapter.get-text-color(light, mid_emphasis);
   }
 }
