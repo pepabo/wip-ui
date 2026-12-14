@@ -2,33 +2,17 @@
 @use 'sass:list';
 
 // InhouseにSwitchがないので、一時的に各自のスタイルを定義する
-$switch-radius-size: 9999px; // 溝は常に丸い端（token にない値）
 // 輪郭の色は Checkbox / Radio と同じ。太さは細い溝が見えるよう 2px のまま
 $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
 
-// 寸法は高さから導く。溝の幅は高さの 2 倍（Carbon / Primer / Fluent と同じ比）。短いと つまみの移動が見えずスイッチ感が弱い
-$switch-heights: (
-  s: adapter.get-sizing-scale-size(20),
-  m: adapter.get-sizing-scale-size(24),
-  l: adapter.get-sizing-scale-size(28),
-);
 // つまみは溝の端から全周 3px（枠 2px ＋ この 1px。Carbon と同じ間合い）。高さの約 8 割。小さいとスイッチ感が弱い
 $switch-thumb-gap: adapter.get-border-size(m);
-
-// つまみはどの状態でも白（surface primary）。溝の塗りでオン／オフを見せる（Carbon / iOS と同じ型）。disabled は全体の透過で区別する
-$switch-thumb-color: adapter.get-surface-color(light, primary);
 
 // 押下時の波紋の半径（内側から外側へ）
 $switch-ripple-radii: (
   adapter.get-sizing-scale-size(12),
   adapter.get-sizing-scale-size(20),
   adapter.get-sizing-scale-size(28)
-);
-// 押下時の波紋の透過率（内側から外側へ）
-$switch-press-ripples: (
-  neutral: (80%, 50%, 20%),
-  interactive: (80%, 40%, 10%),
-  negative: (80%, 40%, 10%),
 );
 
 @function get-switch-color($color) {
@@ -84,17 +68,25 @@ $switch-press-ripples: (
     top: 50%;
     transform: translateY(-50%);
     left: $switch-thumb-gap;
-    background: $switch-thumb-color;
+    // つまみはどの状態でも白（surface primary）。溝の塗りでオン／オフを見せる（Carbon / iOS と同じ型）。disabled は全体の透過で区別する
+    background: adapter.get-surface-color(light, primary);
     // 200ms / 300ms は token にない値
     transition: transform 200ms ease-in-out, box-shadow 300ms ease-out, opacity 200ms ease-in-out;
   }
 
-  // Size variants
-  @each $size, $height in $switch-heights {
+  // 寸法は高さから導く。溝の幅は高さの 2 倍（Carbon / Primer / Fluent と同じ比）。短いと つまみの移動が見えずスイッチ感が弱い
+  @each $size,
+    $height
+      in (
+        s: adapter.get-sizing-scale-size(20),
+        m: adapter.get-sizing-scale-size(24),
+        l: adapter.get-sizing-scale-size(28)
+      )
+  {
     &.-size-#{$size} {
       width: $height * 2;
       height: $height;
-      border-radius: $switch-radius-size;
+      border-radius: 9999px; // 溝は常に丸い端（token にない値）
     }
 
     &.-size-#{$size} ._thumb {
@@ -139,8 +131,15 @@ $switch-press-ripples: (
       0 0 0 list.nth($switch-ripple-radii, 3) color-mix(in lch, get-switch-color(neutral) 20%, transparent);
   }
 
-  // Color variants（選択時の塗りと、押下の波紋の透過率だけが色ごとに変わる）
-  @each $color, $ripple in $switch-press-ripples {
+  // Color variants（選択時の塗りと、押下の波紋の透過率（内側から外側へ）だけが色ごとに変わる）
+  @each $color,
+    $ripple
+      in (
+        neutral: (80%, 50%, 20%),
+        interactive: (80%, 40%, 10%),
+        negative: (80%, 40%, 10%)
+      )
+  {
     &.-color-#{$color} {
       .aria-switch[data-selected] & {
         background: get-switch-color($color);
