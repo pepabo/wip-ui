@@ -1,55 +1,29 @@
 @use '@pepabo-inhouse/adapter' as adapter;
+@use 'sass:list';
 
 // InhouseにSwitchがないので、一時的に各自のスタイルを定義する
 $switch-radius-size: adapter.get-radius-size($level: m) * 4; // 1rem
 // 輪郭の色は Checkbox / Radio と同じ。太さは細い溝が見えるよう 2px のまま
 $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
 
-// 溝は高さの 2 倍（Carbon / Primer / Fluent と同じ比）。短いと つまみの移動が見えずスイッチ感が弱い
-@function get-switch-width($size) {
-  @if $size == 's' {
-    @return 2.5rem;
-  } @else if $size == 'm' {
-    @return 3rem;
-  } @else if $size == 'l' {
-    @return 3.5rem;
-  }
-}
+// 寸法は高さから導く。溝の幅は高さの 2 倍（Carbon / Primer / Fluent と同じ比）。短いと つまみの移動が見えずスイッチ感が弱い
+$switch-heights: (
+  s: 1.25rem,
+  m: 1.5rem,
+  l: 1.75rem,
+);
+// つまみは溝の端から全周 3px（枠 2px ＋ この 1px。Carbon と同じ間合い）。高さの約 8 割。小さいとスイッチ感が弱い
+$switch-thumb-gap: 0.0625rem;
 
-@function get-switch-height($size) {
-  @if $size == 's' {
-    @return 1.25rem;
-  } @else if $size == 'm' {
-    @return 1.5rem;
-  } @else if $size == 'l' {
-    @return 1.75rem;
-  }
-}
+// つまみはどの状態でも白（surface primary）。溝の塗りでオン／オフを見せる（Carbon / iOS と同じ型）。disabled は全体の透過で区別する
+$switch-thumb-color: adapter.get-surface-color(light, primary);
 
-// つまみは溝の端から全周 3px（枠 2px ＋ 1px。Carbon と同じ間合い）。高さの約 8 割。小さいとスイッチ感が弱い
-@function get-switch-thumb-size($size) {
-  @if $size == 's' {
-    @return 1.125rem;
-  } @else if $size == 'm' {
-    @return 1.375rem;
-  } @else if $size == 'l' {
-    @return 1.625rem;
-  }
-}
-
-@function get-switch-thumb-color($state) {
-  // つまみはどの状態でも白（surface primary）。溝の塗りでオン／オフを見せる（Carbon / iOS と同じ型）
-  @if $state == 'default' {
-    @return adapter.get-surface-color(light, primary);
-  } @else if $state == 'disabled' {
-    // disabled は全体の透過で区別する
-    @return adapter.get-surface-color(light, primary);
-  } @else if $state == 'selected' {
-    @return adapter.get-surface-color(light, primary);
-  } @else if $state == 'selected-disabled' {
-    @return adapter.get-surface-color(light, primary);
-  }
-}
+// 押下時の波紋の透過率（内側から外側へ）
+$switch-press-ripples: (
+  neutral: (80%, 50%, 20%),
+  interactive: (80%, 40%, 10%),
+  negative: (80%, 40%, 10%),
+);
 
 @function get-switch-color($color) {
   // オンの塗りは Button の色にそろえる（Tab の下線と同じ考え方）
@@ -95,25 +69,6 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
   background: adapter.get-semantic-color(neutral, 200);
   border: $switch-border-size solid adapter.get-semantic-color(neutral, 200);
 
-  // Size variants
-  &.-size-s {
-    width: get-switch-width($size: s);
-    height: get-switch-height($size: s);
-    border-radius: $switch-radius-size;
-  }
-
-  &.-size-m {
-    width: get-switch-width($size: m);
-    height: get-switch-height($size: m);
-    border-radius: $switch-radius-size;
-  }
-
-  &.-size-l {
-    width: get-switch-width($size: l);
-    height: get-switch-height($size: l);
-    border-radius: $switch-radius-size;
-  }
-
   // Thumb
   ._thumb {
     position: absolute;
@@ -121,57 +76,38 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
     pointer-events: none;
     top: 50%;
     transform: translateY(-50%);
-    left: 0.0625rem;
-    background: get-switch-thumb-color(default);
+    left: $switch-thumb-gap;
+    background: $switch-thumb-color;
     transition: transform 200ms ease-in-out, box-shadow 300ms ease-out, opacity 200ms ease-in-out;
   }
 
-  &.-size-s ._thumb {
-    width: get-switch-thumb-size(s);
-    height: get-switch-thumb-size(s);
+  // Size variants
+  @each $size, $height in $switch-heights {
+    &.-size-#{$size} {
+      width: $height * 2;
+      height: $height;
+      border-radius: $switch-radius-size;
+    }
+
+    &.-size-#{$size} ._thumb {
+      width: $height - $switch-thumb-gap * 2;
+      height: $height - $switch-thumb-gap * 2;
+    }
+
+    // Selected state - thumb position（content-box なので内側の幅 = width。移動量 = 幅 − つまみ − 1px × 2 = 高さ。右も 1px 残る）
+    .aria-switch[data-selected] &.-size-#{$size} ._thumb {
+      transform: translate($height, -50%);
+    }
   }
 
-  &.-size-m ._thumb {
-    width: get-switch-thumb-size(m);
-    height: get-switch-thumb-size(m);
-  }
-
-  &.-size-l ._thumb {
-    width: get-switch-thumb-size(l);
-    height: get-switch-thumb-size(l);
-  }
-
-  // Selected state - thumb position（content-box なので内側の幅 = width。右も 1px 残る距離）
-  .aria-switch[data-selected] &.-size-s ._thumb {
-    transform: translate(1.25rem, -50%);
-  }
-
-  .aria-switch[data-selected] &.-size-m ._thumb {
-    transform: translate(1.5rem, -50%);
-  }
-
-  .aria-switch[data-selected] &.-size-l ._thumb {
-    transform: translate(1.75rem, -50%);
-  }
-
-  // Disabled state
+  // Disabled state（溝の色は基底のまま。全体の透過だけで区別する）
   .aria-switch[data-disabled] & {
     opacity: adapter.get-disabled-surface-opacity();
-    background: adapter.get-semantic-color(neutral, 200);
-    border: $switch-border-size solid adapter.get-semantic-color(neutral, 200);
-
-    ._thumb {
-      background: get-switch-thumb-color(disabled);
-    }
   }
 
   .aria-switch[data-selected][data-disabled] & {
     background: adapter.get-semantic-color(neutral, 400);
     border: $switch-border-size solid adapter.get-field-border-color(neutral, disabled);
-
-    ._thumb {
-      background: get-switch-thumb-color(selected-disabled);
-    }
   }
 
   // Focus state
@@ -189,67 +125,27 @@ $switch-border-size: adapter.get-border-size($level: l); // 0.125rem
   // Pressed state
   .aria-switch[data-pressed]:not([data-disabled]):not([data-selected]) & ._thumb {
     opacity: 0.6;
-    box-shadow: 
+    box-shadow:
       0 0 0 0.75rem color-mix(in lch, get-switch-color(neutral) 80%, transparent),
       0 0 0 1.25rem color-mix(in lch, get-switch-color(neutral) 50%, transparent),
       0 0 0 1.75rem color-mix(in lch, get-switch-color(neutral) 20%, transparent);
   }
 
-  // Color variants
-  &.-color-neutral {
-    .aria-switch[data-selected] & {
-      background: get-switch-color(neutral);
-      border: $switch-border-size solid get-switch-color(neutral);
-
-      ._thumb {
-        background: get-switch-thumb-color(selected);
+  // Color variants（選択時の塗りと、押下の波紋の透過率だけが色ごとに変わる）
+  @each $color, $ripple in $switch-press-ripples {
+    &.-color-#{$color} {
+      .aria-switch[data-selected] & {
+        background: get-switch-color($color);
+        border: $switch-border-size solid get-switch-color($color);
       }
-    }
 
-    .aria-switch[data-pressed][data-selected]:not([data-disabled]) & ._thumb {
-      opacity: 0.6;
-      box-shadow: 
-        0 0 0 0.75rem color-mix(in lch, get-switch-color(neutral) 80%, transparent),
-        0 0 0 1.25rem color-mix(in lch, get-switch-color(neutral) 50%, transparent),
-        0 0 0 1.75rem color-mix(in lch, get-switch-color(neutral) 20%, transparent);
-    }
-  }
-
-  &.-color-interactive {
-    .aria-switch[data-selected] & {
-      background: get-switch-color(interactive);
-      border: $switch-border-size solid get-switch-color(interactive);
-
-      ._thumb {
-        background: get-switch-thumb-color(selected);
+      .aria-switch[data-pressed][data-selected]:not([data-disabled]) & ._thumb {
+        opacity: 0.6;
+        box-shadow:
+          0 0 0 0.75rem color-mix(in lch, get-switch-color($color) list.nth($ripple, 1), transparent),
+          0 0 0 1.25rem color-mix(in lch, get-switch-color($color) list.nth($ripple, 2), transparent),
+          0 0 0 1.75rem color-mix(in lch, get-switch-color($color) list.nth($ripple, 3), transparent);
       }
-    }
-
-    .aria-switch[data-pressed][data-selected]:not([data-disabled]) & ._thumb {
-      opacity: 0.6;
-      box-shadow: 
-        0 0 0 0.75rem color-mix(in lch, get-switch-color(interactive) 80%, transparent),
-        0 0 0 1.25rem color-mix(in lch, get-switch-color(interactive) 40%, transparent),
-        0 0 0 1.75rem color-mix(in lch, get-switch-color(interactive) 10%, transparent);
-    }
-  }
-
-  &.-color-negative {
-    .aria-switch[data-selected] & {
-      background: get-switch-color(negative);
-      border: $switch-border-size solid get-switch-color(negative);
-
-      ._thumb {
-        background: get-switch-thumb-color(selected);
-      }
-    }
-
-    .aria-switch[data-pressed][data-selected]:not([data-disabled]) & ._thumb {
-      opacity: 0.6;
-      box-shadow: 
-        0 0 0 0.75rem color-mix(in lch, get-switch-color(negative) 80%, transparent),
-        0 0 0 1.25rem color-mix(in lch, get-switch-color(negative) 40%, transparent),
-        0 0 0 1.75rem color-mix(in lch, get-switch-color(negative) 10%, transparent);
     }
   }
 }
