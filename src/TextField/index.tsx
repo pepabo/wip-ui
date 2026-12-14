@@ -51,12 +51,12 @@ export const TextField: FC<Props> = (props) => {
   } = props
 
   const classNames = composeClassName(
-    className,
     'wip-textfield',
     '-appearance-outlined',
     `-size-${size}`,
     `-width-${width}`,
-    `-color-${color}`
+    `-color-${color}`,
+    className
   )
 
   return (

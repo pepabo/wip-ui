@@ -12,5 +12,5 @@ export interface AccordionItemProps
   extends Omit<AriaDisclosureProps, 'isExpanded' | 'defaultExpanded' | 'onExpandedChange'> {}
 
 export const AccordionItem = ({ className, ...props }: AccordionItemProps) => {
-  return <AriaDisclosure className={composeClassName(className, 'wip-accordion-item')} {...props} />
+  return <AriaDisclosure className={composeClassName('wip-accordion-item', className)} {...props} />
 }

@@ -21,7 +21,7 @@ export const Accordion = ({
 }: AccordionProps) => {
   return (
     <AriaDisclosureGroup
-      className={composeClassName(className, 'wip-accordion', divided && '-divided')}
+      className={composeClassName('wip-accordion', divided && '-divided', className)}
       allowsMultipleExpanded={allowsMultipleExpanded}
       {...props}
     />

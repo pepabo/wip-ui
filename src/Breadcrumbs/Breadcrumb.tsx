@@ -13,7 +13,7 @@ export type BreadcrumbProps = AriaLinkProps
 export const Breadcrumb = ({ className, ...props }: BreadcrumbProps) => {
   return (
     <AriaBreadcrumb className="_item">
-      <Link className={composeClassName(className, '_link')} {...props} />
+      <Link className={composeClassName('_link', className)} {...props} />
     </AriaBreadcrumb>
   )
 }

@@ -21,7 +21,7 @@ import './_index.scss'
 interface Props extends TableProps {}
 
 export const Table: FC<Props> = ({ className, children, ...props }) => {
-  const classNames = composeClassName(className, 'wip-table')
+  const classNames = composeClassName('wip-table', className)
 
   return (
     <AriaTable className={classNames} {...props}>
