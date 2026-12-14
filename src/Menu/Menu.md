@@ -48,7 +48,7 @@ import { Button, Menu, MenuItem, MenuTrigger } from 'wip-ui'
 
 - [should] 項目は、ひと目で把握できる数にする
 - [should] よく使う順に並べる（例：編集 → 複製 → 削除）
-- [must] 削除などの破壊的な操作は、一覧の最後に置き、color="negative" にする
+- [should] 削除などの破壊的な操作は、一覧の最後に置き、color="negative" にする
 - [should] 操作の種類が分かれる場合は、MenuSection で見出しを付けるか、MenuDivider で区切る
 - [should] アイコンを付ける場合は、すべての項目に付ける。付ける項目と付けない項目を混ぜない
 - [avoid] テキストの入力など、フォームの部品をメニューの中に置かない。絞り込みが必要な選択には Select やダイアログを使う
@@ -72,7 +72,8 @@ import { Button, Menu, MenuItem, MenuTrigger } from 'wip-ui'
 ## アクセシビリティ
 
 - [must] アイコンだけの開くボタンには、aria-label でボタンの名前を付ける
-- [must] 項目の中身が文字だけでない場合は、textValue で読み上げとキーボード検索に使う文字を指定する
+- [must] 項目の中身が文字だけでない場合は、textValue でキーボード検索に使う文字を指定する。textValue は読み上げには使われない
+- [must] アイコンだけの項目には、aria-label で読み上げの名前を付ける
 
 ## 実装
 

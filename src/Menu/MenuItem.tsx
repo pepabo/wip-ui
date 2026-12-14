@@ -12,13 +12,13 @@ import type { ReactNode } from 'react'
 export type MenuItemColor = 'neutral' | 'negative'
 
 export interface MenuItemProps extends Omit<AriaMenuItemProps, 'children'> {
-  /** 項目の色。negative で削除などの破壊的な操作を表す */
+  /** 項目の色 */
   color?: MenuItemColor
   /** 項目の先頭に表示するアイコン */
   leading?: ReactNode
   /** 項目の末尾に表示する要素 */
   trailing?: ReactNode
-  /** ラベルの下に表示する補足の文。押せない理由などを書く */
+  /** ラベルの下に表示する補足の文 */
   description?: ReactNode
   children: ReactNode
 }
