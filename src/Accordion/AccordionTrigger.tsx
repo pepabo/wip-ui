@@ -43,10 +43,12 @@ export const AccordionTrigger = ({
     </AriaButton>
   )
 
+  const rootClassName = clsx('wip-accordion-trigger', className)
+
   return headingLevel === 'none' ? (
-    <div className={clsx('wip-accordion-trigger', className)}>{button}</div>
+    <div className={rootClassName}>{button}</div>
   ) : (
-    <AriaHeading level={headingLevel} className={clsx('wip-accordion-trigger', className)}>
+    <AriaHeading level={headingLevel} className={rootClassName}>
       {button}
     </AriaHeading>
   )
