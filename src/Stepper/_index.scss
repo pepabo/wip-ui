@@ -112,10 +112,6 @@ $line-size: adapter.get-border-size(m);
       text-align: center;
     }
 
-    // 自分の丸の右端から次の丸の左端まで。
-    // 項目は等幅（flex: 1 1 0）で丸は項目の中央にあるので、
-    // 左端 = 自分の中央（left: 50%）+ 丸の半径 + 間隔
-    // 右端 = 次の中央（自分の右端から項目幅の半分だけ外 = right: -50%）- 丸の半径 - 間隔
     ._item::after {
       top: calc(#{$marker-size} / 2 - #{$line-size} / 2);
       right: calc(-50% + #{$marker-size} / 2 + #{$marker-gap});
@@ -137,7 +133,6 @@ $line-size: adapter.get-border-size(m);
       padding-bottom: 0;
     }
 
-    // 自分の丸の下端から次の丸の上端まで
     ._item::after {
       top: calc(#{$marker-size} + #{adapter.get-spacing-size(xxs)});
       bottom: adapter.get-spacing-size(xxs);
