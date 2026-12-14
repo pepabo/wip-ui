@@ -8,7 +8,6 @@ import './_index.scss'
 
 type StatusIndicatorColor = 'neutral' | 'informative' | 'positive' | 'negative' | 'notice'
 
-// children は受け取らない。文言は label で渡す
 interface Props extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
   /** 状態を表す色 */
   color?: StatusIndicatorColor
@@ -32,8 +31,7 @@ export const StatusIndicator: FC<Props> = ({
       {label ? (
         <span className="_label">{label}</span>
       ) : (
-        // 丸だけのときは、aria-label の文言を見えない文字として置く。
-        // role="img" で名前を付けると「画像」と読まれるため、前後の文字とつながって読まれる形にする
+        // 丸だけのときは、文言を見えない文字として置き、前後の文字とつながって読まれるようにする
         ariaLabel && <VisuallyHidden elementType="span">{ariaLabel}</VisuallyHidden>
       )}
     </span>

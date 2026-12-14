@@ -1,6 +1,5 @@
 @use '@pepabo-inhouse/adapter' as adapter;
 
-// Sticker とは見た目のベースを共有しない。面を持たず、表や一覧に繰り返し並んでも重くならない形にする
 .wip-status-indicator {
   display: inline-flex;
   align-items: center;
@@ -8,8 +7,6 @@
   position: relative;
   vertical-align: middle;
 
-  // 丸の色は、Switch や Meter の塗りと同じく 600 にする
-  // neutral は、フォームの枠線と同じ 500 にする（白に対して 3:1 以上）
   --wip-status-indicator-color: #{adapter.get-semantic-color(neutral, 500)};
 
   @each $color in (informative, positive, negative, notice) {
@@ -18,7 +15,6 @@
     }
   }
 
-  // 丸は 10px。文字の横に置いて重くならない大きさで、sizing の scale（8 と 12）の間なので token にない値
   ._dot {
     flex-shrink: 0;
     width: 0.625rem;
@@ -27,7 +23,7 @@
     background-color: var(--wip-status-indicator-color);
   }
 
-  // 処理中の印。Loader の s（1rem）は文字の横には大きいため、ここで小さく描く
+  // 処理中の印
   ._spinner {
     flex-shrink: 0;
     box-sizing: border-box;
@@ -36,7 +32,6 @@
     border: adapter.get-border-size(l) solid var(--wip-status-indicator-color);
     border-top-color: transparent;
     border-radius: 50%; // 真円にする（token にない値）
-    // 回る速さは token にない値（inhouse の transition は 0 で、回す動きには使えない）
     animation: wip-status-indicator-spin 1s linear infinite;
 
     // 動きを減らす設定のときは、回さずに欠けた円のまま止める
@@ -45,7 +40,6 @@
     }
   }
 
-  // 状態の色は丸にだけ付け、文字は状態によらず中くらいの強さにする
   ._label {
     @include adapter.text($level: s, $density: dense);
     color: adapter.get-text-color(light, mid_emphasis);
