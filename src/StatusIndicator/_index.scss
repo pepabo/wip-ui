@@ -18,11 +18,12 @@
     }
   }
 
+  // 丸は 10px。文字の横に置いて重くならない大きさで、sizing の scale（8 と 12）の間なので token にない値
   ._dot {
     flex-shrink: 0;
     width: 0.625rem;
     height: 0.625rem;
-    border-radius: 50%;
+    border-radius: 50%; // 真円にする（token にない値）
     background-color: var(--wip-status-indicator-color);
   }
 
@@ -30,11 +31,12 @@
   ._spinner {
     flex-shrink: 0;
     box-sizing: border-box;
-    width: 0.75rem;
-    height: 0.75rem;
+    width: adapter.get-sizing-scale-size(12);
+    height: adapter.get-sizing-scale-size(12);
     border: adapter.get-border-size(l) solid var(--wip-status-indicator-color);
     border-top-color: transparent;
-    border-radius: 50%;
+    border-radius: 50%; // 真円にする（token にない値）
+    // 回る速さは token にない値（inhouse の transition は 0 で、回す動きには使えない）
     animation: wip-status-indicator-spin 1s linear infinite;
 
     // 動きを減らす設定のときは、回さずに欠けた円のまま止める
