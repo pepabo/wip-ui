@@ -59,14 +59,12 @@
     }
   }
 
-  // 表示する文字は幅の計算に含めず、マスに収まらない分は省略する
   ._value-text {
     contain: inline-size;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  // プレースホルダーと全選択肢を重ねて、いちばん長いものの幅にする
   ._value-sizer {
     display: grid;
     visibility: hidden;
@@ -82,7 +80,6 @@
 }
 
 .wip-multi-select-popover {
-  // 絞り込みで中身が変わっても幅が動かないよう、トリガーと同じ幅にする（select と同じ）
   box-sizing: border-box;
   width: var(--trigger-width);
   max-width: 100vw;
@@ -142,7 +139,6 @@
       outline-offset: adapter.get-focus-ring-outline-offset();
     }
 
-    // SearchField の標準のクリアボタンは使わないため、ブラウザの × も出さない
     &::-webkit-search-cancel-button {
       display: none;
     }

@@ -61,8 +61,6 @@ interface ItemEntry {
   label: string
 }
 
-// 選択肢の id とラベルを、セクションの中まで含めて並び順どおりに集める。
-// 選ばれた項目の表示と「すべて選択」の対象の計算に使う
 const collectItems = (children: ReactNode): ItemEntry[] => {
   const entries: ItemEntry[] = []
   for (const child of Children.toArray(children)) {
@@ -119,7 +117,6 @@ export const MultiSelect = ({
     updateSelection(keys === 'all' ? new Set(items.map((item) => item.id)) : new Set(keys))
   }
 
-  // 検索で絞り込まれている間は、表示中の選択肢だけを「すべて選択」の対象にする
   const visibleItems = items.filter((item) => contains(item.label, inputValue))
   const visibleSelectedCount = visibleItems.filter((item) => selected.has(item.id)).length
   const allVisibleSelected = visibleItems.length > 0 && visibleSelectedCount === visibleItems.length
@@ -170,7 +167,6 @@ export const MultiSelect = ({
             <span id={valueId} className="_value-text" title={valueText || undefined}>
               {valueText || placeholder}
             </span>
-            {/* 親の幅が決まっていない場所でも選んだ数で幅が変わらないよう、プレースホルダーと選択肢の中でいちばん長いものを幅の基準にする */}
             <span aria-hidden="true" className="_value-sizer">
               {placeholder && <span>{placeholder}</span>}
               {items.map((item) => (
@@ -193,14 +189,12 @@ export const MultiSelect = ({
               inputValue={inputValue}
               onInputChange={setInputValue}
             >
-              {/* 開いたらすぐ検索と矢印キーの操作ができるよう、検索欄にフォーカスを置く */}
               <AriaSearchField className="_search" aria-label="選択肢を検索" autoFocus>
                 <Icon name="magnifying_glass" size="s" aria-hidden className="_search-icon" />
                 <AriaInput className="_search-input" placeholder="検索" />
               </AriaSearchField>
               {allowsSelectAll && (
                 <div className="_select-all">
-                  {/* 選択肢の行と同じ見た目にそろえる */}
                   <AriaCheckbox
                     className="_item"
                     isSelected={allVisibleSelected}

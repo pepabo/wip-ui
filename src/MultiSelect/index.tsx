@@ -1,4 +1,3 @@
-// 選択肢のチェックは Checkbox の .wip-checkbox スタイルを使う
 import '../Checkbox/_index.scss'
 import './_index.scss'
 

@@ -23,7 +23,6 @@ interface MultiSelectItemContentProps {
   children: ReactNode
 }
 
-// 選択肢の行の中身。「すべて選択」の行も同じ見た目にそろえるため、MultiSelect からも使う
 export const MultiSelectItemContent = ({
   isSelected,
   isIndeterminate = false,
