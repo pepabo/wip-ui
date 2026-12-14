@@ -38,20 +38,10 @@ const meta = {
   },
   tags: ['autodocs'],
   argTypes: {
-    children: { description: '表示する補足の文' },
     placement: {
-      description: 'ボタンに対して表示する位置',
       control: 'select',
       options: placements,
     },
-    triggerRef: {
-      description: '位置の基準にする要素の ref。TooltipTrigger 以外を基準にする場合に使う',
-    },
-    isEntering: { description: '表示のアニメーション中かどうか' },
-    isExiting: { description: '非表示のアニメーション中かどうか' },
-    UNSTABLE_portalContainer: { description: 'ツールチップを表示する先の要素' },
-    className: { description: '追加するクラス' },
-    style: { description: '追加するインラインスタイル' },
   },
   args: {
     placement: 'top',
