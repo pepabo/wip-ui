@@ -21,7 +21,7 @@
   @include checkbox.style;
   @include flavor.icon-font('../icon/dist');
 
-  // 20px の箱に部品の段（8px）は丸すぎるので、4px を直書きする。
+  // 部品の段（radius m）のトークンが上がっても、20px の箱は 4px のまま固定する（lolipop は m を 8px に上げる予定で、8px では丸すぎる）。
   // inhouse の mixin が状態ごとに radius を書いているので !important で上書きする
   &,
   &::before {
