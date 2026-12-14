@@ -13,6 +13,8 @@ $track-padding: adapter.get-border-size(l); // 0.125rem
   // Stack などの縦の flex の中で横に引き伸ばされないよう、中身の幅にする
   width: max-content;
   max-width: 100%;
+  // 高さは Button・TextField の m と合わせる
+  height: 2.5rem;
   padding: $track-padding;
   vertical-align: middle;
   background-color: adapter.get-surface-color(light);
@@ -25,15 +27,11 @@ $track-padding: adapter.get-border-size(l); // 0.125rem
     width: 100%;
   }
 
-  // 高さは Button・TextField の m と合わせる
-  height: 2.5rem;
-
   ._item {
     @include adapter.text($level: m);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: adapter.get-gap-size(xxs);
     min-width: 0;
     margin: 0;
     padding: 0 adapter.get-spacing-size(m);
