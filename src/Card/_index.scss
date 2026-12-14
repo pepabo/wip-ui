@@ -1,4 +1,13 @@
+@use 'sass:list';
 @use '@pepabo-inhouse/adapter' as adapter;
+
+// 余白の段 = spacing トークンにある段 + none（Paper と同じ）
+$padding-sizes: (none);
+@each $size in adapter.get-sizes() {
+  @if adapter.get-spacing-size($size) != null {
+    $padding-sizes: list.append($padding-sizes, $size);
+  }
+}
 
 .wip-card {
   display: flex;
@@ -42,15 +51,9 @@
     }
   }
 
-  &.-size-s > ._action-area {
-    padding: adapter.get-spacing-size(m);
-  }
-
-  &.-size-m > ._action-area {
-    padding: adapter.get-spacing-size(l);
-  }
-
-  &.-size-l > ._action-area {
-    padding: adapter.get-spacing-size(xl);
+  @each $size in $padding-sizes {
+    &.-padding-#{$size} > ._action-area {
+      padding: if($size == none, 0, adapter.get-spacing-size($size));
+    }
   }
 }

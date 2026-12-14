@@ -34,8 +34,8 @@ import { Card, Stack, Typography } from 'wip-ui'
 
 - Card 自身は幅を持たない。並べ方と幅は Grid や Stack など親で決める
 - 中身の間隔は持たない。複数の要素を並べるときは Stack などで間隔を決める
-- size は面の余白を変える。狭い幅に多くの件数を並べて見比べる一覧では小さく、1 件ずつに目を留めてほしい一覧では大きくする
-- [should] 同じ一覧に並べる Card は同じ size にする
+- padding は面の余白を変える。段は Paper の padding と同じで、既定は l。狭い幅に多くの件数を並べて見比べる一覧では m、1 件ずつに目を留めてほしい一覧では xl にする
+- [should] 同じ一覧に並べる Card は同じ padding にする
 - [should] Paper の中に Card を置く場合は outlined にする。同じ白い面が重なるため、影だけでは境界が見えない
 
 ### 押す動き

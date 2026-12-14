@@ -30,9 +30,9 @@ const meta = {
       control: 'select',
       options: [0, 1, 2, 3, 4, 5, 6],
     },
-    size: {
+    padding: {
       control: 'select',
-      options: ['s', 'm', 'l'],
+      options: ['none', 'xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl'],
     },
     href: {
       control: 'text',
@@ -54,7 +54,7 @@ export const Playground: Story = {
   args: {
     outlined: true,
     elevation: 1,
-    size: 'm',
+    padding: 'l',
     isDisabled: false,
   },
 }
@@ -86,13 +86,13 @@ export const Elevation: Story = {
   ),
 }
 
-export const Size: Story = {
-  name: 'size',
+export const Padding: Story = {
+  name: 'padding',
   render: () => (
     <Stack flexDirection="row" alignItems="flex-start" gap="m">
-      {(['s', 'm', 'l'] as const).map((size) => (
-        <Card key={size} href="#" size={size}>
-          {body(size)}
+      {(['m', 'l', 'xl'] as const).map((padding) => (
+        <Card key={padding} href="#" padding={padding}>
+          {body(padding)}
         </Card>
       ))}
     </Stack>
