@@ -2,7 +2,7 @@
 
 .wip-menu-popover {
   min-width: adapter.get-sizing-scale-size(192);
-  max-width: 20rem;
+  max-width: adapter.get-sizing-scale-size(312);
   padding: adapter.get-spacing-size(xxs);
   background-color: adapter.get-surface-color(light, primary);
   border: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
