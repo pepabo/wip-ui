@@ -1,6 +1,10 @@
 'use client'
 
-import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components'
+import {
+  Link as AriaLink,
+  type LinkProps as AriaLinkProps,
+  VisuallyHidden,
+} from 'react-aria-components'
 import clsx from 'clsx'
 
 import { Icon } from '../Icon'
@@ -28,7 +32,7 @@ export const Link: FC<Props> = ({ children, color = 'neutral', className, ...pro
           <>
             {content}
             <Icon name="launch" className="_new-tab-icon" aria-hidden="true" />
-            <span className="_visually-hidden">（新しいタブで開く）</span>
+            <VisuallyHidden elementType="span">（新しいタブで開く）</VisuallyHidden>
           </>
         )
       }}
