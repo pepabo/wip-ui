@@ -35,7 +35,7 @@ import { Divider } from 'wip-ui'
 
 ### 置く場所
 
-- [should] 仕切りの線は border low_emphasis。地（well）の上では線を引かず、余白（32px）で分ける
+- [avoid] 地（well）の上では Divider を使わない。面同士は余白（32px）で分ける
 
 ## アクセシビリティ
 
