@@ -21,7 +21,7 @@
     pointer-events: auto;
     gap: adapter.get-gap-size(m);
     padding: adapter.get-spacing-size(m);
-    border-radius: adapter.get-radius-size(l); // 面の段 l
+    border-radius: adapter.get-radius-size(l);
     box-shadow: adapter.get-elevation-box-shadow(2);
 
     &.-state-positive {
@@ -44,11 +44,9 @@
     .wip-snackbar-content {
       display: flex;
       align-items: center;
-      // アイコンと文の間は Callout と同じ s（部品の内側の余白）
       gap: adapter.get-gap-size(s);
 
       .wip-snackbar-icon {
-        // 状態アイコンは Callout と同じ 20px（文字 14px の横。Icon の段 16 / 24 の間の値）
         font-size: 1.25rem;
       }
     }

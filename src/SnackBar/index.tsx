@@ -28,7 +28,6 @@ type Props = Omit<AriaToastRegionProps<SnackBarContent>, 'children'>
 export class SnackBarQueue extends AriaToastQueue<SnackBarContent> {
   constructor() {
     super({
-      // 同時に見せるのは 3 件まで。4 件目からは前のものが消えてから順に出す（notistack / sonner と同じ上限）
       maxVisibleToasts: 3,
       wrapUpdate(fn) {
         if ('startViewTransition' in document) {
