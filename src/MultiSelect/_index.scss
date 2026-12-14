@@ -1,9 +1,6 @@
 @use '@pepabo-inhouse/select' as select;
 @use '@pepabo-inhouse/adapter' as adapter;
 
-// 開いた部分の中の、検索欄や「すべて選択」の左右の余白
-$panel-padding: adapter.get-spacing-size(xs);
-
 .wip-multi-select {
   @include select.style();
 
@@ -23,7 +20,8 @@ $panel-padding: adapter.get-spacing-size(xs);
 
   ._label {
     @include adapter.text($level: s);
-    font-weight: 600;  }
+    font-weight: 600;
+  }
 
   ._caption {
     @include adapter.text($level: xxs);
@@ -112,7 +110,6 @@ $panel-padding: adapter.get-spacing-size(xs);
   }
 
   // 検索欄と「すべて選択」は、一覧の上に区切り線つきで並ぶ段
-  ._search,
   ._search {
     position: relative;
     display: block;
@@ -121,7 +118,7 @@ $panel-padding: adapter.get-spacing-size(xs);
   ._search-icon {
     position: absolute;
     top: 50%;
-    left: calc(#{$panel-padding} + #{adapter.get-spacing-size(m)});
+    left: calc(#{adapter.get-spacing-size(xs)} + #{adapter.get-spacing-size(m)});
     transform: translateY(-50%);
     color: adapter.get-text-color(light, mid_emphasis);
     pointer-events: none;
@@ -159,7 +156,7 @@ $panel-padding: adapter.get-spacing-size(xs);
     align-content: start;
     min-height: 0;
     max-height: adapter.get-sizing-scale-size(256);
-    padding: $panel-padding;
+    padding: adapter.get-spacing-size(xs);
     overflow: auto;
     outline: none;
   }
@@ -173,7 +170,8 @@ $panel-padding: adapter.get-spacing-size(xs);
     @include adapter.text($level: xs);
     padding: adapter.get-spacing-size(s) adapter.get-spacing-size(m) adapter.get-spacing-size(xxs);
     color: adapter.get-text-color(light, mid_emphasis);
-    font-weight: 600;  }
+    font-weight: 600;
+  }
 
   ._item {
     display: flex;
