@@ -59,3 +59,10 @@ export function getColorsByFlavor(flavor: FlavorName) {
 
   return { primitive, semantic }
 }
+
+// 表示用の色名。warm-gray → Warm Gray、lolipop-blue → Lolipop Blue
+export const formatColorName = (name: string) =>
+  name
+    .split('-')
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ')

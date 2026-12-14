@@ -1,8 +1,7 @@
 import { Divider } from '../Divider'
 import { Stack } from '../Stack'
-import { type FlavorName, getColorsByFlavor } from '../Token/Color/byFlavor'
+import { type FlavorName, formatColorName, getColorsByFlavor } from '../Token/Color/byFlavor'
 import { Typography } from '../Typography'
-import { capitalize } from './PrimitiveColorTable'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
@@ -61,7 +60,7 @@ const AllColorSwatches = ({ flavor }: { flavor: FlavorName }) => {
         </Stack>
         <Stack gap="l">
           {Object.entries(colors.primitive).map(([name, colorObj]) => (
-            <ColorStrip key={name} name={capitalize(name)} colorObj={colorObj} />
+            <ColorStrip key={name} name={formatColorName(name)} colorObj={colorObj} />
           ))}
         </Stack>
       </Stack>
@@ -78,7 +77,7 @@ const AllColorSwatches = ({ flavor }: { flavor: FlavorName }) => {
         </Stack>
         <Stack gap="l">
           {Object.entries(colors.semantic).map(([name, colorObj]) => (
-            <ColorStrip key={name} name={capitalize(name)} colorObj={colorObj} />
+            <ColorStrip key={name} name={formatColorName(name)} colorObj={colorObj} />
           ))}
         </Stack>
       </Stack>
