@@ -1,6 +1,10 @@
 'use client'
 
-import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components'
+import {
+  Link as AriaLink,
+  type LinkProps as AriaLinkProps,
+  VisuallyHidden,
+} from 'react-aria-components'
 import clsx from 'clsx'
 
 import { Icon } from '../Icon'
@@ -42,16 +46,14 @@ export const SideNavigationItem = ({
         )}
         <span className="_label">
           {children}
-          {opensInNewTab && <span className="_visually-hidden">（新しいタブで開く）</span>}
+          {opensInNewTab && (
+            <VisuallyHidden elementType="span">（新しいタブで開く）</VisuallyHidden>
+          )}
         </span>
-        {trailing && (
+        {(trailing || opensInNewTab) && (
           <span className="_trailing" aria-hidden="true">
             {trailing}
-          </span>
-        )}
-        {opensInNewTab && (
-          <span className="_trailing" aria-hidden="true">
-            <Icon name="launch" />
+            {opensInNewTab && <Icon name="launch" />}
           </span>
         )}
       </AriaLink>
