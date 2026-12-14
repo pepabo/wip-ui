@@ -41,9 +41,14 @@
       background-color: adapter.get-background-overlay-color(light, $state: hover);
     }
 
+    // 選択中は SideNavigation の現在地と同じく、selected の塗りと太字で示す
     &[data-selected] {
       background-color: adapter.get-background-overlay-color(light, $state: selected);
       cursor: default;
+
+      ._label {
+        font-weight: bold;
+      }
     }
 
     &[data-focus-visible] {
@@ -65,7 +70,18 @@
   }
 
   ._label {
+    display: block;
     overflow: hidden;
     text-overflow: ellipsis;
+
+    // 見えない太字の文字で幅を確保し、選択が変わっても段の幅が動かないようにする
+    &::after {
+      content: attr(data-label);
+      display: block;
+      height: 0;
+      overflow: hidden;
+      font-weight: bold;
+      visibility: hidden;
+    }
   }
 }

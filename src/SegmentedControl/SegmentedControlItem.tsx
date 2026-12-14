@@ -18,7 +18,10 @@ export interface SegmentedControlItemProps
 export const SegmentedControlItem = ({ children, ...props }: SegmentedControlItemProps) => {
   return (
     <AriaToggleButton className="_item" {...props}>
-      <span className="_label">{children}</span>
+      {/* data-label は、選択中に太字になっても段の幅が動かないよう、見えない太字で幅を確保するために使う */}
+      <span className="_label" data-label={typeof children === 'string' ? children : undefined}>
+        {children}
+      </span>
     </AriaToggleButton>
   )
 }
