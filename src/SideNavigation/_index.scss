@@ -56,9 +56,9 @@
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    min-width: 1rem;
-    font-size: 1rem;
-    line-height: 1;
+    min-width: adapter.get-sizing-scale-size(16);
+    font-size: adapter.get-font-size(m);
+    line-height: 1; // token にない値（単位なしの 1。アイコンの行の高さを文字サイズと同じにする）
   }
 
   ._label {
