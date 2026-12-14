@@ -35,7 +35,6 @@ export const ListItem = ({
 }: ListItemProps) => {
   const content = (
     <>
-      {/* Icon はフォントの文字で描くため、読み上げに文字が混ざらないよう隠す */}
       {leading && (
         <span className="_leading" aria-hidden="true">
           {leading}
@@ -50,13 +49,11 @@ export const ListItem = ({
     </>
   )
 
-  // href があればリンク、onPress があればボタン、どちらもなければ押せない行にする
   const row = href ? (
     <AriaLink className="_row -interactive" href={href} {...props}>
       {content}
     </AriaLink>
   ) : props.onPress ? (
-    // Link と Button の props は、onClick などの DOM のイベントの要素の型だけが違う。動きは同じなので読み替える
     <AriaButton className="_row -interactive" {...(props as unknown as AriaButtonProps)}>
       {content}
     </AriaButton>

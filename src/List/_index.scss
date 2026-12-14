@@ -3,7 +3,6 @@
 .wip-list {
   margin: 0;
   padding: 0;
-  // Paper の中に置いたとき、押せる行の hover の塗りが Paper の角からはみ出ないようにする
   border-radius: inherit;
   overflow: hidden;
   list-style: none;
@@ -25,7 +24,6 @@
     color: adapter.get-text-color(light, high_emphasis);
   }
 
-  // 押せる行。リンクとボタンのどちらでも同じ見た目にするため、ボタンの既定の見た目を消す
   ._row.-interactive {
     margin: 0;
     border: 0;
@@ -55,7 +53,6 @@
     }
   }
 
-  // 行の両端は縮めず、ラベル側（_body）だけを縮める
   ._leading,
   ._trailing,
   ._chevron {

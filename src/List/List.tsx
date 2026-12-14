@@ -11,8 +11,7 @@ export interface ListProps extends HTMLAttributes<HTMLUListElement> {
 
 export const List = ({ divider = true, className, children, ...props }: ListProps) => {
   return (
-    // list-style: none にした ul は、Safari の VoiceOver でリストとして読まれないため、role を明示する
-    // biome-ignore lint/a11y/useSemanticElements: 上のコメントのとおり、意図して付けている
+    // biome-ignore lint/a11y/useSemanticElements: list-style: none の ul を Safari の VoiceOver にリストとして読ませる
     // biome-ignore lint/a11y/noRedundantRoles: 同上
     <ul className={clsx('wip-list', divider && '-divider', className)} role="list" {...props}>
       {children}
