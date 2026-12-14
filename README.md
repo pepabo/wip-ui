@@ -15,12 +15,13 @@ npm install wip-ui
 本パッケージは以下の peer dependencies を必要とします。利用側でインストールしてください。
 
 ```bash
-npm install react react-dom react-aria-components
+npm install react react-dom react-aria-components @react-aria/overlays
 ```
 
 - `react` >= 18.2.0
 - `react-dom` >= 18.2.0
 - `react-aria-components` ^1.12.2
+- `@react-aria/overlays` ^3.29.1（`react-aria-components` と同じものを使う）
 
 ## 使い方
 

@@ -1,7 +1,10 @@
 import type { Decorator, Preview } from '@storybook/react-vite'
 import { createElement } from 'react'
 
+import { FlavorProvider } from '../src/FlavorProvider'
 import { ComponentDocsPage } from './ComponentDocsPage'
+
+import type { Flavor } from '../src/FlavorProvider'
 
 // Import icon font override for Storybook
 import './icon-font-override.scss'
@@ -17,13 +20,10 @@ import './flavors/flippers.css'
 import './flavors/kung-pu.css'
 import './flavors/lolipop.css'
 
+// FlavorProvider で包み、Select の一覧や Dialog のように body に出る部品にもフレーバーを当てる
 const flavorDecorator: Decorator = (Story, context) => {
-  const flavor = (context.globals.flavor as string) ?? 'pepper'
-  return createElement(
-    'div',
-    { 'data-flavor': flavor, style: { display: 'contents' } },
-    createElement(Story)
-  )
+  const flavor = (context.globals.flavor as Flavor | undefined) ?? 'pepper'
+  return createElement(FlavorProvider, { flavor }, createElement(Story))
 }
 
 const preview: Preview = {

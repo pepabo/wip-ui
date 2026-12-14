@@ -43,3 +43,4 @@ pepper / minne / nachiguro / flippers / kung-pu は、現状 wip-ui 上での利
 - [should] アプリ全体にフレーバーを適用する場合は、アプリケーションのルートに置く
 - 領域ごとにフレーバーを変える場合は、FlavorProvider をネストする。この場合は `wip-ui/styles.css` を import する
 - FlavorProvider は `display: contents` の要素を出力するため、レイアウトには影響しない
+- Select の一覧・Dialog・SnackBar のように画面に重ねて表示する部品は、FlavorProvider が body の末尾に追加する、同じフレーバーの要素の中に描画される。FlavorProvider の配下で使えば、単一フレーバーの CSS でもスタイルが当たり、ネストした場合もその領域のフレーバーになる
