@@ -39,10 +39,6 @@
     text-align: center;
   }
 
-  &.-size-s &__message {
-    font-size: adapter.get-font-size(s);
-  }
-
   &.-size-m &__message {
     font-size: adapter.get-font-size(m);
   }
