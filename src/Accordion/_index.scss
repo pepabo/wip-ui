@@ -53,6 +53,7 @@
   ._indicator {
     flex-shrink: 0;
     color: adapter.get-text-color(light, mid_emphasis);
+    // 矢印を回す時間。token にない値（adapter.get-transition-value() は 0 で、動きを止めてしまう）
     transition: transform 150ms ease;
 
     @media (prefers-reduced-motion: reduce) {
@@ -73,6 +74,7 @@
 .wip-accordion-content {
   height: var(--disclosure-panel-height);
   overflow: clip;
+  // 高さを動かす時間。token にない値（adapter.get-transition-value() は 0 で、動きを止めてしまう）
   transition: height 200ms ease;
 
   @media (prefers-reduced-motion: reduce) {
