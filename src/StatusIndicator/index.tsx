@@ -1,5 +1,6 @@
 'use client'
 
+import { VisuallyHidden } from 'react-aria-components'
 import clsx from 'clsx'
 
 import type { FC, HTMLAttributes } from 'react'
@@ -33,7 +34,7 @@ export const StatusIndicator: FC<Props> = ({
       ) : (
         // 丸だけのときは、aria-label の文言を見えない文字として置く。
         // role="img" で名前を付けると「画像」と読まれるため、前後の文字とつながって読まれる形にする
-        <span className="_hidden-label">{ariaLabel}</span>
+        ariaLabel && <VisuallyHidden elementType="span">{ariaLabel}</VisuallyHidden>
       )}
     </span>
   )
