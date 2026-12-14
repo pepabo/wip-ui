@@ -25,9 +25,9 @@ interface Props extends AriaTableProps {}
 
 export const Table: FC<Props> = ({ className, children, ...props }) => {
   return (
-    // 列が置いた場所の幅に収まらないときは、表の中で横にスクロールさせる
-    <div className="wip-table-container">
-      <AriaTable className={clsx('wip-table', className)} {...props}>
+    // ルートは横スクロールの箱。列が置いた場所の幅に収まらないときは、この中で横にスクロールさせる
+    <div className={clsx('wip-table', className)}>
+      <AriaTable className="_table" {...props}>
         {children}
       </AriaTable>
     </div>
