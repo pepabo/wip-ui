@@ -62,8 +62,8 @@
   gap: adapter.get-gap-size(xs);
 }
 
-// 題と本文はひとまとまりに見せるため近づけ（gap 8px）、操作は本文から離す（footer の上 16px）。
-// 題と操作は Web のダイアログの慣例に合わせて左寄せ・右寄せにする（中央は iOS のアラートの形）
+// 題と本文はひとまとまりに見せるため近づける（gap 8px）。
+// 題は Web のダイアログの慣例に合わせて左寄せにする（中央は iOS のアラートの形）
 .wip-dialog-header {
   display: flex;
   flex-direction: column;
@@ -83,6 +83,8 @@
   color: adapter.get-text-color(light, mid_emphasis);
 }
 
+// 操作は本文から離す（本文→操作は箱の gap 8px + footer の margin 16px = 24px）。
+// 操作は Web のダイアログの慣例に合わせて右寄せにする
 .wip-dialog-footer {
   display: flex;
   justify-content: flex-end;
