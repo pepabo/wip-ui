@@ -46,6 +46,18 @@ export const FlavorProvider: FC<Props> = ({ flavor = 'pepper', children }) => {
     setIsMounted(true)
   }, [])
 
+  // Dialog の中に置いた FlavorProvider の描画先は、Dialog が開いた後で、Dialog の外にできる。
+  // React Aria はモーダルの外を inert にするので、そのままだと、そこに出た一覧を選べない。
+  // React Aria が対象から外す目印（data-react-aria-top-layer）を、描画先ができた直後だけ付ける。
+  // 開いている Dialog は、描画先ができた時点の目印を見て対象から外し、その後も外したままにする。
+  // 付けたままにすると、この描画先の中に重ねた Dialog が、さらに上を開いても inert にならない
+  const [isNewPortalContainer, setIsNewPortalContainer] = useState(true)
+  useEffect(() => {
+    if (!portalContainer) return
+    const timer = setTimeout(() => setIsNewPortalContainer(false))
+    return () => clearTimeout(timer)
+  }, [portalContainer])
+
   return (
     <>
       <div ref={wrapperRef} data-flavor={flavor} style={{ display: 'contents' }}>
@@ -53,16 +65,12 @@ export const FlavorProvider: FC<Props> = ({ flavor = 'pepper', children }) => {
       </div>
       {isMounted &&
         createPortal(
-          // display: contents で箱を作らず、中の要素を body の直下にあるのと同じ配置にする。
-          // Dialog の中に置いた FlavorProvider の描画先は、Dialog が開いた後で、Dialog の外にできる。
-          // React Aria はモーダルの外を inert にするので、そのままだと、そこに出た一覧を選べない。
-          // 重なりの中に置かれたときだけ、React Aria が対象から外す目印（data-react-aria-top-layer）を付ける。
-          // 常に付けると、Dialog の上に一覧や別の Dialog を開いたときに、下の Dialog が inert にならなくなる
+          // display: contents で箱を作らず、中の要素を body の直下にあるのと同じ配置にする
           <div
             data-wip-flavor-portal=""
             ref={setPortalContainer}
             data-flavor={flavor}
-            data-react-aria-top-layer={isInOverlay ? 'true' : undefined}
+            data-react-aria-top-layer={isInOverlay && isNewPortalContainer ? 'true' : undefined}
             style={{ display: 'contents' }}
           />,
           document.body
