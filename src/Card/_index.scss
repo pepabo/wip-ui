@@ -30,9 +30,10 @@
       background-color: adapter.get-background-overlay-color(light, $state: selected);
     }
 
+    // 外側の overflow: hidden で切れないよう、リングは面の内側に出す
     &[data-focus-visible] {
       outline: adapter.get-focus-ring-outline();
-      outline-offset: adapter.get-focus-ring-outline-offset();
+      outline-offset: calc(-1 * #{adapter.get-focus-ring-size()});
     }
 
     &[data-disabled] {
