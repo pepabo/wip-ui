@@ -30,7 +30,6 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-// ロゴの代わりの画像。LOGO の文字だけ。fill は地の色に合わせて呼び出し側で決める
 const logoSrc = (fill: string) =>
   `data:image/svg+xml,${encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="32"><text x="0" y="23" font-family="sans-serif" font-size="20" font-weight="bold" fill="${fill}">LOGO</text></svg>`
