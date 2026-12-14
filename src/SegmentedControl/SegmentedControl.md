@@ -70,5 +70,4 @@ import { SegmentedControl, SegmentedControlItem } from 'wip-ui'
 ## 実装
 
 - SegmentedControl は role="radiogroup"、SegmentedControlItem は role="radio" の `<button>` として描画される
-- [must] 各 SegmentedControlItem に、SegmentedControl の中で一意の id を指定する。選択値（selectedKey、defaultSelectedKey）は id で扱う
 - [should] 初期値は defaultSelectedKey（制御する場合は selectedKey と onSelectionChange）で指定する
