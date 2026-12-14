@@ -1,14 +1,10 @@
 @use '@pepabo-inhouse/adapter' as adapter;
 
-// size ごとの面の余白
-$paddings: (s: m, m: l, l: xl);
-
 .wip-card {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
   min-width: 0;
-  // hover の塗りを角丸に沿って切る
   overflow: hidden;
 
   // リンクとボタンで見た目をそろえるため、ボタンの既定の見た目を消す
@@ -46,9 +42,15 @@ $paddings: (s: m, m: l, l: xl);
     }
   }
 
-  @each $name, $padding in $paddings {
-    &.-size-#{$name} > ._action-area {
-      padding: adapter.get-spacing-size($padding);
-    }
+  &.-size-s > ._action-area {
+    padding: adapter.get-spacing-size(m);
+  }
+
+  &.-size-m > ._action-area {
+    padding: adapter.get-spacing-size(l);
+  }
+
+  &.-size-l > ._action-area {
+    padding: adapter.get-spacing-size(xl);
   }
 }
