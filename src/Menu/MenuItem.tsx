@@ -28,38 +28,36 @@ export const MenuItem = ({
   leading,
   trailing,
   description,
+  textValue,
   className,
   children,
   ...props
-}: MenuItemProps) => {
-  const textValue = props.textValue ?? (typeof children === 'string' ? children : undefined)
-  return (
-    <AriaMenuItem
-      className={clsx('wip-menu-item', `-color-${color}`, className)}
-      textValue={textValue}
-      {...props}
-    >
-      {/* Icon はフォントの文字で描くため、読み上げに文字が混ざらないよう隠す */}
-      {leading && (
-        <span className="_leading" aria-hidden="true">
-          {leading}
-        </span>
-      )}
-      <span className="_body">
-        <AriaText slot="label" className="_label">
-          {children}
-        </AriaText>
-        {description && (
-          <AriaText slot="description" className="_description">
-            {description}
-          </AriaText>
-        )}
+}: MenuItemProps) => (
+  <AriaMenuItem
+    className={clsx('wip-menu-item', `-color-${color}`, className)}
+    textValue={textValue ?? (typeof children === 'string' ? children : undefined)}
+    {...props}
+  >
+    {/* Icon はフォントの文字で描くため、読み上げに文字が混ざらないよう隠す */}
+    {leading && (
+      <span className="_leading" aria-hidden="true">
+        {leading}
       </span>
-      {trailing && (
-        <span className="_trailing" aria-hidden="true">
-          {trailing}
-        </span>
+    )}
+    <span className="_body">
+      <AriaText slot="label" className="_label">
+        {children}
+      </AriaText>
+      {description && (
+        <AriaText slot="description" className="_description">
+          {description}
+        </AriaText>
       )}
-    </AriaMenuItem>
-  )
-}
+    </span>
+    {trailing && (
+      <span className="_trailing" aria-hidden="true">
+        {trailing}
+      </span>
+    )}
+  </AriaMenuItem>
+)

@@ -113,6 +113,22 @@ export const ItemLeading: Story = {
   ),
 }
 
+export const ItemTrailing: Story = {
+  name: 'MenuItem trailing',
+  render: () => (
+    <MenuTrigger>
+      <Button appearance="outlined">ファイルの操作</Button>
+      <Menu>
+        <MenuItem trailing="⌘E">編集</MenuItem>
+        <MenuItem trailing="⌘D">複製</MenuItem>
+        <MenuItem href="#" trailing={<Icon name="launch" />}>
+          ヘルプを開く
+        </MenuItem>
+      </Menu>
+    </MenuTrigger>
+  ),
+}
+
 export const ItemHref: Story = {
   name: 'MenuItem href',
   render: () => (
