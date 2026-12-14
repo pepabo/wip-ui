@@ -2,7 +2,7 @@
 
 import { DisclosurePanel as AriaDisclosurePanel } from 'react-aria-components'
 
-import { cx } from '../utils/cx'
+import { composeClassName } from '../utils/composeClassName'
 
 import type { ReactNode } from 'react'
 
@@ -15,7 +15,7 @@ export interface AccordionContentProps {
 
 export const AccordionContent = ({ children, className }: AccordionContentProps) => {
   return (
-    <AriaDisclosurePanel className={cx('wip-accordion-content', className)}>
+    <AriaDisclosurePanel className={composeClassName('wip-accordion-content', className)}>
       <div className="_inner">{children}</div>
     </AriaDisclosurePanel>
   )

@@ -2,7 +2,7 @@
 
 import { forwardRef } from 'react'
 
-import { cx } from '../utils/cx'
+import { composeClassName } from '../utils/composeClassName'
 import './_index.scss'
 
 export type DividerOrientation = 'horizontal' | 'vertical'
@@ -52,7 +52,7 @@ export const Divider = forwardRef<HTMLHRElement, DividerProps>(function Divider(
   },
   ref
 ) {
-  const classNames = cx(
+  const classNames = composeClassName(
     'wip-divider',
     `-orientation-${orientation}`,
     `-variant-${variant}`,

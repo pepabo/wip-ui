@@ -7,5 +7,5 @@ import { composeClassName } from '../utils/composeClassName'
 export type RadioProps = AriaRadioProps
 
 export const Radio = ({ className, ...props }: RadioProps) => {
-  return <AriaRadio className={composeClassName(className, 'wip-radio')} {...props} />
+  return <AriaRadio className={composeClassName('wip-radio', className)} {...props} />
 }

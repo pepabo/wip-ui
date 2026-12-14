@@ -3,7 +3,6 @@
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components'
 
 import { composeClassName } from '../utils/composeClassName'
-import { cx } from '../utils/cx'
 
 import type { FC, ReactNode } from 'react'
 import type { ButtonAppearance, ButtonColor, ButtonSize, ButtonWidth } from './types'
@@ -38,12 +37,12 @@ export const LinkButton: FC<Props> = ({
   ...props
 }) => {
   const classNames = composeClassName(
-    className,
     'wip-button',
     `-appearance-${appearance}`,
     `-color-${color}`,
     `-size-${size}`,
-    `-width-${width}`
+    `-width-${width}`,
+    className
   )
 
   // leading または trailing が指定されている場合
@@ -65,7 +64,7 @@ export const LinkButton: FC<Props> = ({
         }
 
         // 従来の children のみを使用する場合
-        const bodyClassName = cx('_body', iconOnly && '_leading')
+        const bodyClassName = composeClassName('_body', iconOnly && '_leading')
         return <div className={bodyClassName}>{content}</div>
       }}
     </AriaLink>

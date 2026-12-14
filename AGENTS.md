@@ -14,25 +14,21 @@
 
 ### className
 
-react-aria-components の部品の `className` は、文字列のほかに、描画時の状態を受け取る関数でも渡せる。
+- クラスの結合には、`composeClassName` を使う（`src/utils/composeClassName.ts`）。使い方は `clsx` と同じ
+- 利用側から受け取った `className` は、最後の引数に渡す
+- `clsx` と `composeRenderProps` は直接使わない。import すると Biome のエラーになる（`biome.json` の `noRestrictedImports`）
 
-- クラスの結合には、`clsx` ではなく `cx` を使う（`src/utils/cx.ts`）。`clsx` は関数を読み飛ばすので、関数で渡された `className` が消える。`cx` は関数を受け取れない型にしてあり、関数でありうる `className` を渡すと型エラーになる
-- react-aria-components の部品に、利用側から受け取った `className` を渡すときは、`composeClassName(className, 'wip-xxx', ...)` で結合する（`src/utils/composeClassName.ts`）
-- `composeRenderProps` を直接使わない。文字列・未指定の `className` を渡すと常に関数になり、React Aria が Context（`ButtonContext` など）のクラスと結合できず、親から渡されたクラスが消える
-- `clsx` と `composeRenderProps` の import は、Biome の `noRestrictedImports` でエラーになる（`biome.json`）
+react-aria-components の部品の `className` は、文字列のほかに、描画時の状態を受け取る関数でも渡せる。`clsx` は関数を読み飛ばすので、関数で渡された `className` が消える。`composeRenderProps` は文字列も関数にして返すので、React Aria が Context（`ButtonContext` など）のクラスと結合できず、親から渡されたクラスが消える。`composeClassName` は、関数が渡されたときだけ関数を返す。
 
 ```tsx
-// よい
-<AriaButton className={composeClassName(className, 'wip-button', `-size-${size}`)} {...props} />
+// react-aria-components の部品に、利用側の className を結合する
+<AriaButton className={composeClassName('wip-button', `-size-${size}`, className)} {...props} />
 
-// 型エラー：関数でありうる className は cx に渡せない
-<AriaButton className={cx('wip-button', `-size-${size}`, className)} {...props} />
+// 素の要素に、利用側の className を結合する
+<div className={composeClassName('wip-dialog-header', className)} {...props} />
 
-// Biome のエラー：composeRenderProps は import できない
-<AriaButton
-  className={composeRenderProps(className, (value) => cx('wip-button', value))}
-  {...props}
-/>
+// 部品の内部のクラスを組み立てる
+<div className={composeClassName('_body', iconOnly && '_leading')} />
 ```
 
 ## ドキュメントのルール

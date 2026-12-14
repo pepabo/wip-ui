@@ -1,4 +1,4 @@
-import { cx } from '../utils/cx'
+import { composeClassName } from '../utils/composeClassName'
 
 import type { HTMLAttributes } from 'react'
 
@@ -16,7 +16,7 @@ const AppBar = ({
   children,
   ...props
 }: Props) => {
-  const classNames = cx(
+  const classNames = composeClassName(
     'wip-app-bar',
     `-appearance-${appearance}`,
     `-position-${position}`,

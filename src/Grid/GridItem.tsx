@@ -1,4 +1,4 @@
-import { cx } from '../utils/cx'
+import { composeClassName } from '../utils/composeClassName'
 import { responsiveClasses } from '../utils/responsiveClasses'
 
 import type { ComponentPropsWithoutRef } from 'react'
@@ -15,7 +15,7 @@ export interface GridItemProps extends ComponentPropsWithoutRef<'div'> {
 }
 
 export const GridItem = ({ children, size, offset, className, ...rest }: GridItemProps) => {
-  const classNames = cx(
+  const classNames = composeClassName(
     'wip-grid-item',
     responsiveClasses('col', size),
     responsiveClasses('offset', offset),

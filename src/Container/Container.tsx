@@ -1,6 +1,6 @@
 'use client'
 
-import { cx } from '../utils/cx'
+import { composeClassName } from '../utils/composeClassName'
 
 import type { ElementType, FC, ReactNode } from 'react'
 
@@ -25,7 +25,7 @@ export const Container: FC<Props> = ({
   className,
   ...props
 }) => {
-  const classNames = cx(
+  const classNames = composeClassName(
     'wip-container',
     size && `-size-${size}`,
     isGapless && '-is-gapless',

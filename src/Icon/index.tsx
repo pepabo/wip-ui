@@ -1,4 +1,4 @@
-import { cx } from '../utils/cx'
+import { composeClassName } from '../utils/composeClassName'
 
 import type { HTMLAttributes } from 'react'
 import './_index.scss'
@@ -125,7 +125,7 @@ export const Icon = ({ name, className, size, color, ...props }: IconProps) => {
 
   return (
     <span
-      className={cx('wip-icon', className)}
+      className={composeClassName('wip-icon', className)}
       data-icon={name}
       style={{ fontSize, color }}
       {...props}

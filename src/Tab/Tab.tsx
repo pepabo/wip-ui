@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { Tab as AriaTab, type TabProps } from 'react-aria-components'
 
-import { cx } from '../utils/cx'
+import { composeClassName } from '../utils/composeClassName'
 
 interface Props extends TabProps {
   ref?: React.Ref<HTMLDivElement>
@@ -46,7 +46,7 @@ export const Tab = ({ children, ref, ...props }: Props) => {
   const { state, setElement } = useTabState()
   const { isActivated } = state
 
-  const tabClasses = cx('_item', {
+  const tabClasses = composeClassName('_item', {
     '--activated': isActivated,
   })
 

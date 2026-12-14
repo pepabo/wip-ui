@@ -14,7 +14,6 @@ import {
 } from 'react-aria-components'
 
 import { composeClassName } from '../utils/composeClassName'
-import { cx } from '../utils/cx'
 
 import type { FC } from 'react'
 import './_index.scss'
@@ -48,9 +47,9 @@ export const Select = <T extends object>(props: Props<T>) => {
     ...ariaProps
   } = props
 
-  const classNames = composeClassName(className, 'wip-select', `-size-${size}`, `-width-${width}`)
+  const classNames = composeClassName('wip-select', `-size-${size}`, `-width-${width}`, className)
 
-  const popoverClassNames = cx('wip-select-popover', `-size-${size}`)
+  const popoverClassNames = composeClassName('wip-select-popover', `-size-${size}`)
 
   return (
     <AriaSelect className={classNames} {...ariaProps}>
