@@ -5,6 +5,7 @@ $breakpoints: (xs, s, m, l, xl, xxl);
 $padding-sizes: (none, xxs, xs, s, m, l, xl, xxl);
 
 @function padding-size($size) {
+  // none は余白なし。0 は token にない値
   @return if($size == none, 0, adapter.get-spacing-size($size));
 }
 
