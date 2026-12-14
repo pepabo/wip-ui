@@ -15,7 +15,6 @@ export interface StepperProps {
   'aria-label': string
   /** 追加するクラス */
   className?: string
-  /** StepperItem */
   children: ReactNode
 }
 

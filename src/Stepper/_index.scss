@@ -1,6 +1,5 @@
 @use '@pepabo-inhouse/adapter' as adapter;
 
-// 番号を入れる丸の大きさと、丸とラベルの間隔
 $marker-size: adapter.get-sizing-scale-size(24);
 $marker-gap: adapter.get-spacing-size(xs);
 $line-size: adapter.get-border-size(m);
@@ -28,7 +27,7 @@ $line-size: adapter.get-border-size(m);
     width: $marker-size;
     height: $marker-size;
     border: $line-size solid adapter.get-border-color(light, mid_emphasis);
-    border-radius: 50%; // 丸にする。token にない値
+    border-radius: 50%;
     background-color: adapter.get-primitive-color(white);
     color: adapter.get-text-color(light, low_emphasis);
     font-weight: 600;
