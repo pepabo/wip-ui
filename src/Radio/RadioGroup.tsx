@@ -3,17 +3,12 @@
 import {
   RadioGroup as AriaRadioGroup,
   type RadioGroupProps as AriaRadioGroupProps,
-  composeRenderProps,
 } from 'react-aria-components'
-import clsx from 'clsx'
+
+import { composeClassName } from '../utils/composeClassName'
 
 export type RadioGroupProps = AriaRadioGroupProps
 
 export const RadioGroup = ({ className, ...props }: RadioGroupProps) => {
-  return (
-    <AriaRadioGroup
-      className={composeRenderProps(className, (className) => clsx('wip-radio-group', className))}
-      {...props}
-    />
-  )
+  return <AriaRadioGroup className={composeClassName(className, 'wip-radio-group')} {...props} />
 }
