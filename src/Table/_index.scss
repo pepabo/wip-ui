@@ -4,7 +4,6 @@
 .wip-table {
   @include table.style;
 
-  // 見出しの下の罫線は本文の行と同じ仕切りの既定（mid_emphasis）にして、線の濃さを 1 種類にする
   th {
     @include adapter.text($level: s, $density: dense);
     background-color: adapter.get-semantic-color(neutral, 50);
@@ -20,7 +19,7 @@
     }
 
     &[data-focus-visible] {
-      // フォーカスリングは inhouse の関数にそろえる。行の中に収めるため内側に出す
+      // 行の中に収めるため内側に出す
       outline: adapter.get-focus-ring-outline();
       outline-offset: -1 * adapter.get-focus-ring-size();
     }
