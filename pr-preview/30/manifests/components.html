@@ -576,7 +576,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">1 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">1/1 info</a><span class="filter-pill ok" aria-disabled="true">9 stories ok</span></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">1 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">1/1 info</a><span class="filter-pill ok" aria-disabled="true">10 stories ok</span></div>
   </div>
 </header>
 <main>
@@ -601,7 +601,7 @@
       <div class="badges">
         <label for="c-0-components-actions-menu-props" class="badge ok as-toggle">7 prop types</label>
         <label for="c-0-components-actions-menu-info" class="badge info as-toggle">1 info</label>
-        <label for="c-0-components-actions-menu-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-0-components-actions-menu-stories" class="badge ok as-toggle">10 stories</label>
         
       </div>
     </div>
@@ -688,6 +688,7 @@ style?: StyleOrFunction&lt;MenuRenderProps&gt;</code></pre>
     Grid,
     GridItem,
     Icon,
+    Keyboard,
     Menu,
     MenuDivider,
     MenuItem,
@@ -783,10 +784,32 @@ style?: StyleOrFunction&lt;MenuRenderProps&gt;</code></pre>
   &lt;MenuTrigger&gt;
     &lt;Button appearance=&quot;outlined&quot;&gt;ファイルの操作&lt;/Button&gt;
     &lt;Menu&gt;
-      &lt;MenuItem trailing=&quot;⌘E&quot;&gt;編集&lt;/MenuItem&gt;
-      &lt;MenuItem trailing=&quot;⌘D&quot;&gt;複製&lt;/MenuItem&gt;
       &lt;MenuItem href=&quot;#&quot; trailing={&lt;Icon name=&quot;launch&quot; /&gt;}&gt;
         ヘルプを開く
+      &lt;/MenuItem&gt;
+      &lt;MenuItem href=&quot;#&quot; trailing={&lt;Icon name=&quot;launch&quot; /&gt;}&gt;
+        ドキュメントを開く
+      &lt;/MenuItem&gt;
+    &lt;/Menu&gt;
+  &lt;/MenuTrigger&gt;
+);</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Keyboard</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ItemKeyboard = () =&gt; (
+  &lt;MenuTrigger&gt;
+    &lt;Button appearance=&quot;outlined&quot;&gt;ファイルの操作&lt;/Button&gt;
+    &lt;Menu&gt;
+      &lt;MenuItem&gt;
+        編集&lt;Keyboard&gt;⌘E&lt;/Keyboard&gt;
+      &lt;/MenuItem&gt;
+      &lt;MenuItem&gt;
+        複製&lt;Keyboard&gt;⌘D&lt;/Keyboard&gt;
       &lt;/MenuItem&gt;
     &lt;/Menu&gt;
   &lt;/MenuTrigger&gt;
