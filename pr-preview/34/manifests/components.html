@@ -582,7 +582,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-docgen-typescript</code>. Generation took <strong>1.9s</strong>.
+              Using <code>react-docgen-typescript</code>. Generation took <strong>1.2s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -689,7 +689,7 @@ square?: boolean = false</code></pre>
               
               <pre><code>const Elevation = () =&gt; (
   &lt;Stack flexDirection=&quot;row&quot; gap=&quot;s&quot;&gt;
-    {([0, 1, 2, 3, 4, 5, 6] as const).map((elevation) =&gt; (
+    {elevations.map((elevation) =&gt; (
       &lt;Paper key={elevation} elevation={elevation}&gt;
         {elevation}
       &lt;/Paper&gt;
@@ -704,7 +704,12 @@ square?: boolean = false</code></pre>
               </div>
               
               
-              <pre><code>const Outlined = () =&gt; &lt;Paper outlined&gt;outlined&lt;/Paper&gt;;</code></pre>
+              <pre><code>const Outlined = () =&gt; (
+  &lt;Stack flexDirection=&quot;row&quot; gap=&quot;s&quot;&gt;
+    &lt;Paper outlined&gt;outlined&lt;/Paper&gt;
+    &lt;Paper outlined={false}&gt;outlined=false&lt;/Paper&gt;
+  &lt;/Stack&gt;
+);</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
@@ -724,7 +729,7 @@ square?: boolean = false</code></pre>
               
               <pre><code>const Padding = () =&gt; (
   &lt;Stack flexDirection=&quot;row&quot; gap=&quot;s&quot; alignItems=&quot;flex-start&quot;&gt;
-    {([&#39;none&#39;, &#39;xxs&#39;, &#39;xs&#39;, &#39;s&#39;, &#39;m&#39;, &#39;l&#39;, &#39;xl&#39;, &#39;xxl&#39;] as const).map((padding) =&gt; (
+    {paddings.map((padding) =&gt; (
       &lt;Paper key={padding} outlined padding={padding}&gt;
         {padding}
       &lt;/Paper&gt;
