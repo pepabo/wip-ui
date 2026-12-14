@@ -3,9 +3,9 @@
 @use '@pepabo-inhouse/adapter' as adapter;
 
 // adapter.text($level: s) の行高
-$line-height: 1.5rem;
+$line-height: adapter.get-line-height($level: s, $density: normal);
 // 状態アイコンの大きさ（20px）。Icon の段階（16 / 24 / 32）の間の値
-$icon-size: 1.25rem;
+$icon-size: adapter.get-sizing-scale-size(20);
 
 .wip-callout {
   @include adapter.text($level: s);
