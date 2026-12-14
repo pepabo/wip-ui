@@ -39,7 +39,6 @@
       }
 
       &:focus-visible {
-        // フォーカスリングは inhouse の関数にそろえる
         outline: adapter.get-focus-ring-outline();
         outline-offset: adapter.get-focus-ring-outline-offset();
       }
