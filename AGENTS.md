@@ -8,6 +8,32 @@
 - `npm run build-storybook` — Storybook ビルド
 - `npm run typecheck` — TypeScript 型チェック
 - `npm run lint:staged <files>` — Biome による lint（ステージング済みファイル対象）
+- `npm run lint` — 型チェック、Biome、className の結合のチェックをまとめて実行（CI と同じ）
+
+## 実装のルール
+
+### className
+
+react-aria-components の部品の `className` は、文字列のほかに、描画時の状態を受け取る関数でも渡せる。
+
+- react-aria-components の部品に、利用側から受け取った `className` を渡すときは、`composeClassName(className, 'wip-xxx', ...)` で結合する（`src/utils/composeClassName.ts`）
+- 関数でありうる `className` を `clsx` に渡さない。`clsx` は関数を読み飛ばすので、関数で渡された `className` が消える
+- 文字列・未指定でありうる `className` を `composeRenderProps` に渡さない。常に関数になり、React Aria が Context（`ButtonContext` など）のクラスと結合できず、親から渡されたクラスが消える
+- 下の 2 つは型チェックを通るので、`npm run lint:class-name`（`scripts/check-class-name.mjs`）で検出する。`npm run lint` と CI に含まれる
+
+```tsx
+// よい
+<AriaButton className={composeClassName(className, 'wip-button', `-size-${size}`)} {...props} />
+
+// よくない：関数の className が消える
+<AriaButton className={clsx('wip-button', `-size-${size}`, className)} {...props} />
+
+// よくない：Context から渡されたクラスが消える
+<AriaButton
+  className={composeRenderProps(className, (value) => clsx('wip-button', value))}
+  {...props}
+/>
+```
 
 ## ドキュメントのルール
 
