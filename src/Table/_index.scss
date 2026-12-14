@@ -1,6 +1,5 @@
 @use '@pepabo-inhouse/table' as table;
 @use '@pepabo-inhouse/adapter' as adapter;
-@use "@pepabo-inhouse/adapter/functions" as adapter-functions;
 
 // 表は置いた場所の幅いっぱいに広がり、列が収まらないときはこの中で横にスクロールする
 .wip-table-container {
