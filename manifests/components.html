@@ -576,13 +576,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/25 prop type error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">25/25 infos</a><span class="filter-pill ok" aria-disabled="true">118 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">9 docs ok</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">1/25 prop type error</a><a class="filter-pill info" data-k="infos" href="#filter-infos">25/25 infos</a><span class="filter-pill ok" aria-disabled="true">121 stories ok</span><a class="filter-pill ok" data-k="docs" href="#filter-docs">9 docs ok</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-docgen-typescript</code>. Generation took <strong>2.6s</strong>.
+              Using <code>react-docgen-typescript</code>. Generation took <strong>2.4s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -3132,9 +3132,9 @@ size?: LoaderSize = m</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Paper</h2>
       <div class="badges">
-        <label for="c-14-components-surfaces-paper-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-14-components-surfaces-paper-props" class="badge ok as-toggle">4 prop types</label>
         <label for="c-14-components-surfaces-paper-info" class="badge info as-toggle">1 info</label>
-        <label for="c-14-components-surfaces-paper-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-14-components-surfaces-paper-stories" class="badge ok as-toggle">5 stories</label>
         
       </div>
     </div>
@@ -3166,19 +3166,24 @@ size?: LoaderSize = m</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">3 prop types</span>
+              <span class="badge ok">4 prop types</span>
             </div>
             <pre><code>Component: src/Paper/Paper.tsx::Paper</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
  * 影の強さ（0-6）。値が大きいほど浮き上がって見える
  */
-elevation?: 0 | 1 | 2 | 3 | 4 | 5 | 6 = 1
+elevation?: 0 | 1 | 2 | 3 | 4 | 5 | 6 = 0
 
 /**
- * trueにするとボーダー表示になり影が無効化される
+ * trueにするとボーダー表示になり影が無効化される。elevation が 0 のときの既定は true
  */
-outlined?: boolean = false
+outlined?: boolean = elevation === 0
+
+/**
+ * 面の内側の余白。レスポンシブ対応。既定は 900px 未満で m、それ以上で l
+ */
+padding?: Responsive&lt;PaperPadding&gt; = { xxs: &#39;m&#39;, m: &#39;l&#39; }
 
 /**
  * trueにすると角丸を無効化する
@@ -3206,7 +3211,7 @@ square?: boolean = false</code></pre>
               </div>
               
               
-              <pre><code>const Playground = () =&gt; &lt;Paper elevation={1} outlined={false} square={false}&gt;{content(&#39;Paper&#39;)}&lt;/Paper&gt;;</code></pre>
+              <pre><code>const Playground = () =&gt; &lt;Paper elevation={0} outlined square={false}&gt;Paper&lt;/Paper&gt;;</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
@@ -3217,9 +3222,9 @@ square?: boolean = false</code></pre>
               
               <pre><code>const Elevation = () =&gt; (
   &lt;Stack flexDirection=&quot;row&quot; gap=&quot;s&quot;&gt;
-    {([0, 1, 2, 3, 4, 5, 6] as const).map((elevation) =&gt; (
+    {elevations.map((elevation) =&gt; (
       &lt;Paper key={elevation} elevation={elevation}&gt;
-        {content(String(elevation))}
+        {elevation}
       &lt;/Paper&gt;
     ))}
   &lt;/Stack&gt;
@@ -3232,7 +3237,12 @@ square?: boolean = false</code></pre>
               </div>
               
               
-              <pre><code>const Outlined = () =&gt; &lt;Paper outlined&gt;{content(&#39;outlined&#39;)}&lt;/Paper&gt;;</code></pre>
+              <pre><code>const Outlined = () =&gt; (
+  &lt;Stack flexDirection=&quot;row&quot; gap=&quot;s&quot;&gt;
+    &lt;Paper outlined&gt;outlined&lt;/Paper&gt;
+    &lt;Paper outlined={false}&gt;outlined=false&lt;/Paper&gt;
+  &lt;/Stack&gt;
+);</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
@@ -3241,7 +3251,24 @@ square?: boolean = false</code></pre>
               </div>
               
               
-              <pre><code>const Square = () =&gt; &lt;Paper square&gt;{content(&#39;square&#39;)}&lt;/Paper&gt;;</code></pre>
+              <pre><code>const Square = () =&gt; &lt;Paper square&gt;square&lt;/Paper&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">padding</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Padding = () =&gt; (
+  &lt;Stack flexDirection=&quot;row&quot; gap=&quot;s&quot; alignItems=&quot;flex-start&quot;&gt;
+    {paddings.map((padding) =&gt; (
+      &lt;Paper key={padding} outlined padding={padding}&gt;
+        {padding}
+      &lt;/Paper&gt;
+    ))}
+  &lt;/Stack&gt;
+);</code></pre>
             </div>
         </div>
     
@@ -4295,9 +4322,9 @@ style?: StyleOrFunction&lt;SwitchRenderProps&gt;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Table</h2>
       <div class="badges">
-        <label for="c-21-components-data-display-table-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-21-components-data-display-table-props" class="badge ok as-toggle">9 prop types</label>
         <label for="c-21-components-data-display-table-info" class="badge info as-toggle">1 info</label>
-        <label for="c-21-components-data-display-table-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-21-components-data-display-table-stories" class="badge ok as-toggle">4 stories</label>
         
       </div>
     </div>
@@ -4329,7 +4356,7 @@ style?: StyleOrFunction&lt;SwitchRenderProps&gt;</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">8 prop types</span>
+              <span class="badge ok">9 prop types</span>
             </div>
             <pre><code>Component: src/Table/index.tsx::Table</code></pre>
             <pre><code>Props:</code></pre>
@@ -4339,9 +4366,9 @@ style?: StyleOrFunction&lt;SwitchRenderProps&gt;</code></pre>
 children?: ReactNode
 
 /**
- * The CSS [className](https://developer.mozilla.org/en-US/docs/Web/API/Element/className) for the element. A function may be provided to compute the class based on component state.
+ * ルートの要素に追加するクラス
  */
-className?: ClassNameOrFunction&lt;TableRenderProps&gt;
+className?: string
 
 /**
  * Whether `disabledKeys` applies to all interactions, or only selection.
@@ -4352,6 +4379,11 @@ disabledBehavior?: DisabledBehavior = &quot;selection&quot;
  * The drag and drop hooks returned by `useDragAndDrop` used to enable drag and drop behavior for the Table.
  */
 dragAndDropHooks?: DragAndDropHooks&lt;object&gt;
+
+/**
+ * セルの文字を折り返さず、収まらない分を横スクロールで見せる
+ */
+nowrap?: boolean = true
 
 /**
  * Handler that is called when a user performs an action on the row.
@@ -4384,7 +4416,7 @@ style?: StyleOrFunction&lt;TableRenderProps&gt;</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Cell, Checkbox, Column, Row, Table, TableBody, TableHeader } from "wip-ui";</code></pre>
+                <pre><code>import { Cell, Checkbox, Column, Row, Stack, Table, TableBody, TableHeader } from "wip-ui";</code></pre>
               </div>
           
           
@@ -4395,7 +4427,7 @@ style?: StyleOrFunction&lt;TableRenderProps&gt;</code></pre>
               </div>
               
               
-              <pre><code>const Playground = () =&gt; &lt;Table aria-label=&quot;ファイル一覧&quot; selectionMode=&quot;none&quot;&gt;
+              <pre><code>const Playground = () =&gt; &lt;Table aria-label=&quot;ファイル一覧&quot; selectionMode=&quot;none&quot; nowrap&gt;
     &lt;TableHeader&gt;
         &lt;Column isRowHeader&gt;名前&lt;/Column&gt;
         &lt;Column&gt;種類&lt;/Column&gt;
@@ -4464,6 +4496,76 @@ style?: StyleOrFunction&lt;TableRenderProps&gt;</code></pre>
       &lt;/Row&gt;
     &lt;/TableBody&gt;
   &lt;/Table&gt;
+);</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">align</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Align = () =&gt; (
+  &lt;Table aria-label=&quot;請求一覧&quot;&gt;
+    &lt;TableHeader&gt;
+      &lt;Column isRowHeader&gt;プロジェクト&lt;/Column&gt;
+      &lt;Column align=&quot;center&quot;&gt;状態&lt;/Column&gt;
+      &lt;Column align=&quot;end&quot;&gt;リクエスト&lt;/Column&gt;
+      &lt;Column align=&quot;end&quot;&gt;利用額&lt;/Column&gt;
+    &lt;/TableHeader&gt;
+    &lt;TableBody&gt;
+      &lt;Row&gt;
+        &lt;Cell&gt;production&lt;/Cell&gt;
+        &lt;Cell align=&quot;center&quot;&gt;有効&lt;/Cell&gt;
+        &lt;Cell align=&quot;end&quot;&gt;9,466&lt;/Cell&gt;
+        &lt;Cell align=&quot;end&quot;&gt;¥2,398&lt;/Cell&gt;
+      &lt;/Row&gt;
+      &lt;Row&gt;
+        &lt;Cell&gt;staging&lt;/Cell&gt;
+        &lt;Cell align=&quot;center&quot;&gt;有効&lt;/Cell&gt;
+        &lt;Cell align=&quot;end&quot;&gt;2,549&lt;/Cell&gt;
+        &lt;Cell align=&quot;end&quot;&gt;¥646&lt;/Cell&gt;
+      &lt;/Row&gt;
+      &lt;Row&gt;
+        &lt;Cell&gt;翻訳バッチ&lt;/Cell&gt;
+        &lt;Cell align=&quot;center&quot;&gt;停止&lt;/Cell&gt;
+        &lt;Cell align=&quot;end&quot;&gt;273&lt;/Cell&gt;
+        &lt;Cell align=&quot;end&quot;&gt;¥69&lt;/Cell&gt;
+      &lt;/Row&gt;
+    &lt;/TableBody&gt;
+  &lt;/Table&gt;
+);</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">nowrap</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Nowrap = () =&gt; (
+  &lt;Stack gap=&quot;l&quot;&gt;
+    {[true, false].map((nowrap) =&gt; (
+      &lt;Table key={String(nowrap)} aria-label={`モデル一覧（nowrap=${nowrap}）`} nowrap={nowrap}&gt;
+        &lt;TableHeader&gt;
+          &lt;Column isRowHeader&gt;モデル&lt;/Column&gt;
+          &lt;Column&gt;説明&lt;/Column&gt;
+        &lt;/TableHeader&gt;
+        &lt;TableBody&gt;
+          &lt;Row&gt;
+            &lt;Cell&gt;claude-sonnet-5-5&lt;/Cell&gt;
+            &lt;Cell&gt;
+              速さと精度のバランスがよく、チャットや要約など日常の多くの用途に向く。長い文脈の読み取りにも対応する
+            &lt;/Cell&gt;
+          &lt;/Row&gt;
+          &lt;Row&gt;
+            &lt;Cell&gt;claude-haiku-5-5&lt;/Cell&gt;
+            &lt;Cell&gt;応答が速く安価。分類や抽出など、短い出力を大量に処理する用途に向く&lt;/Cell&gt;
+          &lt;/Row&gt;
+        &lt;/TableBody&gt;
+      &lt;/Table&gt;
+    ))}
+  &lt;/Stack&gt;
 );</code></pre>
             </div>
         </div>

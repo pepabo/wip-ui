@@ -1,1 +1,0 @@
-import{$}from"./useFocusRing-DLaumQ-M.js";import{r as l}from"./iframe-D5bWR1Gf.js";function i(e,r,c,t){let a=$(c),f=c==null;l.useEffect(()=>{if(f||!e.current)return;let n=e.current;return n.addEventListener(r,a,t),()=>{n.removeEventListener(r,a,t)}},[e,r,t,f,a])}export{i as $};

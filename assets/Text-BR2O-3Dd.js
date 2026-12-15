@@ -1,0 +1,1 @@
+import{c as o}from"./useFocusRing-DDJZ5Q48.js";import{r as a,R as f}from"./iframe-Csq4q3SZ.js";const n=a.createContext({}),x=a.forwardRef(function(e,t){[e,t]=o(e,t,n);let{elementType:r="span",...c}=e;return f.createElement(r,{className:"react-aria-Text",...c,ref:t})});export{x as $,n as a};
