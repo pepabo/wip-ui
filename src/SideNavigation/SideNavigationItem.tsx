@@ -34,7 +34,7 @@ export const SideNavigationItem = ({
   return (
     <li className="wip-side-navigation-item">
       <AriaLink
-        className={clsx('_link', className)}
+        className={composeClassName('_link', className)}
         aria-current={isCurrent ? 'page' : undefined}
         {...props}
       >

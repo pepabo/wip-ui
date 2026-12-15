@@ -13,7 +13,7 @@ export interface SideNavigationProps {
 
 export const SideNavigation = ({ children, className, ...props }: SideNavigationProps) => {
   return (
-    <nav className={clsx('wip-side-navigation', className)} {...props}>
+    <nav className={composeClassName('wip-side-navigation', className)} {...props}>
       <ul className="_list">{children}</ul>
     </nav>
   )
