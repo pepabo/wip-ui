@@ -12,21 +12,10 @@ $switch-ripple-radii: (
   adapter.get-sizing-scale-size(28)
 );
 
-@function get-switch-color($color) {
-  @if $color == 'neutral' {
-    @return adapter.get-button-surface-color($color: neutral);
-  } @else if $color == 'interactive' {
-    @return adapter.get-button-surface-color($color: interactive);
-  } @else if $color == 'negative' {
-    @return adapter.get-semantic-color(negative, 600);
-  }
-}
-
-
 .aria-switch {
   display: flex;
   align-items: center;
-  gap: adapter.get-spacing-size(xs);
+  gap: adapter.get-gap-size(xs);
   cursor: pointer;
 
   &[data-disabled] {
@@ -57,7 +46,7 @@ $switch-ripple-radii: (
   // Thumb
   ._thumb {
     position: absolute;
-    border-radius: 50%;
+    border-radius: 50%; // token にない値
     pointer-events: none;
     top: 50%;
     transform: translateY(-50%);
@@ -117,9 +106,9 @@ $switch-ripple-radii: (
   .aria-switch[data-pressed]:not([data-disabled]):not([data-selected]) & ._thumb {
     opacity: 0.6; // token にない値
     box-shadow:
-      0 0 0 list.nth($switch-ripple-radii, 1) color-mix(in lch, get-switch-color(neutral) 80%, transparent),
-      0 0 0 list.nth($switch-ripple-radii, 2) color-mix(in lch, get-switch-color(neutral) 50%, transparent),
-      0 0 0 list.nth($switch-ripple-radii, 3) color-mix(in lch, get-switch-color(neutral) 20%, transparent);
+      0 0 0 list.nth($switch-ripple-radii, 1) color-mix(in lch, adapter.get-button-surface-color($color: neutral) 80%, transparent),
+      0 0 0 list.nth($switch-ripple-radii, 2) color-mix(in lch, adapter.get-button-surface-color($color: neutral) 50%, transparent),
+      0 0 0 list.nth($switch-ripple-radii, 3) color-mix(in lch, adapter.get-button-surface-color($color: neutral) 20%, transparent);
   }
 
   // Color variants
@@ -133,16 +122,16 @@ $switch-ripple-radii: (
   {
     &.-color-#{$color} {
       .aria-switch[data-selected] & {
-        background: get-switch-color($color);
-        border: $switch-border-size solid get-switch-color($color);
+        background: adapter.get-button-surface-color($color: $color);
+        border: $switch-border-size solid adapter.get-button-surface-color($color: $color);
       }
 
       .aria-switch[data-pressed][data-selected]:not([data-disabled]) & ._thumb {
         opacity: 0.6; // token にない値
         box-shadow:
-          0 0 0 list.nth($switch-ripple-radii, 1) color-mix(in lch, get-switch-color($color) list.nth($ripple, 1), transparent),
-          0 0 0 list.nth($switch-ripple-radii, 2) color-mix(in lch, get-switch-color($color) list.nth($ripple, 2), transparent),
-          0 0 0 list.nth($switch-ripple-radii, 3) color-mix(in lch, get-switch-color($color) list.nth($ripple, 3), transparent);
+          0 0 0 list.nth($switch-ripple-radii, 1) color-mix(in lch, adapter.get-button-surface-color($color: $color) list.nth($ripple, 1), transparent),
+          0 0 0 list.nth($switch-ripple-radii, 2) color-mix(in lch, adapter.get-button-surface-color($color: $color) list.nth($ripple, 2), transparent),
+          0 0 0 list.nth($switch-ripple-radii, 3) color-mix(in lch, adapter.get-button-surface-color($color: $color) list.nth($ripple, 3), transparent);
       }
     }
   }
