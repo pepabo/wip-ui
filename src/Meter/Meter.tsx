@@ -6,9 +6,9 @@ import {
   Meter as AriaMeter,
   type MeterProps as AriaMeterProps,
 } from 'react-aria-components'
-import clsx from 'clsx'
 
 import { Icon } from '../Icon'
+import { composeClassName } from '../utils/composeClassName'
 
 import type { ReactNode } from 'react'
 
