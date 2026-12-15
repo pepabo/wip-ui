@@ -10,6 +10,8 @@ import {
   type TextFieldProps as AriaTextFieldProps,
 } from 'react-aria-components'
 
+import { composeClassName } from '../utils/composeClassName'
+
 import type { FC } from 'react'
 import './_index.scss'
 
@@ -48,16 +50,14 @@ export const TextField: FC<Props> = (props) => {
     ...ariaProps
   } = props
 
-  const classNames = [
+  const classNames = composeClassName(
     'wip-textfield',
     '-appearance-outlined',
     `-size-${size}`,
     `-width-${width}`,
     `-color-${color}`,
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ')
+    className
+  )
 
   return (
     <AriaTextField className={classNames} {...ariaProps}>
