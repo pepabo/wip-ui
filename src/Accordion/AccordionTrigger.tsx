@@ -1,9 +1,9 @@
 'use client'
 
 import { Button as AriaButton, Heading as AriaHeading } from 'react-aria-components'
-import clsx from 'clsx'
 
 import { Icon } from '../Icon'
+import { composeClassName } from '../utils/composeClassName'
 
 import type { ReactNode } from 'react'
 
@@ -30,7 +30,7 @@ export const AccordionTrigger = ({
   className,
 }: AccordionTriggerProps) => {
   const button = (
-    <AriaButton slot="trigger" className={clsx('_button', `-indicator-${indicator}`)}>
+    <AriaButton slot="trigger" className={composeClassName('_button', `-indicator-${indicator}`)}>
       {/* 先頭の矢印は右向きから下向きに、末尾の矢印は下向きから上向きに回す */}
       {/* 矢印の記号はアイコンの枠より小さく描かれるため、太字の見出しに負けないよう m にする */}
       {indicator === 'start' && (
@@ -43,7 +43,7 @@ export const AccordionTrigger = ({
     </AriaButton>
   )
 
-  const rootClassName = clsx('wip-accordion-trigger', className)
+  const rootClassName = composeClassName('wip-accordion-trigger', className)
 
   return headingLevel === 'none' ? (
     <div className={rootClassName}>{button}</div>

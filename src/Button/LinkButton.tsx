@@ -1,7 +1,8 @@
 'use client'
 
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components'
-import clsx from 'clsx'
+
+import { composeClassName } from '../utils/composeClassName'
 
 import type { FC, ReactNode } from 'react'
 import type { ButtonAppearance, ButtonColor, ButtonSize, ButtonWidth } from './types'
@@ -35,7 +36,7 @@ export const LinkButton: FC<Props> = ({
   className,
   ...props
 }) => {
-  const classNames = clsx(
+  const classNames = composeClassName(
     'wip-button',
     `-appearance-${appearance}`,
     `-color-${color}`,
@@ -63,7 +64,7 @@ export const LinkButton: FC<Props> = ({
         }
 
         // 従来の children のみを使用する場合
-        const bodyClassName = clsx('_body', iconOnly && '_leading')
+        const bodyClassName = composeClassName('_body', iconOnly && '_leading')
         return <div className={bodyClassName}>{content}</div>
       }}
     </AriaLink>

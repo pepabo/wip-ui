@@ -1,6 +1,6 @@
 'use client'
 
-import clsx from 'clsx'
+import { composeClassName } from '../utils/composeClassName'
 
 import type { FC, HTMLAttributes, ReactNode } from 'react'
 import './_index.scss'
@@ -23,7 +23,7 @@ export const Sticker: FC<Props> = ({
   className,
   ...props
 }) => {
-  const classNames = clsx('wip-sticker', `-color-${color}`, `-size-${size}`, className)
+  const classNames = composeClassName('wip-sticker', `-color-${color}`, `-size-${size}`, className)
 
   return (
     <div className={classNames} {...props}>

@@ -1,4 +1,4 @@
-import clsx from 'clsx'
+import { composeClassName } from '../utils/composeClassName'
 
 import type { HTMLAttributes } from 'react'
 import './_index.scss'
@@ -14,7 +14,7 @@ export interface LoaderProps extends HTMLAttributes<HTMLDivElement> {
 
 export const Loader = ({ size = 'm', message, className, ...props }: LoaderProps) => {
   return (
-    <div className={clsx('wip-loader', `-size-${size}`, className)} {...props}>
+    <div className={composeClassName('wip-loader', `-size-${size}`, className)} {...props}>
       <div className="wip-loader__spinner" />
       {message && <div className="wip-loader__message">{message}</div>}
     </div>
