@@ -32,6 +32,8 @@ export * from './Link'
 export * from './List'
 // Loader
 export * from './Loader'
+// Menu
+export * from './Menu'
 // Meter
 export * from './Meter'
 // Paper
