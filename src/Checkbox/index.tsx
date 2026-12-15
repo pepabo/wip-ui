@@ -5,9 +5,9 @@ import {
   Checkbox as AriaCheckbox,
   type CheckboxProps as AriaCheckboxProps,
 } from 'react-aria-components'
-import clsx from 'clsx'
 
 import { Typography } from '../Typography'
+import { composeClassName } from '../utils/composeClassName'
 import './_index.scss'
 
 interface CheckboxProps extends AriaCheckboxProps {
@@ -59,7 +59,7 @@ const Checkbox = ({ children, className, ...props }: CheckboxProps) => {
   const { isSelected, isIndeterminate, isDisabled, isHovered, isFocused } =
     useCheckboxState(ariaRef)
 
-  const checkboxClasses = clsx('wip-checkbox', {
+  const checkboxClasses = composeClassName('wip-checkbox', {
     '--selected': isSelected,
     '--mixed': isIndeterminate,
     '--disabled': isDisabled,
@@ -67,12 +67,12 @@ const Checkbox = ({ children, className, ...props }: CheckboxProps) => {
     '--focused': isFocused,
   })
 
-  const labelClasses = clsx('-label', {
+  const labelClasses = composeClassName('-label', {
     '--disabled': isDisabled,
   })
 
   return (
-    <AriaCheckbox {...props} ref={ariaRef} className={clsx('aria-checkbox', className)}>
+    <AriaCheckbox {...props} ref={ariaRef} className={composeClassName('aria-checkbox', className)}>
       <div className={checkboxClasses} />
       {children && (
         <Typography component="span" className={labelClasses}>
