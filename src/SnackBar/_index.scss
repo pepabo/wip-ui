@@ -2,8 +2,8 @@
 
 .wip-snackbar-region {
   position: fixed;
-  bottom: 1rem;
-  right: 1rem;
+  bottom: adapter.get-spacing-size(m);
+  right: adapter.get-spacing-size(m);
   display: flex;
   flex-direction: column-reverse;
   gap: adapter.get-gap-size(xs);
@@ -47,7 +47,7 @@
       gap: adapter.get-gap-size(s);
 
       .wip-snackbar-icon {
-        font-size: 1.25rem;
+        font-size: adapter.get-sizing-scale-size(20);
       }
     }
 
@@ -64,11 +64,11 @@
 }
 
 ::view-transition-new(.toast):only-child {
-  animation: slide-in 400ms;
+  animation: slide-in 400ms; // token にない値
 }
 
 ::view-transition-old(.toast):only-child {
-  animation: slide-out 400ms;
+  animation: slide-out 400ms; // token にない値
 }
 
 @keyframes slide-out {
