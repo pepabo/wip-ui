@@ -16,10 +16,12 @@
     }
 
     &.-variant-inset {
+      width: calc(100% - #{adapter.get-spacing-size(m)});
       margin-left: adapter.get-spacing-size(m);
     }
 
     &.-variant-middle {
+      width: calc(100% - #{adapter.get-spacing-size(m) * 2});
       margin-left: adapter.get-spacing-size(m);
       margin-right: adapter.get-spacing-size(m);
     }
@@ -38,11 +40,19 @@
 
     &.-variant-inset {
       margin-top: adapter.get-spacing-size(m);
+
+      &:not(.--flex-item) {
+        height: calc(100% - #{adapter.get-spacing-size(m)});
+      }
     }
 
     &.-variant-middle {
       margin-top: adapter.get-spacing-size(m);
       margin-bottom: adapter.get-spacing-size(m);
+
+      &:not(.--flex-item) {
+        height: calc(100% - #{adapter.get-spacing-size(m) * 2});
+      }
     }
   }
 
