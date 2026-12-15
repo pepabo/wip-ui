@@ -109,7 +109,6 @@
     "@pepabo-inhouse/tokens": "^2.10.0",
     "@storybook/addon-docs": "^10.6.10",
     "@storybook/addon-links": "^10.6.10",
-    "@storybook/addon-mcp": "^0.4.2",
     "@storybook/react-vite": "^10.6.10",
     "@types/react": "^19.1.13",
     "@types/react-dom": "^19.1.9",
