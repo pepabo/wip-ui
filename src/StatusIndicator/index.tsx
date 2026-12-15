@@ -27,7 +27,10 @@ export const StatusIndicator: FC<Props> = ({
   ...props
 }) => {
   return (
-    <span className={clsx('wip-status-indicator', `-color-${color}`, className)} {...props}>
+    <span
+      className={composeClassName('wip-status-indicator', `-color-${color}`, className)}
+      {...props}
+    >
       <span className={isPending ? '_spinner' : '_dot'} aria-hidden="true" />
       {label ? (
         <span className="_label">{label}</span>
