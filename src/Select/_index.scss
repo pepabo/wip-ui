@@ -27,7 +27,7 @@
 
   & ._label {
     @include adapter.text($level: s);
-    font-weight: 600;
+    font-weight: bold;
   }
 
   & ._caption {
