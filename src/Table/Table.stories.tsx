@@ -1,4 +1,5 @@
 import { Checkbox } from '../Checkbox'
+import { Stack } from '../Stack'
 import { Cell, Column, Row, Table, TableBody, TableHeader } from './index'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -135,23 +136,27 @@ export const Align: Story = {
 export const Nowrap: Story = {
   name: 'nowrap',
   render: () => (
-    <Table aria-label="モデル一覧" nowrap={false}>
-      <TableHeader>
-        <Column isRowHeader>モデル</Column>
-        <Column>説明</Column>
-      </TableHeader>
-      <TableBody>
-        <Row>
-          <Cell>claude-sonnet-5-5</Cell>
-          <Cell>
-            速さと精度のバランスがよく、チャットや要約など日常の多くの用途に向く。長い文脈の読み取りにも対応する
-          </Cell>
-        </Row>
-        <Row>
-          <Cell>claude-haiku-5-5</Cell>
-          <Cell>応答が速く安価。分類や抽出など、短い出力を大量に処理する用途に向く</Cell>
-        </Row>
-      </TableBody>
-    </Table>
+    <Stack gap="l">
+      {[true, false].map((nowrap) => (
+        <Table key={String(nowrap)} aria-label={`モデル一覧（nowrap=${nowrap}）`} nowrap={nowrap}>
+          <TableHeader>
+            <Column isRowHeader>モデル</Column>
+            <Column>説明</Column>
+          </TableHeader>
+          <TableBody>
+            <Row>
+              <Cell>claude-sonnet-5-5</Cell>
+              <Cell>
+                速さと精度のバランスがよく、チャットや要約など日常の多くの用途に向く。長い文脈の読み取りにも対応する
+              </Cell>
+            </Row>
+            <Row>
+              <Cell>claude-haiku-5-5</Cell>
+              <Cell>応答が速く安価。分類や抽出など、短い出力を大量に処理する用途に向く</Cell>
+            </Row>
+          </TableBody>
+        </Table>
+      ))}
+    </Stack>
   ),
 }

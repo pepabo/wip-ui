@@ -1,5 +1,6 @@
 'use client'
 
+import { type FC, forwardRef } from 'react'
 import {
   Cell as AriaCell,
   type CellProps as AriaCellProps,
@@ -16,8 +17,6 @@ import {
 } from 'react-aria-components'
 
 import { composeClassName } from '../utils/composeClassName'
-
-import type { FC } from 'react'
 import './_index.scss'
 
 type TableAlign = 'start' | 'center' | 'end'
@@ -51,15 +50,31 @@ interface CellProps extends AriaCellProps {
 }
 
 // 寄せを指定しないときはクラスを付けず、基底のスタイル（start）に任せる
-export const Column: FC<ColumnProps> = ({ align, className, ...props }) => {
+export const Column = forwardRef<HTMLTableCellElement, ColumnProps>(function Column(
+  { align, className, ...props },
+  ref
+) {
   return (
-    <AriaColumn className={composeClassName(align && `-align-${align}`, className)} {...props} />
+    <AriaColumn
+      ref={ref}
+      className={composeClassName(align && `-align-${align}`, className)}
+      {...props}
+    />
   )
-}
+})
 
-export const Cell: FC<CellProps> = ({ align, className, ...props }) => {
-  return <AriaCell className={composeClassName(align && `-align-${align}`, className)} {...props} />
-}
+export const Cell = forwardRef<HTMLTableCellElement, CellProps>(function Cell(
+  { align, className, ...props },
+  ref
+) {
+  return (
+    <AriaCell
+      ref={ref}
+      className={composeClassName(align && `-align-${align}`, className)}
+      {...props}
+    />
+  )
+})
 
 export { ColumnResizer, ResizableTableContainer, Row, TableBody, TableHeader, TableLoadMoreItem }
 
