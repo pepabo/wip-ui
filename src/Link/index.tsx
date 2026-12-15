@@ -20,7 +20,7 @@ interface Props extends AriaLinkProps {
 }
 
 export const Link: FC<Props> = ({ children, color = 'neutral', className, ...props }) => {
-  const classNames = clsx('wip-link', `-color-${color}`, className)
+  const classNames = composeClassName('wip-link', `-color-${color}`, className)
   const opensInNewTab = props.target === '_blank'
 
   return (
