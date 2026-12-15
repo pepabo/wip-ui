@@ -1,7 +1,6 @@
 'use client'
 
-import clsx from 'clsx'
-
+import { composeClassName } from '../utils/composeClassName'
 import { responsiveClasses } from '../utils/responsiveClasses'
 
 import type { FC, ReactNode } from 'react'
@@ -34,7 +33,7 @@ export const Stack: FC<Props> = ({
   justifyContent = 'normal',
   className,
 }) => {
-  const classNames = clsx(
+  const classNames = composeClassName(
     'wip-stack',
     responsiveClasses('direction', flexDirection, 'column'),
     `-align-${alignItems}`,

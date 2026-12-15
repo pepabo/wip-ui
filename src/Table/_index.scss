@@ -1,31 +1,46 @@
 @use '@pepabo-inhouse/table' as table;
 @use '@pepabo-inhouse/adapter' as adapter;
 
+// ルートは横スクロールの箱。表は置いた場所の幅いっぱいに広がり、列が収まらないときはこの中で横にスクロールする
 .wip-table {
-  @include table.style;
+  width: 100%;
+  overflow-x: auto;
 
-  th,
-  td {
-    border-bottom: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
-  }
+  ._table {
+    @include table.style;
+    width: 100%;
 
-  th {
-    @include adapter.text($level: s, $density: dense);
-    background-color: adapter.get-semantic-color(neutral, 50);
-    font-weight: bold;
-
-    &[data-allows-sorting] {
-      cursor: pointer;
-
-      &[data-hovered] {
-        background-color: adapter.get-semantic-color(neutral, 100);
-      }
+    th,
+    td {
+      border-bottom: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
     }
 
-    &[data-focus-visible] {
-      // 行の中に収めるため内側に出す
-      outline: adapter.get-focus-ring-outline();
-      outline-offset: -1 * adapter.get-focus-ring-size();
+    th {
+      @include adapter.text($level: s, $density: dense);
+      background-color: adapter.get-semantic-color(neutral, 50);
+      font-weight: bold;
+
+      &[data-allows-sorting] {
+        cursor: pointer;
+
+        &[data-hovered] {
+          background-color: adapter.get-semantic-color(neutral, 100);
+        }
+      }
+
+      &[data-focus-visible] {
+        // 行の中に収めるため内側に出す
+        outline: adapter.get-focus-ring-outline();
+        outline-offset: -1 * adapter.get-focus-ring-size();
+      }
+    }
+  }
+
+  // 既定ではセルの文字を折り返さず、収まらない分は横スクロールに任せる（nowrap={false} で折り返す）
+  &.-nowrap ._table {
+    th,
+    td {
+      white-space: nowrap;
     }
   }
 }

@@ -1,4 +1,28 @@
+@use 'sass:list';
 @use '@pepabo-inhouse/adapter' as adapter;
+@use '@pepabo-inhouse/adapter/mixins' as adapter-mixins;
+
+// 段の一覧は手書きせず、トークンから取る
+// 余白の段 = spacing トークンにある段 + none
+$padding-sizes: (none);
+@each $size in adapter.get-sizes() {
+  @if adapter.get-spacing-size($size) != null {
+    $padding-sizes: list.append($padding-sizes, $size);
+  }
+}
+
+// 画面幅の段 = boundary トークンの段。一番小さい段は基準（メディアクエリなし）なので除く
+$breakpoints: ();
+@each $bp in adapter.get-boundary-sizes() {
+  @if $bp != adapter.get-boundary-size-first-key() {
+    $breakpoints: list.append($breakpoints, $bp);
+  }
+}
+
+@function padding-size($size) {
+  // none は余白なし。0 は token にない値
+  @return if($size == none, 0, adapter.get-spacing-size($size));
+}
 
 .wip-paper {
   border-radius: adapter.get-radius-size(l);
@@ -33,10 +57,27 @@
   }
 
   &--outlined {
-    border: adapter.get-border-size(m) solid adapter.get-border-color(light, high_emphasis);
+    // 面の輪郭は low_emphasis。縁取りが目立たない方がよく、well の上でも面の白さで区切りは分かる
+    border: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
   }
 
   &--square {
     border-radius: 0;
+  }
+
+  @each $size in $padding-sizes {
+    &.-padding-#{$size} {
+      padding: padding-size($size);
+    }
+  }
+
+  @each $bp in $breakpoints {
+    @include adapter-mixins.mq-boundary(up, $bp) {
+      @each $size in $padding-sizes {
+        &.-padding-#{$bp}-#{$size} {
+          padding: padding-size($size);
+        }
+      }
+    }
   }
 }

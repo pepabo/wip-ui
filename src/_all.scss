@@ -1,16 +1,20 @@
 // Master SCSS entry for flavor build - imports all component styles
+@use './Accordion';
 @use './AppBar';
 @use './Avatar';
 @use './Breadcrumbs';
 @use './Button';
 @use './Callout';
+@use './Card';
 @use './Checkbox';
 @use './Container';
 @use './Dialog';
 @use './Divider';
 @use './Grid';
 @use './Icon';
+@use './Link';
 @use './Loader';
+@use './Meter';
 @use './Paper';
 @use './Radio';
 @use './Select';
