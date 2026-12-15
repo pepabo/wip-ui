@@ -46,7 +46,7 @@ $switch-ripple-radii: (
   // Thumb
   ._thumb {
     position: absolute;
-    border-radius: 50%; // token にない値
+    border-radius: 50%;
     pointer-events: none;
     top: 50%;
     transform: translateY(-50%);
