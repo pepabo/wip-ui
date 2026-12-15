@@ -43,3 +43,15 @@ pepper / minne / nachiguro / flippers / kung-pu は、現状 wip-ui 上での利
 - [should] アプリ全体にフレーバーを適用する場合は、アプリケーションのルートに置く
 - 領域ごとにフレーバーを変える場合は、FlavorProvider をネストする。この場合は `wip-ui/styles.css` を import する
 - FlavorProvider は `display: contents` の要素を出力するため、レイアウトには影響しない
+- Select の一覧・Dialog・SnackBar のように画面に重ねて表示する部品は、body の直下に描画され、FlavorProvider の要素の外に出る。これらの部品は、囲んでいる FlavorProvider のフレーバーを受け取り、自分の要素に `data-flavor` を付ける
+- [must] react-aria-components の Popover や Modal など、body の直下に描画される部品を直接使う場合は、`useFlavor()` の値をその要素の `data-flavor` に渡す。渡さないと、FlavorProvider のフレーバーが当たらない
+
+```tsx
+import { useFlavor } from 'wip-ui'
+import { Popover } from 'react-aria-components'
+
+function MyPopover(props) {
+  const flavor = useFlavor()
+  return <Popover {...props} data-flavor={flavor} />
+}
+```

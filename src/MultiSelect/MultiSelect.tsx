@@ -26,6 +26,7 @@ import {
   useFilter,
 } from 'react-aria-components'
 
+import { useFlavor } from '../FlavorProvider'
 import { Icon } from '../Icon'
 import { composeClassName } from '../utils/composeClassName'
 import {
@@ -167,6 +168,7 @@ export const MultiSelect = ({
 
   const classNames = composeClassName('wip-multi-select', `-size-${size}`, className)
   const popoverClassNames = composeClassName('wip-multi-select-popover', `-size-${size}`)
+  const flavor = useFlavor()
   // 欄の名前は「ラベル + 選んだ値」。label が無いときは aria-label を自分の id で参照して値を続ける
   const labelledBy = label
     ? `${labelId} ${valueId}`
@@ -214,7 +216,7 @@ export const MultiSelect = ({
             ▼
           </span>
         </AriaButton>
-        <AriaPopover className={popoverClassNames} placement="bottom start">
+        <AriaPopover className={popoverClassNames} placement="bottom start" data-flavor={flavor}>
           <AriaDialog
             className="_dialog"
             aria-label={label ? undefined : ariaLabel}

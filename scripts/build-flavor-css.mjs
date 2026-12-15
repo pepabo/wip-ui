@@ -38,6 +38,17 @@ const iconFontFace = (() => {
 // When `prefix` is an empty string, non-:root selectors are left unchanged
 // so the output acts as an unscoped baseline (used to give consumers
 // styling even without <FlavorProvider>).
+// セレクタの先頭の要素が、prefix の付いた要素の配下にあるか、prefix の付いた要素そのものであるときに当てる。
+// Select の一覧や Dialog は body の直下に描画され、自分の要素に data-flavor を付けるので、
+// 配下だけでなく、要素そのものにも当たる必要がある。
+// 例: `.wip-select-popover ._item` → `:is([data-flavor="x"],[data-flavor="x"] *).wip-select-popover ._item`
+// :is() の詳細度は引数のうち最も高いもの（属性 1 つ分）なので、`[data-flavor="x"] .foo` と変わらない。
+// 型セレクタ（button、* など）は :is() より前に書く必要がある
+function scopeSelector(prefix, sel) {
+  const type = sel.match(/^(?:[a-zA-Z][\w-]*|\*)/)?.[0] ?? ''
+  return `${type}:is(${prefix},${prefix} *)${sel.slice(type.length)}`
+}
+
 function prefixPlugin(prefix, { scopeRoot = false } = {}) {
   return {
     postcssPlugin: 'prefix-flavor',
@@ -56,7 +67,7 @@ function prefixPlugin(prefix, { scopeRoot = false } = {}) {
         if (sel.startsWith(':root')) {
           return scopeRoot ? prefix + sel.slice(':root'.length) : sel
         }
-        return prefix ? `${prefix} ${sel}` : sel
+        return prefix ? scopeSelector(prefix, sel) : sel
       })
     },
   }
