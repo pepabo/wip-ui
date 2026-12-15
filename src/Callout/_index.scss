@@ -48,7 +48,6 @@ $icon-size: adapter.get-sizing-scale-size(20);
   }
 
   &-action {
-    // 先頭行と同じ高さの箱の中央に置く。ボタンの余りは上下の余白にはみ出す
     display: flex;
     align-items: center;
     height: $line-height;
