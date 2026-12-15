@@ -1,7 +1,8 @@
 'use client'
 
 import { VisuallyHidden } from 'react-aria-components'
-import clsx from 'clsx'
+
+import { composeClassName } from '../utils/composeClassName'
 
 import type { FC, HTMLAttributes } from 'react'
 import './_index.scss'
