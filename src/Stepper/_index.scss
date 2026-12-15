@@ -1,0 +1,176 @@
+@use 'sass:list';
+@use '@pepabo-inhouse/adapter' as adapter;
+@use '@pepabo-inhouse/adapter/mixins' as adapter-mixins;
+
+$marker-size: adapter.get-sizing-scale-size(24);
+$marker-gap: adapter.get-spacing-size(xs);
+$line-size: adapter.get-border-size(m);
+
+// 画面幅の段 = boundary トークンの段。一番小さい段は基準（メディアクエリなし）なので除く
+$breakpoints: ();
+@each $bp in adapter.get-boundary-sizes() {
+  @if $bp != adapter.get-boundary-size-first-key() {
+    $breakpoints: list.append($breakpoints, $bp);
+  }
+}
+
+@mixin horizontal {
+  flex-direction: row;
+
+  ._item {
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 0;
+    text-align: center;
+  }
+
+  ._item::after {
+    top: calc(#{$marker-size} / 2 - #{$line-size} / 2);
+    right: calc(-50% + #{$marker-size} / 2 + #{$marker-gap});
+    bottom: auto;
+    left: calc(50% + #{$marker-size} / 2 + #{$marker-gap});
+    width: auto;
+    height: $line-size;
+  }
+}
+
+@mixin vertical {
+  flex-direction: column;
+
+  ._item {
+    flex: 0 1 auto;
+    flex-direction: row;
+    align-items: flex-start;
+    padding-bottom: adapter.get-spacing-size(l);
+    text-align: start;
+  }
+
+  ._item:last-child {
+    padding-bottom: 0;
+  }
+
+  ._item::after {
+    top: calc(#{$marker-size} + #{adapter.get-spacing-size(xxs)});
+    right: auto;
+    bottom: adapter.get-spacing-size(xxs);
+    left: calc(#{$marker-size} / 2 - #{$line-size} / 2);
+    width: $line-size;
+    height: auto;
+  }
+}
+
+.wip-stepper {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  ._item {
+    position: relative;
+    display: flex;
+    gap: $marker-gap;
+    min-width: 0;
+  }
+
+  ._marker {
+    @include adapter.text($level: xs);
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: $marker-size;
+    height: $marker-size;
+    border: $line-size solid adapter.get-border-color(light, mid_emphasis);
+    border-radius: 50%;
+    background-color: adapter.get-primitive-color(white);
+    color: adapter.get-text-color(light, mid_emphasis);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ._body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  ._label {
+    @include adapter.text($level: s);
+    color: adapter.get-text-color(light, high_emphasis);
+  }
+
+  ._description {
+    @include adapter.text($level: xs, $density: dense);
+    color: adapter.get-text-color(light, mid_emphasis);
+  }
+
+  ._item[data-state='current'] {
+    ._marker {
+      border-color: adapter.get-semantic-color(neutral, 800);
+      background-color: adapter.get-semantic-color(neutral, 800);
+      color: adapter.get-primitive-color(white);
+    }
+
+    ._label {
+      font-weight: 600;
+    }
+  }
+
+  ._item[data-state='completed'] ._marker {
+    border-color: adapter.get-semantic-color(neutral, 800);
+    color: adapter.get-semantic-color(neutral, 800);
+  }
+
+  ._item[data-state='upcoming'] ._label {
+    color: adapter.get-text-color(light, mid_emphasis);
+  }
+
+  ._item[data-invalid] {
+    ._marker {
+      border-color: adapter.get-semantic-color(negative, 500);
+      background-color: adapter.get-semantic-color(negative, 500);
+      color: adapter.get-primitive-color(white);
+    }
+
+    ._label {
+      color: adapter.get-semantic-color(negative, 600);
+    }
+  }
+
+  // つなぐ線。自分の丸から次の丸まで引く。終わったステップの先の線だけ現在地と同じ色にする
+  ._item::after {
+    position: absolute;
+    background-color: adapter.get-border-color(light, mid_emphasis);
+    content: '';
+  }
+
+  ._item:last-child::after {
+    display: none;
+  }
+
+  ._item[data-state='completed']::after {
+    background-color: adapter.get-semantic-color(neutral, 800);
+  }
+
+  &.-orientation-horizontal {
+    @include horizontal;
+  }
+
+  &.-orientation-vertical {
+    @include vertical;
+  }
+
+  @each $bp in $breakpoints {
+    @include adapter-mixins.mq-boundary(up, $bp) {
+      &.-orientation-#{$bp}-horizontal {
+        @include horizontal;
+      }
+
+      &.-orientation-#{$bp}-vertical {
+        @include vertical;
+      }
+    }
+  }
+}

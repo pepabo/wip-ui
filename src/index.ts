@@ -50,6 +50,8 @@ export * from './SnackBar'
 export * from './Stack'
 // StatusIndicator
 export * from './StatusIndicator'
+// Stepper
+export * from './Stepper'
 // Sticker
 export * from './Sticker'
 // Switch
