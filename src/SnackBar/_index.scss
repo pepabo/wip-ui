@@ -64,11 +64,11 @@
 }
 
 ::view-transition-new(.toast):only-child {
-  animation: slide-in 400ms; // token にない値
+  animation: slide-in 400ms;
 }
 
 ::view-transition-old(.toast):only-child {
-  animation: slide-out 400ms; // token にない値
+  animation: slide-out 400ms;
 }
 
 @keyframes slide-out {
