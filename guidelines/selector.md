@@ -41,7 +41,7 @@
 | Meter | ディスクの使用量など、決まった範囲の中の今の量を示すバー | `dist/js/Meter/Meter.md` |
 | StatusIndicator | 稼働中・失敗など、対象の今の状態を色の丸と文字で示す | `dist/js/StatusIndicator/StatusIndicator.md` |
 | Stepper | 順番の決まった複数ステップの手続きで、今どこまで進んだかを示す | `dist/js/Stepper/Stepper.md` |
-| Sticker | ステータスやカテゴリを小さなラベルで示す | `dist/js/Sticker/Sticker.md` |
+| Sticker | おすすめ・ベータなど、対象の属性や分類を小さなラベルで示す | `dist/js/Sticker/Sticker.md` |
 | Table | 構造化されたデータを行と列で一覧表示する | `dist/js/Table/Table.md` |
 | Typography | 見出しや本文などのテキストを表示する | `dist/js/Typography/Typography.md` |
 

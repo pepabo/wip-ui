@@ -20,12 +20,18 @@
   }
 
   &.-size-s {
-    @include adapter.text($level: xs);
-    padding: adapter.get-spacing-size(xxs) adapter.get-spacing-size(xs);
+    @include adapter.text($level: xs, $density: dense);
+    // token にない値（6px）
+    padding: adapter.get-sizing-scale-size(2) 0.375rem;
   }
 
   &.-size-m {
-    @include adapter.text($level: s);
-    padding: adapter.get-spacing-size(xxs) adapter.get-spacing-size(m);
+    @include adapter.text($level: s, $density: dense);
+    padding: adapter.get-spacing-size(xxs) adapter.get-spacing-size(xs);
+  }
+
+  &.-size-l {
+    @include adapter.text($level: m);
+    padding: adapter.get-spacing-size(xxs) adapter.get-spacing-size(s);
   }
 }
