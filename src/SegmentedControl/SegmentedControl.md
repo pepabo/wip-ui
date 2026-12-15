@@ -13,7 +13,11 @@ category: Navigation
 ```tsx
 import { SegmentedControl, SegmentedControlItem } from 'wip-ui'
 
-<SegmentedControl aria-label="並び順" onSelectionChange={(key) => setSort(key)}>
+<SegmentedControl
+  aria-label="並び順"
+  defaultSelectedKey="newest"
+  onSelectionChange={(key) => setSort(key)}
+>
   <SegmentedControlItem id="newest">新着順</SegmentedControlItem>
   <SegmentedControlItem id="name">名前順</SegmentedControlItem>
 </SegmentedControl>
