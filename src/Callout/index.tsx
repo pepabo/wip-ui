@@ -1,6 +1,5 @@
-import clsx from 'clsx'
-
 import { Icon } from '../Icon'
+import { composeClassName } from '../utils/composeClassName'
 
 import type { HTMLAttributes, ReactNode } from 'react'
 import './_index.scss'
@@ -39,7 +38,12 @@ export const Callout = ({
   className,
   ...props
 }: CalloutProps) => {
-  const classNames = clsx('wip-callout', `-color-${color}`, `-appearance-${appearance}`, className)
+  const classNames = composeClassName(
+    'wip-callout',
+    `-color-${color}`,
+    `-appearance-${appearance}`,
+    className
+  )
 
   return (
     <div className={classNames} {...props}>

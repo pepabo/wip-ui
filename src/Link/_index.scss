@@ -1,0 +1,48 @@
+@use '@pepabo-inhouse/adapter' as adapter;
+
+.wip-link {
+  // 文字の大きさと太さは、置いた場所から引き継ぐ
+  text-decoration-line: underline;
+  text-decoration-thickness: adapter.get-border-size(m);
+  text-underline-offset: 0.2em;
+  border-radius: adapter.get-radius-size(m);
+  cursor: pointer;
+
+  text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
+
+  &[data-hovered] {
+    text-decoration-color: currentColor;
+  }
+
+  &[data-focus-visible] {
+    outline: adapter.get-focus-ring-outline();
+    outline-offset: adapter.get-focus-ring-outline-offset();
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+    opacity: adapter.get-disabled-surface-opacity();
+  }
+
+  &.-color-neutral {
+    color: adapter.get-text-color(light, high_emphasis);
+
+    &[data-hovered] {
+      color: adapter.get-text-color(light, mid_emphasis);
+    }
+  }
+
+  &.-color-white {
+    color: adapter.get-text-color(dark, high_emphasis);
+
+    &[data-hovered] {
+      color: adapter.get-text-color(dark, mid_emphasis);
+    }
+  }
+
+  ._new-tab-icon {
+    margin-left: 0.125em;
+    font-size: 1em;
+    vertical-align: -0.125em;
+  }
+}
