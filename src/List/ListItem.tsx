@@ -12,7 +12,9 @@ import { composeClassName } from '../utils/composeClassName'
 
 import type { ReactNode } from 'react'
 
-export interface ListItemProps extends Omit<AriaLinkProps, 'children' | 'className' | 'style'> {
+// onClick は型から外す。押せる行にするのは href か onPress（onClick は react-aria では使わない）
+export interface ListItemProps
+  extends Omit<AriaLinkProps, 'children' | 'className' | 'style' | 'onClick'> {
   /** 行の先頭に表示するアイコンや Avatar */
   leading?: ReactNode
   /** ラベルの下に表示する補足の文 */
@@ -49,6 +51,13 @@ export const ListItem = ({
     </>
   )
 
+  // 押せない行にも id・aria-*・data-* は渡す（行をページ内リンクで指す、名前を付けるなど）
+  const staticProps = Object.fromEntries(
+    Object.entries(props).filter(
+      ([key]) => key === 'id' || key.startsWith('aria-') || key.startsWith('data-')
+    )
+  )
+
   const row = href ? (
     <AriaLink className="_row -interactive" href={href} {...props}>
       {content}
@@ -58,7 +67,9 @@ export const ListItem = ({
       {content}
     </AriaButton>
   ) : (
-    <div className="_row">{content}</div>
+    <div className="_row" {...staticProps}>
+      {content}
+    </div>
   )
 
   return <li className={composeClassName('wip-list-item', className)}>{row}</li>

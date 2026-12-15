@@ -28,7 +28,7 @@
     margin: 0;
     border: 0;
     background: none;
-    font: inherit;
+    font-family: inherit;
     text-align: left;
     text-decoration: none;
     cursor: pointer;
@@ -79,6 +79,13 @@
     flex: 1;
     flex-direction: column;
     min-width: 0;
+  }
+
+  // 長いラベルは 1 行のまま省略する（右端の要素と重ならないように）
+  ._label {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   ._description {
