@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-import { Button } from '../Button/Button'
+import { Button } from '../Button'
 import { Stack } from '../Stack'
 import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from './index'
 

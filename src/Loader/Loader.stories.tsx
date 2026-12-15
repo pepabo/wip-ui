@@ -13,7 +13,7 @@ const meta = {
   argTypes: {
     size: {
       control: 'select',
-      options: ['s', 'm', 'l', 'xl', 'xxl'],
+      options: ['s', 'm', 'l'],
     },
     message: {
       control: 'text',
@@ -39,8 +39,6 @@ export const Size: Story = {
       <Loader size="s" role="status" aria-label="読み込み中" />
       <Loader size="m" role="status" aria-label="読み込み中" />
       <Loader size="l" role="status" aria-label="読み込み中" />
-      <Loader size="xl" role="status" aria-label="読み込み中" />
-      <Loader size="xxl" role="status" aria-label="読み込み中" />
     </Stack>
   ),
 }
