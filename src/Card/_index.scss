@@ -1,0 +1,59 @@
+@use 'sass:list';
+@use '@pepabo-inhouse/adapter' as adapter;
+
+// 余白の段 = spacing トークンにある段 + none（Paper と同じ）
+$padding-sizes: (none);
+@each $size in adapter.get-sizes() {
+  @if adapter.get-spacing-size($size) != null {
+    $padding-sizes: list.append($padding-sizes, $size);
+  }
+}
+
+.wip-card {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+
+  > ._action-area {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin: 0;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    outline: none;
+
+    &[data-hovered] {
+      background-color: adapter.get-background-overlay-color(light, $state: hover);
+    }
+
+    &[data-pressed] {
+      background-color: adapter.get-background-overlay-color(light, $state: selected);
+    }
+
+    // 外側の overflow: hidden で切れないよう、リングは面の内側に出す
+    &[data-focus-visible] {
+      outline: adapter.get-focus-ring-outline();
+      outline-offset: calc(-1 * #{adapter.get-focus-ring-size()});
+    }
+
+    &[data-disabled] {
+      opacity: adapter.get-disabled-surface-opacity();
+      cursor: default;
+    }
+  }
+
+  @each $size in $padding-sizes {
+    &.-padding-#{$size} > ._action-area {
+      padding: if($size == none, 0, adapter.get-spacing-size($size));
+    }
+  }
+}

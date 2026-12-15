@@ -1,4 +1,5 @@
 import { Checkbox } from '../Checkbox'
+import { Stack } from '../Stack'
 import { Cell, Column, Row, Table, TableBody, TableHeader } from './index'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
@@ -15,6 +16,7 @@ const meta = {
       control: 'select',
       options: ['none', 'single', 'multiple'],
     },
+    nowrap: { control: 'boolean' },
   },
 } satisfies Meta<typeof Table>
 
@@ -25,6 +27,7 @@ export const Playground: Story = {
   args: {
     'aria-label': 'ファイル一覧',
     selectionMode: 'none',
+    nowrap: true,
   },
   render: (args) => (
     <Table {...args}>
@@ -93,5 +96,67 @@ export const SelectionMode: Story = {
         </Row>
       </TableBody>
     </Table>
+  ),
+}
+
+export const Align: Story = {
+  name: 'align',
+  render: () => (
+    <Table aria-label="請求一覧">
+      <TableHeader>
+        <Column isRowHeader>プロジェクト</Column>
+        <Column align="center">状態</Column>
+        <Column align="end">リクエスト</Column>
+        <Column align="end">利用額</Column>
+      </TableHeader>
+      <TableBody>
+        <Row>
+          <Cell>production</Cell>
+          <Cell align="center">有効</Cell>
+          <Cell align="end">9,466</Cell>
+          <Cell align="end">¥2,398</Cell>
+        </Row>
+        <Row>
+          <Cell>staging</Cell>
+          <Cell align="center">有効</Cell>
+          <Cell align="end">2,549</Cell>
+          <Cell align="end">¥646</Cell>
+        </Row>
+        <Row>
+          <Cell>翻訳バッチ</Cell>
+          <Cell align="center">停止</Cell>
+          <Cell align="end">273</Cell>
+          <Cell align="end">¥69</Cell>
+        </Row>
+      </TableBody>
+    </Table>
+  ),
+}
+
+export const Nowrap: Story = {
+  name: 'nowrap',
+  render: () => (
+    <Stack gap="l">
+      {[true, false].map((nowrap) => (
+        <Table key={String(nowrap)} aria-label={`モデル一覧（nowrap=${nowrap}）`} nowrap={nowrap}>
+          <TableHeader>
+            <Column isRowHeader>モデル</Column>
+            <Column>説明</Column>
+          </TableHeader>
+          <TableBody>
+            <Row>
+              <Cell>claude-sonnet-5-5</Cell>
+              <Cell>
+                速さと精度のバランスがよく、チャットや要約など日常の多くの用途に向く。長い文脈の読み取りにも対応する
+              </Cell>
+            </Row>
+            <Row>
+              <Cell>claude-haiku-5-5</Cell>
+              <Cell>応答が速く安価。分類や抽出など、短い出力を大量に処理する用途に向く</Cell>
+            </Row>
+          </TableBody>
+        </Table>
+      ))}
+    </Stack>
   ),
 }

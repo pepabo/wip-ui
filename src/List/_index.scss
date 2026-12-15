@@ -1,0 +1,99 @@
+@use '@pepabo-inhouse/adapter' as adapter;
+
+.wip-list {
+  margin: 0;
+  padding: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  list-style: none;
+
+  &.-divider > .wip-list-item + .wip-list-item {
+    border-top: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
+  }
+}
+
+.wip-list-item {
+  ._row {
+    @include adapter.text($level: s, $density: normal);
+    display: flex;
+    align-items: center;
+    gap: adapter.get-gap-size(s);
+    width: 100%;
+    box-sizing: border-box;
+    padding: adapter.get-spacing-size(s) adapter.get-spacing-size(m);
+    color: adapter.get-text-color(light, high_emphasis);
+  }
+
+  ._row.-interactive {
+    margin: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    outline: none;
+
+    &[data-hovered] {
+      background-color: adapter.get-background-overlay-color(light, $state: hover);
+    }
+
+    &[data-pressed] {
+      background-color: adapter.get-background-overlay-color(light, $state: selected);
+    }
+
+    &[data-focus-visible] {
+      outline: adapter.get-focus-ring-outline();
+      outline-offset: -1 * adapter.get-focus-ring-size();
+    }
+
+    &[data-disabled] {
+      opacity: adapter.get-disabled-surface-opacity();
+      cursor: default;
+    }
+  }
+
+  ._leading,
+  ._trailing,
+  ._chevron {
+    flex-shrink: 0;
+  }
+
+  ._description,
+  ._trailing,
+  ._chevron {
+    color: adapter.get-text-color(light, mid_emphasis);
+  }
+
+  ._leading {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: adapter.get-sizing-scale-size(24);
+    font-size: adapter.get-sizing-scale-size(24);
+    line-height: 1;
+  }
+
+  ._body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  // 長いラベルは 1 行のまま省略する（右端の要素と重ならないように）
+  ._label {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  ._description {
+    @include adapter.text($level: xs, $density: dense);
+  }
+
+  ._trailing {
+    display: inline-flex;
+    align-items: center;
+  }
+}

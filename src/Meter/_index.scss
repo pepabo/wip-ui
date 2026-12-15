@@ -1,0 +1,86 @@
+@use '@pepabo-inhouse/adapter' as adapter;
+
+.wip-meter {
+  display: flex;
+  flex-direction: column;
+  gap: adapter.get-gap-size(xs);
+  width: 100%;
+
+  ._header {
+    @include adapter.text($level: s, $density: dense);
+    display: flex;
+    align-items: baseline;
+    gap: adapter.get-gap-size(s);
+    color: adapter.get-text-color(light, high_emphasis);
+  }
+
+  ._label {
+    font-weight: bold;
+  }
+
+  ._value {
+    display: inline-flex;
+    align-items: center;
+    gap: adapter.get-gap-size(xxs);
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ._icon {
+    font-size: adapter.get-font-size(m);
+  }
+
+  ._track {
+    height: adapter.get-sizing-scale-size(12);
+    border-radius: adapter.get-radius-size(m);
+    background-color: adapter.get-semantic-color(neutral, 100);
+    overflow: hidden;
+  }
+
+  ._fill {
+    height: 100%;
+    border-radius: inherit;
+    background-color: adapter.get-semantic-color(neutral, 800);
+    transition: width 200ms ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    // 強制カラーモードでは塗りが消えるので、文字色で塗ってバーを残す
+    @media (forced-colors: active) {
+      background-color: CanvasText;
+    }
+  }
+
+  @media (forced-colors: active) {
+    ._track {
+      border: adapter.get-border-size(m) solid CanvasText;
+    }
+  }
+
+  ._description {
+    @include adapter.text($level: xs, $density: normal);
+    color: adapter.get-text-color(light, mid_emphasis);
+  }
+
+  &.-size-s ._track {
+    height: 0.375rem;
+  }
+
+  @each $color in (notice, negative) {
+    &.-color-#{$color} {
+      ._track {
+        background-color: adapter.get-semantic-color($color, 100);
+      }
+
+      ._fill {
+        background-color: adapter.get-semantic-color($color, 800);
+      }
+
+      ._icon {
+        color: adapter.get-semantic-color($color, 800);
+      }
+    }
+  }
+}

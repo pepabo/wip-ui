@@ -11,9 +11,10 @@ import {
   Text,
 } from 'react-aria-components'
 import { flushSync } from 'react-dom'
-import clsx from 'clsx'
 
+import { useFlavor } from '../FlavorProvider'
 import { Icon } from '../Icon'
+import { composeClassName } from '../utils/composeClassName'
 import './_index.scss'
 
 type SnackBarState = 'positive' | 'negative' | 'notice' | 'neutral'
@@ -62,15 +63,21 @@ const getIcon = (state: SnackBarState = 'positive') => {
 }
 
 export const SnackBar = ({ queue, ...props }: Props) => {
+  // 表示領域は body の直下に描画されるので、フレーバーを自分の要素に付ける
+  const flavor = useFlavor()
+
   return (
-    <AriaToastRegion queue={queue} {...props} className="wip-snackbar-region">
+    <AriaToastRegion queue={queue} {...props} className="wip-snackbar-region" data-flavor={flavor}>
       {({ toast }) => {
         const icon = getIcon(toast.content.state)
         return (
           <AriaToast
             style={{ viewTransitionName: toast.key }}
             toast={toast}
-            className={clsx('wip-snackbar', `-state-${toast.content.state ?? 'positive'}`)}
+            className={composeClassName(
+              'wip-snackbar',
+              `-state-${toast.content.state ?? 'positive'}`
+            )}
           >
             <AriaToastContent className="wip-snackbar-content">
               {icon && <Icon name={icon} className="wip-snackbar-icon" />}

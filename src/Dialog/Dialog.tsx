@@ -7,7 +7,9 @@ import {
   ModalOverlay as AriaModalOverlay,
   type ModalOverlayProps,
 } from 'react-aria-components'
-import clsx from 'clsx'
+
+import { useFlavor } from '../FlavorProvider'
+import { composeClassName } from '../utils/composeClassName'
 
 export type DialogProps = Omit<ModalOverlayProps, 'children'> & {
   children?: AriaDialogProps['children']
@@ -21,10 +23,14 @@ export const Dialog = ({
   role,
   ...props
 }: DialogProps) => {
+  // Dialog は body の直下に描画されるので、フレーバーを自分の要素に付ける
+  const flavor = useFlavor()
+
   return (
     <AriaModalOverlay
       isDismissable={isDismissable}
-      className={clsx('wip-dialog-overlay', className)}
+      className={composeClassName('wip-dialog-overlay', className)}
+      data-flavor={flavor}
       {...props}
     >
       <AriaModal className="wip-dialog-modal">

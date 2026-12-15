@@ -12,7 +12,9 @@ import {
   SelectValue as AriaSelectValue,
   Text as AriaText,
 } from 'react-aria-components'
-import clsx from 'clsx'
+
+import { useFlavor } from '../FlavorProvider'
+import { composeClassName } from '../utils/composeClassName'
 
 import type { FC } from 'react'
 import './_index.scss'
@@ -46,9 +48,12 @@ export const Select = <T extends object>(props: Props<T>) => {
     ...ariaProps
   } = props
 
-  const classNames = clsx('wip-select', `-size-${size}`, `-width-${width}`, className)
+  const classNames = composeClassName('wip-select', `-size-${size}`, `-width-${width}`, className)
 
-  const popoverClassNames = clsx('wip-select-popover', `-size-${size}`)
+  const popoverClassNames = composeClassName('wip-select-popover', `-size-${size}`)
+
+  // 一覧は body の直下に描画されるので、フレーバーを自分の要素に付ける
+  const flavor = useFlavor()
 
   return (
     <AriaSelect className={classNames} {...ariaProps}>
@@ -71,7 +76,7 @@ export const Select = <T extends object>(props: Props<T>) => {
         </span>
       </AriaButton>
       <AriaFieldError />
-      <AriaPopover className={popoverClassNames}>
+      <AriaPopover className={popoverClassNames} data-flavor={flavor}>
         <AriaListBox className="_listbox">{children}</AriaListBox>
       </AriaPopover>
     </AriaSelect>
