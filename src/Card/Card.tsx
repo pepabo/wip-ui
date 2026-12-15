@@ -1,9 +1,9 @@
 'use client'
 
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components'
-import clsx from 'clsx'
 
 import { Paper } from '../Paper'
+import { composeClassName } from '../utils/composeClassName'
 
 import type { ReactNode } from 'react'
 import type { PaperProps } from '../Paper'
@@ -39,7 +39,7 @@ export const Card = ({
     <Paper
       outlined={outlined}
       elevation={elevation}
-      className={clsx('wip-card', `-padding-${padding}`, className)}
+      className={composeClassName('wip-card', `-padding-${padding}`, className)}
     >
       <AriaLink className="_action-area" {...props}>
         {children}
