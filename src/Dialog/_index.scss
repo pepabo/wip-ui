@@ -56,15 +56,13 @@
   box-sizing: border-box;
   overflow: auto;
   outline: none;
-  display: flex;
-  flex-direction: column;
-  gap: adapter.get-spacing-size(xs);
 }
 
 .wip-dialog-header {
   display: flex;
   flex-direction: column;
   gap: adapter.get-spacing-size(xxs);
+  margin-bottom: adapter.get-spacing-size(xs);
 }
 
 .wip-dialog-title {
