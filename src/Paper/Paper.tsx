@@ -1,5 +1,4 @@
-import clsx from 'clsx'
-
+import { composeClassName } from '../utils/composeClassName'
 import { responsiveClasses } from '../utils/responsiveClasses'
 
 import type { ComponentProps } from 'react'
