@@ -1,9 +1,9 @@
 'use client'
 
 import { Switch as AriaSwitch, type SwitchProps as AriaSwitchProps } from 'react-aria-components'
-import clsx from 'clsx'
 
 import { Typography } from '../Typography'
+import { composeClassName } from '../utils/composeClassName'
 
 import type { ReactNode } from 'react'
 import type { SwitchColor, SwitchSize } from './types'
@@ -28,8 +28,8 @@ export const Switch = ({
   ...props
 }: SwitchProps) => {
   return (
-    <AriaSwitch {...props} className={clsx('aria-switch', className)}>
-      <div className={clsx('wip-switch', `-size-${size}`, `-color-${color}`)}>
+    <AriaSwitch {...props} className={composeClassName('aria-switch', className)}>
+      <div className={composeClassName('wip-switch', `-size-${size}`, `-color-${color}`)}>
         <div className="_thumb" />
       </div>
       {label && (
