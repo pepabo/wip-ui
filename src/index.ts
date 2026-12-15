@@ -28,6 +28,8 @@ export * from './Icon'
 export * from './Link'
 // Loader
 export * from './Loader'
+// Meter
+export * from './Meter'
 // Paper
 export * from './Paper'
 // Radio
