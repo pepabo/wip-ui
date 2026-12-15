@@ -65,7 +65,7 @@ export const Stepper = ({
 
   return (
     <ol
-      className={clsx(
+      className={composeClassName(
         'wip-stepper',
         responsiveClasses('orientation', orientation, 'horizontal'),
         className
