@@ -46,6 +46,17 @@
     @media (prefers-reduced-motion: reduce) {
       transition: none;
     }
+
+    // 強制カラーモードでは塗りが消えるので、文字色で塗ってバーを残す
+    @media (forced-colors: active) {
+      background-color: CanvasText;
+    }
+  }
+
+  @media (forced-colors: active) {
+    ._track {
+      border: adapter.get-border-size(m) solid CanvasText;
+    }
   }
 
   ._description {
