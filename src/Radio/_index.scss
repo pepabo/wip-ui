@@ -24,13 +24,13 @@
     display: block;
     width: adapter.get-radio-child-background-width();
     height: adapter.get-radio-child-background-height();
-    border-radius: 50%; // token にない値
+    border-radius: 50%;
     box-shadow: 0 0 0 adapter.get-radio-border-size() adapter.get-radio-border-color();
     background-image: radial-gradient(circle closest-side, adapter.get-radio-text-color($states: (selected)) 98%, transparent);
     background-repeat: no-repeat;
     background-position: center;
     background-size: 0 0;
-    transition: background-size 200ms; // token にない値
+    transition: background-size 200ms;
   }
 
   &[data-selected] {
