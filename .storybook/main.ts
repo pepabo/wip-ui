@@ -8,7 +8,7 @@ const config: StorybookConfig = {
     `${root}/**/*.mdx`,
     `${root}/**/*.stories.@(js|jsx|mjs|ts|tsx)`,
   ]),
-  addons: ['@storybook/addon-links', '@storybook/addon-docs', '@storybook/addon-mcp'],
+  addons: ['@storybook/addon-links', '@storybook/addon-docs'],
 
   framework: {
     name: '@storybook/react-vite',
