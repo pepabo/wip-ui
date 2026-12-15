@@ -13,7 +13,11 @@ export const List = ({ divider = true, className, children, ...props }: ListProp
   return (
     // biome-ignore lint/a11y/useSemanticElements: list-style: none の ul を Safari の VoiceOver にリストとして読ませる
     // biome-ignore lint/a11y/noRedundantRoles: 同上
-    <ul className={clsx('wip-list', divider && '-divider', className)} role="list" {...props}>
+    <ul
+      className={composeClassName('wip-list', divider && '-divider', className)}
+      role="list"
+      {...props}
+    >
       {children}
     </ul>
   )

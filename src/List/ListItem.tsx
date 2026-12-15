@@ -61,5 +61,5 @@ export const ListItem = ({
     <div className="_row">{content}</div>
   )
 
-  return <li className={clsx('wip-list-item', className)}>{row}</li>
+  return <li className={composeClassName('wip-list-item', className)}>{row}</li>
 }
