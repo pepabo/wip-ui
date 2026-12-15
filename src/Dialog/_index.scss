@@ -58,13 +58,13 @@
   outline: none;
   display: flex;
   flex-direction: column;
-  gap: adapter.get-gap-size(xs);
+  gap: adapter.get-spacing-size(xs);
 }
 
 .wip-dialog-header {
   display: flex;
   flex-direction: column;
-  gap: adapter.get-gap-size(xxs);
+  gap: adapter.get-spacing-size(xxs);
 }
 
 .wip-dialog-title {
@@ -83,6 +83,6 @@
 .wip-dialog-footer {
   display: flex;
   justify-content: flex-end;
-  gap: adapter.get-gap-size(xs);
+  gap: adapter.get-spacing-size(xs);
   margin-top: adapter.get-spacing-size(m);
 }
