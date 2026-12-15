@@ -11,9 +11,9 @@ import {
   Text,
 } from 'react-aria-components'
 import { flushSync } from 'react-dom'
-import clsx from 'clsx'
 
 import { Icon } from '../Icon'
+import { composeClassName } from '../utils/composeClassName'
 import './_index.scss'
 
 type SnackBarState = 'positive' | 'negative' | 'notice' | 'neutral'
@@ -70,7 +70,10 @@ export const SnackBar = ({ queue, ...props }: Props) => {
           <AriaToast
             style={{ viewTransitionName: toast.key }}
             toast={toast}
-            className={clsx('wip-snackbar', `-state-${toast.content.state ?? 'positive'}`)}
+            className={composeClassName(
+              'wip-snackbar',
+              `-state-${toast.content.state ?? 'positive'}`
+            )}
           >
             <AriaToastContent className="wip-snackbar-content">
               {icon && <Icon name={icon} className="wip-snackbar-icon" />}
