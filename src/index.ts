@@ -46,13 +46,10 @@ export * from './SideNavigation'
 export * from './SnackBar'
 // Stack
 export * from './Stack'
-<<<<<<< HEAD
-// Stepper
-export * from './Stepper'
-=======
 // StatusIndicator
 export * from './StatusIndicator'
->>>>>>> origin/main
+// Stepper
+export * from './Stepper'
 // Sticker
 export * from './Sticker'
 // Switch
