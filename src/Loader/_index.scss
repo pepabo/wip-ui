@@ -8,6 +8,7 @@
   gap: adapter.get-gap-size(xs);
 
   &__spinner {
+    box-sizing: border-box;
     border-radius: 50%;
     border: adapter.get-border-size(m) solid currentColor;
     border-top:  adapter.get-border-size(m) solid transparent;

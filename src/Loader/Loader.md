@@ -31,6 +31,7 @@ import { Loader } from 'wip-ui'
 ### サイズ
 
 - [should] 置く場所に合わせて size を選ぶ（例：文字の横やボタンの中なら s、区画の中なら m、ページ全体や空の領域の中央なら l）
+- [should] ボタンの中に置くときは、ラベルを残したまま Button の leading に s の Loader を置き、ボタンは isDisabled にする
 
 ### 表示と非表示
 
