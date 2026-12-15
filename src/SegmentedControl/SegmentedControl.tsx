@@ -63,7 +63,7 @@ export const SegmentedControl = ({
 }: SegmentedControlProps) => {
   return (
     <AriaToggleButtonGroup
-      className={clsx('wip-segmented-control', `-width-${width}`, className)}
+      className={composeClassName('wip-segmented-control', `-width-${width}`, className)}
       selectionMode="single"
       disallowEmptySelection
       selectedKeys={selectedKey !== undefined ? [selectedKey] : undefined}
