@@ -75,11 +75,11 @@
       }
 
       ._fill {
-        background-color: adapter.get-semantic-color($color, 600);
+        background-color: adapter.get-semantic-color($color, 800);
       }
 
       ._icon {
-        color: adapter.get-semantic-color($color, 600);
+        color: adapter.get-semantic-color($color, 800);
       }
     }
   }
