@@ -576,13 +576,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">1 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">1/1 info</a><span class="filter-pill ok" aria-disabled="true">4 stories ok</span></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><span class="filter-pill ok" aria-disabled="true">1 components ok</span><a class="filter-pill info" data-k="infos" href="#filter-infos">1/1 info</a><span class="filter-pill ok" aria-disabled="true">7 stories ok</span></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-docgen-typescript</code>. Generation took <strong>2.0s</strong>.
+              Using <code>react-docgen-typescript</code>. Generation took <strong>1.4s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -599,9 +599,9 @@
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SideNavigation</h2>
       <div class="badges">
-        <label for="c-0-components-navigation-sidenavigation-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-0-components-navigation-sidenavigation-props" class="badge ok as-toggle">2 prop types</label>
         <label for="c-0-components-navigation-sidenavigation-info" class="badge info as-toggle">1 info</label>
-        <label for="c-0-components-navigation-sidenavigation-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-0-components-navigation-sidenavigation-stories" class="badge ok as-toggle">7 stories</label>
         
       </div>
     </div>
@@ -633,7 +633,7 @@
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen-typescript)</small></span>
-              <span class="badge ok">3 prop types</span>
+              <span class="badge ok">2 prop types</span>
             </div>
             <pre><code>Component: src/SideNavigation/index.tsx::SideNavigation</code></pre>
             <pre><code>Props:</code></pre>
@@ -645,12 +645,7 @@ aria-label: string
 /**
  * SideNavigationItem と SideNavigationSection
  */
-children: ReactNode
-
-/**
- * 追加するクラス
- */
-className?: string</code></pre>
+children: ReactNode</code></pre>
           </div>
         </div>
     
@@ -737,14 +732,48 @@ import { RouterProvider } from "react-aria-components";</code></pre>
                 leading={&lt;Icon name=&quot;people&quot; /&gt;}
                 isCurrent={currentPage === &#39;#members&#39;}&gt;メンバー
                         &lt;/SideNavigationItem&gt;
-            &lt;SideNavigationItem
-                href=&quot;https://example.com&quot;
-                target=&quot;_blank&quot;
-                leading={&lt;Icon name=&quot;question_on_circle&quot; /&gt;}&gt;ヘルプ
-                        &lt;/SideNavigationItem&gt;
         &lt;/SideNavigation&gt;
     );
 };</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">SideNavigationItem trailing</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ItemTrailing = () =&gt; &lt;SideNavigation aria-label=&quot;メインナビゲーション&quot;&gt;
+    &lt;SideNavigationItem href=&quot;#servers&quot; trailing={&lt;Icon name=&quot;info_on_circle&quot; /&gt;}&gt;サーバー
+              &lt;/SideNavigationItem&gt;
+    &lt;SideNavigationItem href=&quot;#backups&quot;&gt;バックアップ&lt;/SideNavigationItem&gt;
+&lt;/SideNavigation&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">SideNavigationItem target</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ItemTarget = () =&gt; &lt;SideNavigation aria-label=&quot;メインナビゲーション&quot;&gt;
+    &lt;SideNavigationItem href=&quot;#servers&quot;&gt;サーバー&lt;/SideNavigationItem&gt;
+    &lt;SideNavigationItem href=&quot;https://example.com&quot; target=&quot;_blank&quot;&gt;ヘルプ
+              &lt;/SideNavigationItem&gt;
+&lt;/SideNavigation&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">SideNavigationItem isDisabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ItemIsDisabled = () =&gt; &lt;SideNavigation aria-label=&quot;メインナビゲーション&quot;&gt;
+    &lt;SideNavigationItem href=&quot;#servers&quot;&gt;サーバー&lt;/SideNavigationItem&gt;
+    &lt;SideNavigationItem href=&quot;#billing&quot; isDisabled&gt;請求
+              &lt;/SideNavigationItem&gt;
+&lt;/SideNavigation&gt;;</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
