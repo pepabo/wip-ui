@@ -47,6 +47,6 @@
 
   &[data-disabled] {
     cursor: not-allowed;
-    opacity: 0.5;
+    opacity: adapter.get-disabled-surface-opacity();
   }
 }
