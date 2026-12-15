@@ -47,6 +47,7 @@
 | コンポーネント | 用途 | 使い方 |
 |---|---|---|
 | Accordion | トリガーを押して、その下の内容を開閉するセクションの並び | `dist/js/Accordion/Accordion.md` |
+| Card | 一覧に並ぶ 1 件を表す、押して遷移や選択ができる面 | `dist/js/Card/Card.md` |
 | Paper | 影やボーダーでコンテンツの面を浮かせる | `dist/js/Paper/Paper.md` |
 
 ## Feedback

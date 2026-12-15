@@ -10,6 +10,8 @@ export * from './Breadcrumbs'
 export * from './Button'
 // Callout
 export * from './Callout'
+// Card
+export * from './Card'
 // Checkbox
 export * from './Checkbox'
 // Container
