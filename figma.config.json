@@ -1,9 +1,0 @@
-{
-  "codeConnect": {
-    "parser": "react",
-    "include": ["src/**/*.figma.tsx"],
-    "importPaths": {
-      "src/*": "wip-ui"
-    }
-  }
-}
