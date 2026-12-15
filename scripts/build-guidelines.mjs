@@ -69,8 +69,7 @@ const collectFolders = () =>
         .filter((file) => file.endsWith('.md'))
         .map((file) => ({ file, content: fs.readFileSync(path.join(dir, file), 'utf8') }))
       const sources = files.filter(
-        (file) =>
-          file.endsWith('.tsx') && !file.endsWith('.stories.tsx') && !file.endsWith('.figma.tsx')
+        (file) => file.endsWith('.tsx') && !file.endsWith('.stories.tsx')
       )
       // index.tsx は他の .tsx を再エクスポートしているだけのことが多いので、他に .tsx が無い場合だけ使う
       const componentSources =

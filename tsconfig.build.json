@@ -13,7 +13,6 @@
     "dist",
     "**/*.test.ts",
     "**/*.test.tsx",
-    "**/*.stories.tsx",
-    "**/*.figma.tsx"
+    "**/*.stories.tsx"
   ]
 }
