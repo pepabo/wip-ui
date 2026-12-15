@@ -1,5 +1,4 @@
-import clsx from 'clsx'
-
+import { composeClassName } from '../utils/composeClassName'
 import { responsiveClasses } from '../utils/responsiveClasses'
 
 import type { ComponentPropsWithoutRef } from 'react'
@@ -51,7 +50,7 @@ export const Grid = ({
   className,
   ...rest
 }: GridProps) => {
-  const classNames = clsx(
+  const classNames = composeClassName(
     'wip-grid-container',
     gapless && '-is-gapless',
     !gapless && responsiveClasses('spacing', spacing),
