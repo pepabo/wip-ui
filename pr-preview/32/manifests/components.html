@@ -582,7 +582,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-docgen-typescript</code>. Generation took <strong>1.4s</strong>.
+              Using <code>react-docgen-typescript</code>. Generation took <strong>1.7s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -662,6 +662,7 @@ children: ReactNode</code></pre>
     SideNavigation,
     SideNavigationItem,
     SideNavigationSection,
+    Stack,
     Typography,
 } from "wip-ui";
 import { RouterProvider } from "react-aria-components";</code></pre>
@@ -697,18 +698,18 @@ import { RouterProvider } from "react-aria-components";</code></pre>
               </div>
               
               
-              <pre><code>const ItemIsCurrent = () =&gt; {
-    const currentPage = useCurrentPage()
-
-    return (
-        &lt;SideNavigation aria-label=&quot;メインナビゲーション&quot;&gt;
-            &lt;SideNavigationItem href=&quot;#servers&quot; isCurrent={currentPage === &#39;#servers&#39;}&gt;サーバー
-                        &lt;/SideNavigationItem&gt;
-            &lt;SideNavigationItem href=&quot;#backups&quot; isCurrent={currentPage === &#39;#backups&#39;}&gt;バックアップ
-                        &lt;/SideNavigationItem&gt;
-        &lt;/SideNavigation&gt;
-    );
-};</code></pre>
+              <pre><code>const ItemIsCurrent = () =&gt; &lt;Stack gap=&quot;l&quot;&gt;
+    &lt;SideNavigation aria-label=&quot;今表示しているページ（isCurrent）&quot;&gt;
+        &lt;SideNavigationItem href=&quot;#servers&quot; isCurrent&gt;サーバー
+                    &lt;/SideNavigationItem&gt;
+        &lt;SideNavigationItem href=&quot;#backups&quot;&gt;バックアップ&lt;/SideNavigationItem&gt;
+    &lt;/SideNavigation&gt;
+    &lt;SideNavigation aria-label=&quot;下の階層のページを表示中（isCurrent=&amp;quot;true&amp;quot;）&quot;&gt;
+        &lt;SideNavigationItem href=&quot;#servers&quot; isCurrent=&quot;true&quot;&gt;サーバー
+                    &lt;/SideNavigationItem&gt;
+        &lt;SideNavigationItem href=&quot;#backups&quot;&gt;バックアップ&lt;/SideNavigationItem&gt;
+    &lt;/SideNavigation&gt;
+&lt;/Stack&gt;;</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
