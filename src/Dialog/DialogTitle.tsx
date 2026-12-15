@@ -4,10 +4,17 @@ import {
   Heading as AriaHeading,
   type HeadingProps as AriaHeadingProps,
 } from 'react-aria-components'
-import clsx from 'clsx'
+
+import { composeClassName } from '../utils/composeClassName'
 
 export type DialogTitleProps = AriaHeadingProps
 
 export const DialogTitle = ({ className, ...props }: DialogTitleProps) => {
-  return <AriaHeading slot="title" className={clsx('wip-dialog-title', className)} {...props} />
+  return (
+    <AriaHeading
+      slot="title"
+      className={composeClassName('wip-dialog-title', className)}
+      {...props}
+    />
+  )
 }
