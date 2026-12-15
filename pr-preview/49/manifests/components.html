@@ -582,7 +582,7 @@
 <main>
   <div class="wrap">
     <div class="note ok" style="margin-bottom: 16px;">
-              Using <code>react-docgen-typescript</code>. Generation took <strong>1.8s</strong>.
+              Using <code>react-docgen-typescript</code>. Generation took <strong>1.5s</strong>.
             </div>
     <h2 class="section-title">Components</h2>
     <div class="grid" role="list">
@@ -693,7 +693,7 @@ style?: StyleOrFunction&lt;TableRenderProps&gt;</code></pre>
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { Cell, Checkbox, Column, Row, Table, TableBody, TableHeader } from "wip-ui";</code></pre>
+                <pre><code>import { Cell, Checkbox, Column, Row, Stack, Table, TableBody, TableHeader } from "wip-ui";</code></pre>
               </div>
           
           
@@ -821,24 +821,28 @@ style?: StyleOrFunction&lt;TableRenderProps&gt;</code></pre>
               
               
               <pre><code>const Nowrap = () =&gt; (
-  &lt;Table aria-label=&quot;モデル一覧&quot; nowrap={false}&gt;
-    &lt;TableHeader&gt;
-      &lt;Column isRowHeader&gt;モデル&lt;/Column&gt;
-      &lt;Column&gt;説明&lt;/Column&gt;
-    &lt;/TableHeader&gt;
-    &lt;TableBody&gt;
-      &lt;Row&gt;
-        &lt;Cell&gt;claude-sonnet-5-5&lt;/Cell&gt;
-        &lt;Cell&gt;
-          速さと精度のバランスがよく、チャットや要約など日常の多くの用途に向く。長い文脈の読み取りにも対応する
-        &lt;/Cell&gt;
-      &lt;/Row&gt;
-      &lt;Row&gt;
-        &lt;Cell&gt;claude-haiku-5-5&lt;/Cell&gt;
-        &lt;Cell&gt;応答が速く安価。分類や抽出など、短い出力を大量に処理する用途に向く&lt;/Cell&gt;
-      &lt;/Row&gt;
-    &lt;/TableBody&gt;
-  &lt;/Table&gt;
+  &lt;Stack gap=&quot;l&quot;&gt;
+    {[true, false].map((nowrap) =&gt; (
+      &lt;Table key={String(nowrap)} aria-label={`モデル一覧（nowrap=${nowrap}）`} nowrap={nowrap}&gt;
+        &lt;TableHeader&gt;
+          &lt;Column isRowHeader&gt;モデル&lt;/Column&gt;
+          &lt;Column&gt;説明&lt;/Column&gt;
+        &lt;/TableHeader&gt;
+        &lt;TableBody&gt;
+          &lt;Row&gt;
+            &lt;Cell&gt;claude-sonnet-5-5&lt;/Cell&gt;
+            &lt;Cell&gt;
+              速さと精度のバランスがよく、チャットや要約など日常の多くの用途に向く。長い文脈の読み取りにも対応する
+            &lt;/Cell&gt;
+          &lt;/Row&gt;
+          &lt;Row&gt;
+            &lt;Cell&gt;claude-haiku-5-5&lt;/Cell&gt;
+            &lt;Cell&gt;応答が速く安価。分類や抽出など、短い出力を大量に処理する用途に向く&lt;/Cell&gt;
+          &lt;/Row&gt;
+        &lt;/TableBody&gt;
+      &lt;/Table&gt;
+    ))}
+  &lt;/Stack&gt;
 );</code></pre>
             </div>
         </div>
