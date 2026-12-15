@@ -15,7 +15,7 @@ import './_index.scss'
 type LinkColor = 'neutral' | 'white'
 
 interface Props extends AriaLinkProps {
-  /** リンクの色。white は暗い背景の上に置くときに使う */
+  /** リンクの色 */
   color?: LinkColor
 }
 
