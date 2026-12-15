@@ -165,8 +165,8 @@ export const MultiSelect = ({
     .map((item) => item.label)
     .join('、')
 
-  const classNames = clsx('wip-multi-select', `-size-${size}`, className)
-  const popoverClassNames = clsx('wip-multi-select-popover', `-size-${size}`)
+  const classNames = composeClassName('wip-multi-select', `-size-${size}`, className)
+  const popoverClassNames = composeClassName('wip-multi-select-popover', `-size-${size}`)
   // 欄の名前は「ラベル + 選んだ値」。label が無いときは aria-label を自分の id で参照して値を続ける
   const labelledBy = label
     ? `${labelId} ${valueId}`

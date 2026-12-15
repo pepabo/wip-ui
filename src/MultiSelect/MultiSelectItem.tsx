@@ -34,7 +34,7 @@ export const MultiSelectItemContent = ({
     <>
       <span
         aria-hidden="true"
-        className={clsx('wip-checkbox', '_checkbox', {
+        className={composeClassName('wip-checkbox', '_checkbox', {
           '--selected': isSelected,
           '--mixed': isIndeterminate,
           '--disabled': isDisabled,
