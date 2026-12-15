@@ -1,6 +1,20 @@
 @use '@pepabo-inhouse/table' as table;
-@use "@pepabo-inhouse/adapter/functions" as adapter-functions;
 
+// ルートは横スクロールの箱。表は置いた場所の幅いっぱいに広がり、列が収まらないときはこの中で横にスクロールする
 .wip-table {
-  @include table.style;
+  width: 100%;
+  overflow-x: auto;
+
+  ._table {
+    @include table.style;
+    width: 100%;
+  }
+
+  // 既定ではセルの文字を折り返さず、収まらない分は横スクロールに任せる（nowrap={false} で折り返す）
+  &.-nowrap ._table {
+    th,
+    td {
+      white-space: nowrap;
+    }
+  }
 }
