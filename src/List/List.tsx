@@ -12,9 +12,9 @@ export interface ListProps extends HTMLAttributes<HTMLUListElement> {
 export const List = ({ divider = true, className, children, ...props }: ListProps) => {
   return (
     // biome-ignore lint/a11y/useSemanticElements: list-style: none の ul を Safari の VoiceOver にリストとして読ませる
-    // biome-ignore lint/a11y/noRedundantRoles: 同上
     <ul
       className={composeClassName('wip-list', divider && '-divider', className)}
+      // biome-ignore lint/a11y/noRedundantRoles: 同上
       role="list"
       {...props}
     >
