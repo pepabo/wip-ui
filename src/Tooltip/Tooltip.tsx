@@ -4,7 +4,8 @@ import {
   Tooltip as AriaTooltip,
   type TooltipProps as AriaTooltipProps,
 } from 'react-aria-components'
-import clsx from 'clsx'
+
+import { composeClassName } from '../utils/composeClassName'
 
 export type TooltipProps = Omit<AriaTooltipProps, 'offset' | 'crossOffset'>
 
