@@ -6,9 +6,9 @@ import {
   Link as AriaLink,
   type LinkProps as AriaLinkProps,
 } from 'react-aria-components'
-import clsx from 'clsx'
 
 import { Icon } from '../Icon'
+import { composeClassName } from '../utils/composeClassName'
 
 import type { ReactNode } from 'react'
 

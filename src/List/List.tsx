@@ -1,4 +1,4 @@
-import clsx from 'clsx'
+import { composeClassName } from '../utils/composeClassName'
 
 import type { HTMLAttributes, ReactNode } from 'react'
 
