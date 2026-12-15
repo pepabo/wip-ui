@@ -45,7 +45,8 @@ import { Icon, SideNavigation, SideNavigationItem, SideNavigationSection } from 
 
 ### 項目
 
-- [must] 今表示しているページの項目に、isCurrent を付ける。下の階層のページを表示しているときも、そのページが属する項目に付ける
+- [must] 今表示しているページの項目に、isCurrent を付ける
+- [must] 下の階層のページを表示しているときは、そのページが属する項目に isCurrent="true" を付ける。見た目は同じで、読み上げでは「現在のページ」ではなく「現在」と伝わり、別ページへのリンクが現在のページと読まれない
 - [should] 項目は、よく使う順か、作業の流れの順に並べる
 - [should] 項目の数が多い場合や、種類が分かれる場合は、SideNavigationSection で見出しを付けてまとめる
 - [should] アイコンを付ける場合は、すべての項目に付ける。付ける項目と付けない項目を混ぜない

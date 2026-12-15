@@ -2,6 +2,7 @@ import { createContext, useContext, useState } from 'react'
 import { RouterProvider } from 'react-aria-components'
 
 import { Icon } from '../Icon'
+import { Stack } from '../Stack'
 import { Typography } from '../Typography'
 import { SideNavigation, SideNavigationItem, SideNavigationSection } from './index'
 
@@ -98,20 +99,22 @@ export const Playground: Story = {
 
 export const ItemIsCurrent: Story = {
   name: 'SideNavigationItem isCurrent',
-  render: (args) => {
-    const currentPage = useCurrentPage()
-
-    return (
-      <SideNavigation {...args}>
-        <SideNavigationItem href="#servers" isCurrent={currentPage === '#servers'}>
+  render: (args) => (
+    <Stack gap="l">
+      <SideNavigation {...args} aria-label="今表示しているページ（isCurrent）">
+        <SideNavigationItem href="#servers" isCurrent>
           サーバー
         </SideNavigationItem>
-        <SideNavigationItem href="#backups" isCurrent={currentPage === '#backups'}>
-          バックアップ
-        </SideNavigationItem>
+        <SideNavigationItem href="#backups">バックアップ</SideNavigationItem>
       </SideNavigation>
-    )
-  },
+      <SideNavigation {...args} aria-label="下の階層のページを表示中（isCurrent=&quot;true&quot;）">
+        <SideNavigationItem href="#servers" isCurrent="true">
+          サーバー
+        </SideNavigationItem>
+        <SideNavigationItem href="#backups">バックアップ</SideNavigationItem>
+      </SideNavigation>
+    </Stack>
+  ),
 }
 
 export const ItemLeading: Story = {

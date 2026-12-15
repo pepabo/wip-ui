@@ -12,8 +12,8 @@ import { composeClassName } from '../utils/composeClassName'
 import type { ReactNode } from 'react'
 
 export interface SideNavigationItemProps extends Omit<AriaLinkProps, 'children'> {
-  /** 今表示しているページの項目か */
-  isCurrent?: boolean
+  /** 現在地。true（= 'page'）は今表示しているページの項目、'true' は下の階層のページを表示しているときの親の項目 */
+  isCurrent?: boolean | 'page' | 'true'
   /** 項目の先頭に表示するアイコン */
   leading?: ReactNode
   /** 項目の末尾に表示するアイコン */
@@ -35,7 +35,7 @@ export const SideNavigationItem = ({
     <li className="wip-side-navigation-item">
       <AriaLink
         className={composeClassName('_link', className)}
-        aria-current={isCurrent ? 'page' : undefined}
+        aria-current={isCurrent === true ? 'page' : isCurrent || undefined}
         {...props}
       >
         {leading && (

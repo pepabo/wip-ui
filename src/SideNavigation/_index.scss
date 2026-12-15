@@ -30,7 +30,8 @@
       background-color: adapter.get-background-overlay-color(light, $state: hover);
     }
 
-    &[aria-current='page'] {
+    &[aria-current='page'],
+    &[aria-current='true'] {
       background-color: adapter.get-background-overlay-color(light, $state: selected);
       font-weight: bold;
     }
