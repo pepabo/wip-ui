@@ -1,0 +1,1 @@
+import{a as i}from"./mergeProps-DXyfCc4R.js";import{r as n}from"./iframe-ExIw2W7V.js";function f(r,d,a){let t=i(()=>{a&&a(d)});n.useEffect(()=>{var o;let e=r==null||(o=r.current)===null||o===void 0?void 0:o.form;return e==null||e.addEventListener("reset",t),()=>{e==null||e.removeEventListener("reset",t)}},[r,t])}export{f as $};
