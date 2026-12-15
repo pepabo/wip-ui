@@ -37,6 +37,7 @@
 |---|---|---|
 | Avatar | ユーザーのプロフィール画像を円形で表示する | `dist/js/Avatar/Avatar.md` |
 | Divider | セクションや要素のまとまりを線で区切る | `dist/js/Divider/Divider.md` |
+| Meter | ディスクの使用量など、決まった範囲の中の今の量を示すバー | `dist/js/Meter/Meter.md` |
 | Sticker | ステータスやカテゴリを小さなラベルで示す | `dist/js/Sticker/Sticker.md` |
 | Table | 構造化されたデータを行と列で一覧表示する | `dist/js/Table/Table.md` |
 | Typography | 見出しや本文などのテキストを表示する | `dist/js/Typography/Typography.md` |
@@ -46,6 +47,7 @@
 | コンポーネント | 用途 | 使い方 |
 |---|---|---|
 | Accordion | トリガーを押して、その下の内容を開閉するセクションの並び | `dist/js/Accordion/Accordion.md` |
+| Card | 一覧に並ぶ 1 件を表す、押して遷移や選択ができる面 | `dist/js/Card/Card.md` |
 | Paper | 影やボーダーでコンテンツの面を浮かせる | `dist/js/Paper/Paper.md` |
 
 ## Feedback
@@ -63,6 +65,7 @@
 |---|---|---|
 | AppBar | ページ上部でタイトルと主要なアクションを表示するナビゲーションバー | `dist/js/AppBar/AppBar.md` |
 | Breadcrumbs | ページ階層のパンくずリスト | `dist/js/Breadcrumbs/Breadcrumbs.md` |
+| Link | 文章の中や、値として置くテキストのリンク | `dist/js/Link/Link.md` |
 | SegmentedControl | 1 つの対象の状態や見え方を、その場で 1 つ選んで切り替える | `dist/js/SegmentedControl/SegmentedControl.md` |
 | Tabs | 同じ階層のコンテンツの表示を切り替えるタブ | `dist/js/Tab/Tabs.md` |
 
