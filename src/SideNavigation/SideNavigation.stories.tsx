@@ -135,16 +135,45 @@ export const ItemLeading: Story = {
         >
           メンバー
         </SideNavigationItem>
-        <SideNavigationItem
-          href="https://example.com"
-          target="_blank"
-          leading={<Icon name="question_on_circle" />}
-        >
-          ヘルプ
-        </SideNavigationItem>
       </SideNavigation>
     )
   },
+}
+
+export const ItemTrailing: Story = {
+  name: 'SideNavigationItem trailing',
+  render: (args) => (
+    <SideNavigation {...args}>
+      <SideNavigationItem href="#servers" trailing={<Icon name="info_on_circle" />}>
+        サーバー
+      </SideNavigationItem>
+      <SideNavigationItem href="#backups">バックアップ</SideNavigationItem>
+    </SideNavigation>
+  ),
+}
+
+export const ItemTarget: Story = {
+  name: 'SideNavigationItem target',
+  render: (args) => (
+    <SideNavigation {...args}>
+      <SideNavigationItem href="#servers">サーバー</SideNavigationItem>
+      <SideNavigationItem href="https://example.com" target="_blank">
+        ヘルプ
+      </SideNavigationItem>
+    </SideNavigation>
+  ),
+}
+
+export const ItemIsDisabled: Story = {
+  name: 'SideNavigationItem isDisabled',
+  render: (args) => (
+    <SideNavigation {...args}>
+      <SideNavigationItem href="#servers">サーバー</SideNavigationItem>
+      <SideNavigationItem href="#billing" isDisabled>
+        請求
+      </SideNavigationItem>
+    </SideNavigation>
+  ),
 }
 
 export const Section: Story = {

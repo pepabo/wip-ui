@@ -55,7 +55,8 @@
     justify-content: center;
     min-width: adapter.get-sizing-scale-size(16);
     font-size: adapter.get-font-size(m);
-    line-height: 1;  }
+    line-height: 1;
+  }
 
   ._label {
     flex: 1;

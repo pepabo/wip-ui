@@ -6,7 +6,7 @@ category: Navigation
 # SideNavigation
 
 画面の横に置き、サービスの中のページを移動するための縦のナビゲーションです。SideNavigation の中に、SideNavigationItem と SideNavigationSection を置いて使います。
-自作のサイドバーのリンクの一覧の代わりに使います。同じページの中で表示を切り替えるときは Tabs、画面の階層を示すときは Breadcrumbs、操作を選ばせるときは Menu を使ってください。
+自作のサイドバーのリンクの一覧の代わりに使います。同じページの中で表示を切り替えるときは Tabs、画面の階層を示すときは Breadcrumbs を使ってください。
 
 ## 基本の使い方
 
@@ -73,3 +73,4 @@ import { Icon, SideNavigation, SideNavigationItem, SideNavigationSection } from 
 
 - [should] Next.js などのルーターでページを移動する場合は、react-aria-components の RouterProvider でアプリを囲む。囲まない場合は、ページ全体が読み込み直される
 - [should] 今表示しているページの判定（URL が一致するかどうか）は、サービスの側で行い、結果を isCurrent に渡す
+- [should] 移動できない項目は、SideNavigationItem に isDisabled を渡す。押せず、フォーカスも移らない見た目になる
