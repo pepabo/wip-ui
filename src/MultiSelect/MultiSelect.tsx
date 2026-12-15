@@ -25,9 +25,9 @@ import {
   type Selection,
   useFilter,
 } from 'react-aria-components'
-import clsx from 'clsx'
 
 import { Icon } from '../Icon'
+import { composeClassName } from '../utils/composeClassName'
 import {
   MultiSelectItem,
   MultiSelectItemContent,

@@ -5,7 +5,8 @@ import {
   type ListBoxItemProps as AriaListBoxItemProps,
   type Key,
 } from 'react-aria-components'
-import clsx from 'clsx'
+
+import { composeClassName } from '../utils/composeClassName'
 
 import type { ReactNode } from 'react'
 
