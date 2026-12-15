@@ -43,7 +43,7 @@ export const MenuItem = ({
     : undefined
   return (
     <AriaMenuItem
-      className={clsx('wip-menu-item', `-color-${color}`, className)}
+      className={composeClassName('wip-menu-item', `-color-${color}`, className)}
       textValue={textValue ?? labelText}
       {...props}
     >

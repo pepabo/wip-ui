@@ -24,7 +24,7 @@ export const MenuSection = <T extends object>({
   ...props
 }: MenuSectionProps<T>) => {
   return (
-    <AriaMenuSection className={clsx('wip-menu-section', className)} {...props}>
+    <AriaMenuSection className={composeClassName('wip-menu-section', className)} {...props}>
       <AriaHeader className="_title">{title}</AriaHeader>
       {children}
     </AriaMenuSection>

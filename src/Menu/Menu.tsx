@@ -23,7 +23,7 @@ export const Menu = <T extends object>({
 }: MenuProps<T>) => {
   return (
     <AriaPopover className="wip-menu-popover" placement={placement} offset={4}>
-      <AriaMenu className={clsx('wip-menu', className)} {...props} />
+      <AriaMenu className={composeClassName('wip-menu', className)} {...props} />
     </AriaPopover>
   )
 }
