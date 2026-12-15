@@ -22,7 +22,7 @@
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: auto auto;
-    margin-bottom: adapter.get-gap-size($level: xs);;
+    margin-bottom: adapter.get-gap-size($level: xs);
   }
 
   & ._label {
