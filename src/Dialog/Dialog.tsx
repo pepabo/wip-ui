@@ -7,7 +7,8 @@ import {
   ModalOverlay as AriaModalOverlay,
   type ModalOverlayProps,
 } from 'react-aria-components'
-import clsx from 'clsx'
+
+import { composeClassName } from '../utils/composeClassName'
 
 export type DialogProps = Omit<ModalOverlayProps, 'children'> & {
   children?: AriaDialogProps['children']
@@ -24,7 +25,7 @@ export const Dialog = ({
   return (
     <AriaModalOverlay
       isDismissable={isDismissable}
-      className={clsx('wip-dialog-overlay', className)}
+      className={composeClassName('wip-dialog-overlay', className)}
       {...props}
     >
       <AriaModal className="wip-dialog-modal">

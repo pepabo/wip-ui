@@ -1,4 +1,4 @@
-import clsx from 'clsx'
+import { composeClassName } from '../utils/composeClassName'
 
 import type { HTMLAttributes } from 'react'
 
@@ -16,7 +16,7 @@ const AppBar = ({
   children,
   ...props
 }: Props) => {
-  const classNames = clsx(
+  const classNames = composeClassName(
     'wip-app-bar',
     `-appearance-${appearance}`,
     `-position-${position}`,
