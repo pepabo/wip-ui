@@ -7,7 +7,8 @@ import {
   type MenuItemProps as AriaMenuItemProps,
   Text as AriaText,
 } from 'react-aria-components'
-import clsx from 'clsx'
+
+import { composeClassName } from '../utils/composeClassName'
 
 export type MenuItemColor = 'neutral' | 'negative'
 

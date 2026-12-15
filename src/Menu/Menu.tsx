@@ -6,7 +6,8 @@ import {
   Popover as AriaPopover,
   type PopoverProps as AriaPopoverProps,
 } from 'react-aria-components'
-import clsx from 'clsx'
+
+import { composeClassName } from '../utils/composeClassName'
 
 export { MenuTrigger, type MenuTriggerProps } from 'react-aria-components'
 
