@@ -7,6 +7,7 @@ import {
   type PopoverProps as AriaPopoverProps,
 } from 'react-aria-components'
 
+import { useFlavor } from '../FlavorProvider'
 import { composeClassName } from '../utils/composeClassName'
 
 export { MenuTrigger, type MenuTriggerProps } from 'react-aria-components'
@@ -21,8 +22,10 @@ export const Menu = <T extends object>({
   className,
   ...props
 }: MenuProps<T>) => {
+  const flavor = useFlavor()
+
   return (
-    <AriaPopover className="wip-menu-popover" placement={placement} offset={4}>
+    <AriaPopover className="wip-menu-popover" placement={placement} offset={4} data-flavor={flavor}>
       <AriaMenu className={composeClassName('wip-menu', className)} {...props} />
     </AriaPopover>
   )

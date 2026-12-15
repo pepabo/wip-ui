@@ -1,5 +1,5 @@
-import { FlavorProvider } from './FlavorProvider'
+import { FlavorProvider, useFlavor } from './FlavorProvider'
 
-export { FlavorProvider }
+export { FlavorProvider, useFlavor }
 
 export type { Flavor, FlavorProviderProps } from './FlavorProvider'
