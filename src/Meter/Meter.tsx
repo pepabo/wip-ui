@@ -43,7 +43,7 @@ export const Meter = ({
 
   return (
     <AriaMeter
-      className={clsx('wip-meter', `-color-${color}`, `-size-${size}`, className)}
+      className={composeClassName('wip-meter', `-color-${color}`, `-size-${size}`, className)}
       aria-describedby={describedby}
       {...props}
     >
