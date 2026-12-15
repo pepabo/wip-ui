@@ -8,7 +8,7 @@
 - `npm run build-storybook` — Storybook ビルド
 - `npm run typecheck` — TypeScript 型チェック
 - `npm run lint:staged <files>` — Biome による lint（ステージング済みファイル対象）
-- `npm run lint` — 型チェックと Biome をまとめて実行（CI と同じ）
+- `npm run lint` — 型チェック、Biome、body に描画される部品の `data-flavor` のチェックをまとめて実行（CI と同じ）
 
 ## 実装のルール
 
@@ -29,6 +29,19 @@ react-aria-components の部品の `className` は、文字列のほかに、描
 
 // 部品の内部のクラスを組み立てる
 <div className={composeClassName('_body', iconOnly && '_leading')} />
+```
+
+### body に描画される部品のフレーバー
+
+react-aria-components の Popover・ModalOverlay・Modal・Tooltip・ToastRegion は body の直下に描画され、FlavorProvider が出す要素の外に出る。
+
+- これらの部品には、`useFlavor()` の値を `data-flavor` に渡す。渡さないと、FlavorProvider のフレーバーが当たらない
+- 付け忘れは `npm run lint:overlay-flavor`（`scripts/check-overlay-flavor.mjs`）で検出する。`npm run lint` と CI に含まれる
+
+```tsx
+const flavor = useFlavor()
+
+<AriaPopover className={popoverClassNames} data-flavor={flavor}>
 ```
 
 ## ドキュメントのルール

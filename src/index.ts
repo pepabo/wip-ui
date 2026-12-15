@@ -28,6 +28,8 @@ export * from './Grid'
 export * from './Icon'
 // Link
 export * from './Link'
+// List
+export * from './List'
 // Loader
 export * from './Loader'
 // Meter
@@ -40,10 +42,14 @@ export * from './Radio'
 export * from './SegmentedControl'
 // Select
 export * from './Select'
+// SideNavigation
+export * from './SideNavigation'
 // SnackBar
 export * from './SnackBar'
 // Stack
 export * from './Stack'
+// StatusIndicator
+export * from './StatusIndicator'
 // Sticker
 export * from './Sticker'
 // Switch
