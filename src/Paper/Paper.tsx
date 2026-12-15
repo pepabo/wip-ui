@@ -29,7 +29,7 @@ export function Paper({
   ...props
 }: PaperProps) {
   const effectiveElevation = outlined ? 0 : elevation
-  const classes = clsx(
+  const classes = composeClassName(
     'wip-paper',
     `wip-paper--elevation-${effectiveElevation}`,
     outlined && 'wip-paper--outlined',
