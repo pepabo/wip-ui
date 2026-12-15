@@ -2,4 +2,4 @@ import './_index.scss'
 
 export { Card } from './Card'
 
-export type { CardPadding, CardProps } from './Card'
+export type { CardElevation, CardPadding, CardProps } from './Card'
