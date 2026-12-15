@@ -8,7 +8,7 @@
   border-radius: adapter.get-radius-size(m);
   cursor: pointer;
 
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
 
   &[data-hovered] {
     text-decoration-color: currentColor;
