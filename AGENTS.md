@@ -44,6 +44,10 @@ const flavor = useFlavor()
 <AriaPopover className={popoverClassNames} data-flavor={flavor}>
 ```
 
+## コンポーネントを作るとき
+
+コンポーネントを作る・直すときは、先に `guidelines/brand.md`（ブランドらしさの判断の基準）を読む。
+
 ## ドキュメントのルール
 
 ### 書く場所
