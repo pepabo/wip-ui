@@ -61,6 +61,7 @@ import { Cell, Column, Row, Table, TableBody, TableHeader } from 'wip-ui'
 - 表は、置いた場所の幅いっぱいに広がる。列が収まらないときは、表の中で横にスクロールする
 - 既定ではセルの文字を折り返さず、収まらない分は横スクロールで見せる
 - [should] 説明文のように長い文字のセルがある表は、nowrap を false にして折り返す
+- 見出し行は、ページの地と同じ色（neutral 50）を敷き、本文より一段小さい太字にして本文と分ける。並び替えできる列は hover で一段濃くなる
 - [should] 画面幅が広い場合は、Container などで Table の外側の最大幅を制限する。Table を極端に横に広げると読みにくくなる
 
 ### 寄せ
