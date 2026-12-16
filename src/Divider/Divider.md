@@ -33,6 +33,10 @@ import { Divider } from 'wip-ui'
 - [should] リストやメニューで、先頭のアイコン領域を避けてテキスト部分だけを区切るときは inset を使う
 - [should] 左右に余白を設けて控えめに区切るときは middle を使う
 
+### 置く場所
+
+- [avoid] 地（well）の上では Divider を使わない。面同士は余白（32px）で分ける
+
 ## アクセシビリティ
 
 - [should] 垂直の線にするときは、aria-orientation="vertical" を指定する。指定しないと、読み上げでは水平の区切りとして扱われる
