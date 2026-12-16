@@ -35,11 +35,6 @@
     width: 100%;
     position: relative;
     cursor: pointer;
-
-    &:focus-visible {
-      outline: adapter.get-focus-ring-outline();
-      outline-offset: adapter.get-focus-ring-outline-offset();
-    }
   }
 
   // 表示する文字と、幅を決めるための見えない文字を同じマスに重ねる
