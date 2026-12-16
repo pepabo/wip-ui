@@ -1,14 +1,17 @@
 @use '@pepabo-inhouse/tab' as tab;
-@use "@pepabo-inhouse/adapter/functions" as adapter-functions;
+@use '@pepabo-inhouse/adapter' as adapter;
 
 .wip-tab {
   @include tab.style;
 
+  & ._list {
+    box-shadow: inset 0 (-1 * adapter.get-border-size(m)) 0 0 adapter.get-border-color(light, mid_emphasis);
+  }
+
   & ._item {
     &.--activated {
       &::after {
-        // TODO: TabのColorをpackage側に追加する
-        background: adapter-functions.get-button-surface-color($color: interactive);
+        background: adapter.get-button-surface-color($color: neutral);
       }
     }
   }
