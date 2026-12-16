@@ -9,13 +9,8 @@
 
   @each $color in (neutral, informative, positive, negative, notice, attention) {
     &.-color-#{$color} {
-      @if $color == neutral {
-        background-color: adapter.get-semantic-color($color, 50);
-        color: adapter.get-semantic-color($color, 800);
-      } @else {
-        background-color: adapter.get-semantic-color($color, 100);
-        color: adapter.get-semantic-color($color, 800);
-      }
+      background-color: adapter.get-semantic-color($color, if($color == neutral, 50, 100));
+      color: adapter.get-semantic-color($color, if($color == notice, 900, 800));
     }
   }
 
