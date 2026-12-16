@@ -37,8 +37,8 @@
     cursor: pointer;
 
     &:focus-visible {
-      outline: adapter.get-focus-ring-size() solid color-mix(in lch, adapter.get-semantic-color(neutral, 500) #{adapter.get-focus-ring-opacity() * 100%}, transparent);
-      outline-offset: 0;
+      outline: adapter.get-focus-ring-outline();
+      outline-offset: adapter.get-focus-ring-outline-offset();
     }
   }
 
