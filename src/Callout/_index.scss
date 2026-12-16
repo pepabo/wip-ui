@@ -1,71 +1,46 @@
+@use 'sass:list';
+@use 'sass:math';
 @use '@pepabo-inhouse/adapter' as adapter;
+
+// adapter.text($level: s) の行高
+$line-height: adapter.get-line-height($level: s, $density: normal);
+$icon-size: adapter.get-sizing-scale-size(20);
 
 .wip-callout {
   @include adapter.text($level: s);
   display: flex;
   align-items: flex-start;
   padding: adapter.get-spacing-size(s);
-  border-radius: adapter.get-radius-size(m);
+  border-radius: adapter.get-radius-size(l);
   gap: adapter.get-gap-size(s);
-  box-shadow: adapter.get-elevation-box-shadow(1);
 
-  &.-appearance-outline {
-    box-shadow: none;
+  // 地 / 文字の段
+  @each $color,
+    $levels
+      in (
+        informative: (100, 800),
+        neutral: (50, 800),
+        negative: (100, 800),
+        notice: (100, 900),
+        positive: (100, 800)
+      )
+  {
+    &.-color-#{$color} {
+      background-color: adapter.get-semantic-color($color, list.nth($levels, 1));
+      color: adapter.get-semantic-color($color, list.nth($levels, 2));
+    }
   }
 
-  &.-color {
-    &-informative {
-      background-color: adapter.get-semantic-color(informative, 50);
-      color: adapter.get-semantic-color(informative, 800);
-
-      &.-appearance-outline {
-        background-color: transparent;
-        border: adapter.get-border-size(s) solid adapter.get-semantic-color(informative, 800);
-      }
-    }
-    &-neutral {
-      background-color: adapter.get-semantic-color(neutral, 50);
-      color: adapter.get-semantic-color(neutral, 800);
-
-      &.-appearance-outline {
-        background-color: transparent;
-        border: adapter.get-border-size(s) solid adapter.get-semantic-color(neutral, 800);
-      }
-    }
-    &-negative {
-      background-color: adapter.get-semantic-color(negative, 100);
-      color: adapter.get-semantic-color(negative, 800);
-
-      &.-appearance-outline {
-        background-color: transparent;
-        color: adapter.get-semantic-color(negative, 600);
-        border: adapter.get-border-size(s) solid adapter.get-semantic-color(negative, 600);
-      }
-    }
-    &-notice {
-      background-color: adapter.get-semantic-color(notice, 100);
-      color: adapter.get-semantic-color(notice, 900);
-
-      &.-appearance-outline {
-        background-color: transparent;
-        border: adapter.get-border-size(s) solid adapter.get-semantic-color(notice, 900);
-      }
-    }
-    &-positive {
-      background-color: adapter.get-semantic-color(positive, 100);
-      color: adapter.get-semantic-color(positive, 800);
-
-      &.-appearance-outline {
-        background-color: transparent;
-        border: adapter.get-border-size(s) solid adapter.get-semantic-color(positive, 800);
-      }
-    }
+  // outline の枠は border ではなく内側の box-shadow で描き、flat と高さをそろえる
+  &.-appearance-outline {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 adapter.get-border-size(m) currentColor;
   }
 
   &-icon {
-    align-items: center;
-    font-size: adapter.get-font-size(m);
-    padding: adapter.get-spacing-size(xxs) 0;
+    // 上下の余白で行高と同じ高さにして、先頭行にそろえる
+    font-size: $icon-size;
+    padding: math.div($line-height - $icon-size, 2) 0;
   }
 
   &-content {
@@ -73,7 +48,8 @@
   }
 
   &-action {
-    align-self: center;
-    margin-left: auto;
+    display: flex;
+    align-items: center;
+    height: $line-height;
   }
 }

@@ -1,9 +1,7 @@
-import React from 'react'
-
 import { Icon } from '../Icon'
 import { composeClassName } from '../utils/composeClassName'
 
-import type { HTMLAttributes } from 'react'
+import type { HTMLAttributes, ReactNode } from 'react'
 import './_index.scss'
 
 type CalloutColor = 'informative' | 'neutral' | 'negative' | 'notice' | 'positive'
@@ -14,14 +12,15 @@ export interface CalloutProps extends HTMLAttributes<HTMLDivElement> {
   color?: CalloutColor
   /** コールアウトの外観スタイル */
   appearance?: CalloutAppearance
-  children: React.ReactNode
+  children: ReactNode
   /** 右側に表示するアクション要素（ボタンやアイコン） */
-  action?: React.ReactNode
+  action?: ReactNode
 }
 
 const getIcon = (color: CalloutColor) => {
   switch (color) {
     case 'negative':
+      return 'cross_on_circle'
     case 'notice':
       return 'exclamation_on_triangle'
     case 'positive':
@@ -43,17 +42,14 @@ export const Callout = ({
     'wip-callout',
     `-color-${color}`,
     `-appearance-${appearance}`,
-    action && '-has-action',
     className
   )
-
-  const actionElement = action ? React.cloneElement(action as React.ReactElement) : null
 
   return (
     <div className={classNames} {...props}>
       <Icon name={getIcon(color)} className="wip-callout-icon" />
       <div className="wip-callout-content">{children}</div>
-      {actionElement}
+      {action && <div className="wip-callout-action">{action}</div>}
     </div>
   )
 }
