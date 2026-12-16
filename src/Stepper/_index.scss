@@ -108,8 +108,8 @@ $breakpoints: ();
 
   ._item[data-state='current'] {
     ._marker {
-      border-color: adapter.get-semantic-color(neutral, 800);
-      background-color: adapter.get-semantic-color(neutral, 800);
+      border-color: adapter.get-semantic-color(neutral, 900);
+      background-color: adapter.get-semantic-color(neutral, 900);
       color: adapter.get-primitive-color(white);
     }
 
@@ -119,8 +119,8 @@ $breakpoints: ();
   }
 
   ._item[data-state='completed'] ._marker {
-    border-color: adapter.get-semantic-color(neutral, 800);
-    color: adapter.get-semantic-color(neutral, 800);
+    border-color: adapter.get-semantic-color(neutral, 900);
+    color: adapter.get-semantic-color(neutral, 900);
   }
 
   ._item[data-state='upcoming'] ._label {
@@ -129,8 +129,8 @@ $breakpoints: ();
 
   ._item[data-invalid] {
     ._marker {
-      border-color: adapter.get-semantic-color(negative, 500);
-      background-color: adapter.get-semantic-color(negative, 500);
+      border-color: adapter.get-semantic-color(negative, 600);
+      background-color: adapter.get-semantic-color(negative, 600);
       color: adapter.get-primitive-color(white);
     }
 
@@ -151,7 +151,7 @@ $breakpoints: ();
   }
 
   ._item[data-state='completed']::after {
-    background-color: adapter.get-semantic-color(neutral, 800);
+    background-color: adapter.get-semantic-color(neutral, 900);
   }
 
   &.-orientation-horizontal {
