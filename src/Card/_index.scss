@@ -42,7 +42,7 @@ $padding-sizes: (none);
   }
 
   &[data-pressed] {
-    $overlay: adapter.get-background-overlay-color(light, $state: selected);
+    $overlay: adapter.get-background-overlay-color(light, $state: active);
     background-image: linear-gradient($overlay, $overlay);
   }
 
