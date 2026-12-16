@@ -39,7 +39,7 @@
     }
 
     &[data-pressed] {
-      background-color: adapter.get-background-overlay-color(light, $state: selected);
+      background-color: adapter.get-background-overlay-color(light, $state: active);
     }
 
     &[data-focus-visible] {
