@@ -1,11 +1,25 @@
 @use '@pepabo-inhouse/app-bar' as app-bar;
+@use '@pepabo-inhouse/adapter' as adapter;
 
 .wip-app-bar {
   @include app-bar.style;
 
   ._content {
     justify-content: space-between;
+    padding-right: adapter.get-spacing-size(m);
+    padding-left: adapter.get-spacing-size(m);
   }
+
+  &.-appearance-transparent {
+    background-color: transparent;
+  }
+}
+
+.wip-app-bar-leading,
+.wip-app-bar-trailing {
+  display: flex;
+  align-items: center;
+  gap: adapter.get-gap-size(xs);
 }
 
 .wip-app-bar-trailing {

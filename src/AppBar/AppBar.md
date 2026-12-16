@@ -50,7 +50,6 @@ import { AppBar, AppBarLeading, AppBarTrailing, Button, Icon } from 'wip-ui'
 
 ### 外観
 
-- [should] ブランドカラーを前面に出したい場合は appearance="filled" を使う
 - [should] 背景の画像や色の上に重ねる場合は appearance="transparent" を使う。背景とのコントラストを確保する
 
 ### スクロールしたとき
