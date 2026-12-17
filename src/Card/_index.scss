@@ -1,7 +1,6 @@
 @use 'sass:list';
 @use '@pepabo-inhouse/adapter' as adapter;
 
-// 余白の段 = spacing トークンにある段 + none（Paper と同じ）
 $padding-sizes: (none);
 @each $size in adapter.get-sizes() {
   @if adapter.get-spacing-size($size) != null {
@@ -14,46 +13,46 @@ $padding-sizes: (none);
   flex-direction: column;
   box-sizing: border-box;
   min-width: 0;
-  overflow: hidden;
+  border-radius: adapter.get-radius-size(l);
+  background-color: adapter.get-surface-color(light, primary);
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
 
-  > ._action-area {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    margin: 0;
-    border: 0;
-    border-radius: inherit;
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    text-decoration: none;
-    cursor: pointer;
-    outline: none;
+  &.-outlined {
+    border: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
+  }
 
-    &[data-hovered] {
-      background-color: adapter.get-background-overlay-color(light, $state: hover);
-    }
-
-    &[data-pressed] {
-      background-color: adapter.get-background-overlay-color(light, $state: selected);
-    }
-
-    // 外側の overflow: hidden で切れないよう、リングは面の内側に出す
-    &[data-focus-visible] {
-      outline: adapter.get-focus-ring-outline();
-      outline-offset: calc(-1 * #{adapter.get-focus-ring-size()});
-    }
-
-    &[data-disabled] {
-      opacity: adapter.get-disabled-surface-opacity();
-      cursor: default;
+  @for $level from 1 through 6 {
+    &.-elevation-#{$level} {
+      box-shadow: adapter.get-elevation-box-shadow($level);
     }
   }
 
   @each $size in $padding-sizes {
-    &.-padding-#{$size} > ._action-area {
+    &.-padding-#{$size} {
       padding: if($size == none, 0, adapter.get-spacing-size($size));
     }
+  }
+
+  &[data-hovered] {
+    $overlay: adapter.get-background-overlay-color(light, $state: hover);
+    background-image: linear-gradient($overlay, $overlay);
+  }
+
+  &[data-pressed] {
+    $overlay: adapter.get-background-overlay-color(light, $state: active);
+    background-image: linear-gradient($overlay, $overlay);
+  }
+
+  &[data-focus-visible] {
+    outline: adapter.get-focus-ring-outline();
+    outline-offset: adapter.get-focus-ring-outline-offset();
+  }
+
+  &[data-disabled] {
+    opacity: adapter.get-disabled-surface-opacity();
+    cursor: default;
   }
 }

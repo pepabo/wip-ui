@@ -6,7 +6,7 @@
 
   &.-orientation-horizontal {
     width: 100%;
-    border-bottom: adapter.get-border-size(m) solid adapter.get-border-color(light, high_emphasis);
+    border-bottom: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
 
     &.-variant-fullWidth {
       margin-left: 0;
@@ -14,10 +14,12 @@
     }
 
     &.-variant-inset {
+      width: calc(100% - #{adapter.get-spacing-size(m)});
       margin-left: adapter.get-spacing-size(m);
     }
 
     &.-variant-middle {
+      width: calc(100% - #{adapter.get-spacing-size(m) * 2});
       margin-left: adapter.get-spacing-size(m);
       margin-right: adapter.get-spacing-size(m);
     }
@@ -26,7 +28,7 @@
   &.-orientation-vertical {
     width: auto;
     height: 100%;
-    border-left: adapter.get-border-size(m) solid adapter.get-border-color(light, high_emphasis);
+    border-left: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
     display: inline-block;
 
     &.-variant-fullWidth {
@@ -36,11 +38,19 @@
 
     &.-variant-inset {
       margin-top: adapter.get-spacing-size(m);
+
+      &:not(.--flex-item) {
+        height: calc(100% - #{adapter.get-spacing-size(m)});
+      }
     }
 
     &.-variant-middle {
       margin-top: adapter.get-spacing-size(m);
       margin-bottom: adapter.get-spacing-size(m);
+
+      &:not(.--flex-item) {
+        height: calc(100% - #{adapter.get-spacing-size(m) * 2});
+      }
     }
   }
 
@@ -48,7 +58,6 @@
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 100;
   }
 
   &.--flex-item {

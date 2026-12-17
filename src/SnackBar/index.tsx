@@ -29,6 +29,7 @@ type Props = Omit<AriaToastRegionProps<SnackBarContent>, 'children'>
 export class SnackBarQueue extends AriaToastQueue<SnackBarContent> {
   constructor() {
     super({
+      maxVisibleToasts: 3,
       wrapUpdate(fn) {
         if ('startViewTransition' in document) {
           document.startViewTransition(() => {

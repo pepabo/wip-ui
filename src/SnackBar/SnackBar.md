@@ -66,4 +66,5 @@ const queue = new SnackBarQueue()
 - [should] SnackBarQueue はコンポーネントの外で1つ作り、SnackBar はアプリ内に1つだけ置く
 - state を省略すると positive になる
 - 既定では 6 秒で自動的に消える。queue.add の第2引数の timeout で変えられる
+- 同時に表示されるのは 3 件まで。4 件目からは、前の通知が消えてから順に表示される
 - [avoid] 表示し続けるために timeout を延ばさない。Callout を使う
