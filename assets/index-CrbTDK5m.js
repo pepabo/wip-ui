@@ -1,0 +1,1 @@
+import{r as m,j as i}from"./iframe-CLYUek00.js";const c=m.forwardRef(function({as:t,children:r,size:a="m",...o},s){const e=t??"img";return i.jsx(e,{className:`wip-avatar -size-${a}`,...t==="img"&&{type:"img"},...o,ref:s,children:r})});export{c as A};
