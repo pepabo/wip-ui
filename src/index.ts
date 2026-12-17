@@ -36,6 +36,8 @@ export * from './Loader'
 export * from './Menu'
 // Meter
 export * from './Meter'
+// MultiSelect
+export * from './MultiSelect'
 // Paper
 export * from './Paper'
 // Radio
