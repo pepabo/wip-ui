@@ -87,7 +87,7 @@ $switch-ripple-radii: (
   }
 
   .aria-switch[data-selected][data-disabled] & {
-    background: adapter.get-semantic-color(neutral, 300);
+    background: adapter.get-semantic-color(neutral, 400);
     border: $switch-border-size solid adapter.get-field-border-color(neutral, disabled);
   }
 
