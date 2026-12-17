@@ -3,9 +3,6 @@ import { Paper } from './Paper'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-const elevations = [0, 1, 2, 3, 4, 5, 6] as const
-const paddings = ['none', 'xxs', 'xs', 's', 'm', 'l', 'xl', 'xxl'] as const
-
 const meta = {
   title: 'Components/Surfaces/Paper',
   component: Paper,
@@ -16,7 +13,7 @@ const meta = {
   argTypes: {
     elevation: {
       control: 'select',
-      options: elevations,
+      options: [0, 1, 2, 3, 4, 5, 6],
     },
     outlined: {
       control: 'boolean',
@@ -24,21 +21,19 @@ const meta = {
     square: {
       control: 'boolean',
     },
-    padding: {
-      control: 'select',
-      options: paddings,
-    },
   },
 } satisfies Meta<typeof Paper>
 
 export default meta
 type Story = StoryObj<typeof meta>
 
+const content = (label: string) => <div style={{ padding: '20px' }}>{label}</div>
+
 export const Playground: Story = {
   args: {
-    children: 'Paper',
-    elevation: 0,
-    outlined: true,
+    children: content('Paper'),
+    elevation: 1,
+    outlined: false,
     square: false,
   },
 }
@@ -47,9 +42,9 @@ export const Elevation: Story = {
   name: 'elevation',
   render: () => (
     <Stack flexDirection="row" gap="s">
-      {elevations.map((elevation) => (
+      {([0, 1, 2, 3, 4, 5, 6] as const).map((elevation) => (
         <Paper key={elevation} elevation={elevation}>
-          {elevation}
+          {content(String(elevation))}
         </Paper>
       ))}
     </Stack>
@@ -58,28 +53,10 @@ export const Elevation: Story = {
 
 export const Outlined: Story = {
   name: 'outlined',
-  render: () => (
-    <Stack flexDirection="row" gap="s">
-      <Paper outlined>outlined</Paper>
-      <Paper outlined={false}>outlined=false</Paper>
-    </Stack>
-  ),
+  render: () => <Paper outlined>{content('outlined')}</Paper>,
 }
 
 export const Square: Story = {
   name: 'square',
-  render: () => <Paper square>square</Paper>,
-}
-
-export const Padding: Story = {
-  name: 'padding',
-  render: () => (
-    <Stack flexDirection="row" gap="s" alignItems="flex-start">
-      {paddings.map((padding) => (
-        <Paper key={padding} outlined padding={padding}>
-          {padding}
-        </Paper>
-      ))}
-    </Stack>
-  ),
+  render: () => <Paper square>{content('square')}</Paper>,
 }
