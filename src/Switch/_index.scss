@@ -40,8 +40,8 @@ $switch-ripple-radii: (
   // 200ms は token にない値（get-transition-value は 0）
   transition: background-color 200ms, border-color 200ms;
   forced-color-adjust: none;
-  background: adapter.get-semantic-color(neutral, 200);
-  border: $switch-border-size solid adapter.get-semantic-color(neutral, 200);
+  background: adapter.get-semantic-color(neutral, 300);
+  border: $switch-border-size solid adapter.get-semantic-color(neutral, 300);
 
   // Thumb
   ._thumb {
@@ -87,7 +87,7 @@ $switch-ripple-radii: (
   }
 
   .aria-switch[data-selected][data-disabled] & {
-    background: adapter.get-semantic-color(neutral, 400);
+    background: adapter.get-semantic-color(neutral, 300);
     border: $switch-border-size solid adapter.get-field-border-color(neutral, disabled);
   }
 
