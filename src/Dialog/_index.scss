@@ -50,7 +50,7 @@
 .wip-dialog {
   background: adapter.get-surface-color(light, primary);
   padding: adapter.get-spacing-size(l);
-  border-radius: adapter.get-radius-size(l);
+  border-radius: adapter.get-radius-size(m);
   box-shadow: adapter.get-elevation-box-shadow(3);
   max-height: inherit;
   box-sizing: border-box;
@@ -59,28 +59,27 @@
 }
 
 .wip-dialog-header {
+  text-align: center;
   display: flex;
   flex-direction: column;
-  gap: adapter.get-spacing-size(xxs);
-  margin-bottom: adapter.get-spacing-size(xs);
+  gap: adapter.get-gap-size(xs);
+  margin-bottom: adapter.get-spacing-size(l);
 }
 
 .wip-dialog-title {
-  @include adapter.text($level: l, $density: dense);
-  margin: 0;
+  @include adapter.text($level: xl);
   color: adapter.get-text-color(light, high_emphasis);
   font-weight: bold;
 }
 
 .wip-dialog-description {
-  @include adapter.text($level: m, $density: normal);
-  margin: 0;
+  @include adapter.text($level: m, $density: comfort);
   color: adapter.get-text-color(light, mid_emphasis);
 }
 
 .wip-dialog-footer {
   display: flex;
-  justify-content: flex-end;
-  gap: adapter.get-spacing-size(xs);
-  margin-top: adapter.get-spacing-size(m);
+  justify-content: center;
+  gap: adapter.get-gap-size(xs);
+  margin-top: adapter.get-spacing-size(l);
 }
