@@ -48,7 +48,7 @@
 }
 
 .wip-dialog {
-  background: adapter.get-surface-color(light, primary);
+  background: adapter.get-surface-color($priority: primary);
   padding: adapter.get-spacing-size(l);
   border-radius: adapter.get-radius-size(l);
   box-shadow: adapter.get-elevation-box-shadow(3);
@@ -68,14 +68,14 @@
 .wip-dialog-title {
   @include adapter.text($level: l, $density: dense);
   margin: 0;
-  color: adapter.get-text-color(light, high_emphasis);
+  color: adapter.get-text-color($name: high_emphasis);
   font-weight: bold;
 }
 
 .wip-dialog-description {
   @include adapter.text($level: m, $density: normal);
   margin: 0;
-  color: adapter.get-text-color(light, mid_emphasis);
+  color: adapter.get-text-color($name: mid_emphasis);
 }
 
 .wip-dialog-footer {

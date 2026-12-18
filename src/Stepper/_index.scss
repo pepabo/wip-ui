@@ -82,10 +82,10 @@ $breakpoints: ();
     box-sizing: border-box;
     width: $marker-size;
     height: $marker-size;
-    border: $line-size solid adapter.get-border-color(light, mid_emphasis);
+    border: $line-size solid adapter.get-border-color($name: mid_emphasis);
     border-radius: 50%;
     background-color: adapter.get-primitive-color(white);
-    color: adapter.get-text-color(light, mid_emphasis);
+    color: adapter.get-text-color($name: mid_emphasis);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
@@ -98,12 +98,12 @@ $breakpoints: ();
 
   ._label {
     @include adapter.text($level: s);
-    color: adapter.get-text-color(light, high_emphasis);
+    color: adapter.get-text-color($name: high_emphasis);
   }
 
   ._description {
     @include adapter.text($level: xs, $density: dense);
-    color: adapter.get-text-color(light, mid_emphasis);
+    color: adapter.get-text-color($name: mid_emphasis);
   }
 
   ._item[data-state='current'] {
@@ -124,7 +124,7 @@ $breakpoints: ();
   }
 
   ._item[data-state='upcoming'] ._label {
-    color: adapter.get-text-color(light, mid_emphasis);
+    color: adapter.get-text-color($name: mid_emphasis);
   }
 
   ._item[data-invalid] {
@@ -142,7 +142,7 @@ $breakpoints: ();
   // つなぐ線。自分の丸から次の丸まで引く。終わったステップの先の線だけ現在地と同じ色にする
   ._item::after {
     position: absolute;
-    background-color: adapter.get-border-color(light, mid_emphasis);
+    background-color: adapter.get-border-color($name: mid_emphasis);
     content: '';
   }
 

@@ -6,7 +6,7 @@
 
   &.-orientation-horizontal {
     width: 100%;
-    border-bottom: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
+    border-bottom: adapter.get-border-size(m) solid adapter.get-border-color($name: low_emphasis);
 
     &.-variant-fullWidth {
       margin-left: 0;
@@ -28,7 +28,7 @@
   &.-orientation-vertical {
     width: auto;
     height: 100%;
-    border-left: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
+    border-left: adapter.get-border-size(m) solid adapter.get-border-color($name: low_emphasis);
     display: inline-block;
 
     &.-variant-fullWidth {

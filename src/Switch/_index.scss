@@ -51,7 +51,7 @@ $switch-ripple-radii: (
     top: 50%;
     transform: translateY(-50%);
     left: $switch-thumb-gap;
-    background: adapter.get-surface-color(light, primary);
+    background: adapter.get-surface-color($priority: primary);
     // 200ms / 300ms は token にない値
     transition: transform 200ms ease-in-out, box-shadow 300ms ease-out, opacity 200ms ease-in-out;
   }

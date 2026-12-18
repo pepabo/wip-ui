@@ -3,7 +3,7 @@
 // 外枠は持たない。カードの見た目にする場合は、使う側で Paper などに入れる
 // 区切り線は divided のときだけ、セクションの間に入れる。色は Menu の区切り線と同じ控えめな色
 .wip-accordion.-divided > .wip-accordion-item + .wip-accordion-item {
-  border-top: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
+  border-top: adapter.get-border-size(m) solid adapter.get-border-color($name: low_emphasis);
 }
 
 .wip-accordion-trigger {
@@ -18,14 +18,14 @@
     padding: adapter.get-spacing-size(s) adapter.get-spacing-size(m);
     border: none;
     background-color: transparent;
-    color: adapter.get-text-color(light, high_emphasis);
+    color: adapter.get-text-color($name: high_emphasis);
     font-weight: bold;
     text-align: start;
     cursor: pointer;
     outline: none;
 
     &[data-hovered] {
-      background-color: adapter.get-background-overlay-color(light, $state: hover);
+      background-color: adapter.get-background-overlay-color($state: hover);
     }
 
     &[data-focus-visible] {
@@ -52,7 +52,7 @@
 
   ._indicator {
     flex-shrink: 0;
-    color: adapter.get-text-color(light, mid_emphasis);
+    color: adapter.get-text-color($name: mid_emphasis);
     // 矢印を回す時間。token にない値（adapter.get-transition-value() は 0 で、動きを止めてしまう）
     transition: transform 150ms ease;
 

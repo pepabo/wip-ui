@@ -24,7 +24,7 @@
 
   & ._caption {
     @include adapter.text($level: xxs);
-    color: adapter.get-text-color(light, mid_emphasis);
+    color: adapter.get-text-color($name: mid_emphasis);
   }
 
   &.-appearance-outlined.-color-neutral {

@@ -5,7 +5,7 @@
   @include tab.style;
 
   & ._list {
-    box-shadow: inset 0 (-1 * adapter.get-border-size(m)) 0 0 adapter.get-border-color(light, mid_emphasis);
+    box-shadow: inset 0 (-1 * adapter.get-border-size(m)) 0 0 adapter.get-border-color($name: mid_emphasis);
   }
 
   & ._item {

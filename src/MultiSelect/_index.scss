@@ -25,7 +25,7 @@
 
   ._caption {
     @include adapter.text($level: xxs);
-    color: adapter.get-text-color(light, mid_emphasis);
+    color: adapter.get-text-color($name: mid_emphasis);
   }
 
   ._select {
@@ -50,7 +50,7 @@
     }
 
     &[data-placeholder] {
-      color: adapter.get-text-color(light, mid_emphasis);
+      color: adapter.get-text-color($name: mid_emphasis);
     }
   }
 
@@ -78,8 +78,8 @@
   box-sizing: border-box;
   width: var(--trigger-width);
   max-width: 100vw;
-  background-color: adapter.get-surface-color(light, primary);
-  border: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
+  background-color: adapter.get-surface-color($priority: primary);
+  border: adapter.get-border-size(m) solid adapter.get-border-color($name: low_emphasis);
   border-radius: adapter.get-radius-size(l);
   box-shadow: adapter.get-elevation-box-shadow(2);
 
@@ -112,7 +112,7 @@
     top: 50%;
     left: calc(#{adapter.get-spacing-size(xs)} + #{adapter.get-spacing-size(m)});
     transform: translateY(-50%);
-    color: adapter.get-text-color(light, mid_emphasis);
+    color: adapter.get-text-color($name: mid_emphasis);
     pointer-events: none;
   }
 
@@ -124,9 +124,9 @@
     padding: 0 adapter.get-spacing-size(m) 0 calc(#{adapter.get-spacing-size(m)} * 2 + #{adapter.get-sizing-scale-size(16)});
     border: 0;
     border-radius: adapter.get-radius-size(m);
-    background-color: adapter.get-surface-color(light);
+    background-color: adapter.get-surface-color();
     box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-field-border-color(neutral, enabled);
-    color: adapter.get-text-color(light, high_emphasis);
+    color: adapter.get-text-color($name: high_emphasis);
     font-family: inherit;
     outline: none;
 
@@ -160,7 +160,7 @@
   ._section-header {
     @include adapter.text($level: xs);
     padding: adapter.get-spacing-size(s) adapter.get-spacing-size(m) adapter.get-spacing-size(xxs);
-    color: adapter.get-text-color(light, mid_emphasis);
+    color: adapter.get-text-color($name: mid_emphasis);
     font-weight: bold;
   }
 
@@ -176,7 +176,7 @@
     &[data-focused],
     &[data-hovered],
     &[data-pressed] {
-      background: adapter.get-background-overlay-color(light, $state: hover);
+      background: adapter.get-background-overlay-color($state: hover);
     }
 
     &[data-focus-visible] {
@@ -207,6 +207,6 @@
   ._empty {
     @include adapter.text($level: s);
     padding: adapter.get-spacing-size(s) adapter.get-spacing-size(m);
-    color: adapter.get-text-color(light, mid_emphasis);
+    color: adapter.get-text-color($name: mid_emphasis);
   }
 }

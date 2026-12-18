@@ -5,20 +5,20 @@
   @include breadcrumb.style;
 
   ._item:not(:last-child)::after {
-    color: adapter.get-text-color(light, mid_emphasis);
+    color: adapter.get-text-color($name: mid_emphasis);
   }
 
   & ._link {
     text-decoration: none;
-    color: adapter.get-text-color(light, low_emphasis);
+    color: adapter.get-text-color($name: low_emphasis);
 
     &[data-hovered] {
-      color: adapter.get-text-color(light, mid_emphasis);
+      color: adapter.get-text-color($name: mid_emphasis);
       text-decoration: underline;
     }
 
     &[data-current] {
-      color: adapter.get-text-color(light, high_emphasis);
+      color: adapter.get-text-color($name: high_emphasis);
     }
 
     &[data-focus-visible]:after {

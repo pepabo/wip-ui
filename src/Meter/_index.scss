@@ -11,7 +11,7 @@
     display: flex;
     align-items: baseline;
     gap: adapter.get-gap-size(s);
-    color: adapter.get-text-color(light, high_emphasis);
+    color: adapter.get-text-color($name: high_emphasis);
   }
 
   ._label {
@@ -61,7 +61,7 @@
 
   ._description {
     @include adapter.text($level: xs, $density: normal);
-    color: adapter.get-text-color(light, mid_emphasis);
+    color: adapter.get-text-color($name: mid_emphasis);
   }
 
   &.-size-s ._track {
