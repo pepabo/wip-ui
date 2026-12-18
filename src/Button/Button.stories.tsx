@@ -55,9 +55,7 @@ export const Appearance: Story = {
       <Button appearance="flat">flat</Button>
       <Button appearance="outlined">outlined</Button>
       <Button appearance="transparent">transparent</Button>
-      <div style={{ background: '#333', padding: '8px' }}>
-        <Button appearance="white">white</Button>
-      </div>
+      <Button appearance="white">white</Button>
     </Stack>
   ),
 }

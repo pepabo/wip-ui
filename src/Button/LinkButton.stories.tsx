@@ -42,11 +42,9 @@ export const Appearance: Story = {
       <LinkButton href="#" appearance="transparent">
         transparent
       </LinkButton>
-      <div style={{ background: '#333', padding: '8px' }}>
-        <LinkButton href="#" appearance="white">
-          white
-        </LinkButton>
-      </div>
+      <LinkButton href="#" appearance="white">
+        white
+      </LinkButton>
     </Stack>
   ),
 }
