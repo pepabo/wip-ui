@@ -99,6 +99,42 @@ export const Width: Story = {
   ),
 }
 
+export const Shape: Story = {
+  name: 'shape',
+  render: () => (
+    <Stack flexDirection="row" gap="s" alignItems="center">
+      <Button shape="square">square</Button>
+      <Button shape="circle">circle</Button>
+      <Button shape="circle" appearance="outlined">
+        circle
+      </Button>
+    </Stack>
+  ),
+}
+
+/**
+ * 既定と違う明るさの面に置くときだけ指定します。指定しないときは、フレーバーの既定の明るさに従います。
+ *
+ * ボタンの色は明るい面用と暗い面用に分かれていないため、暗い面の outlined は flavor によって読みにくくなります。
+ */
+export const Brightness: Story = {
+  name: 'brightness',
+  render: () => (
+    <Stack flexDirection="row" gap="m">
+      <div style={{ display: 'flex', gap: '8px', background: '#ffffff', padding: '16px' }}>
+        <Button appearance="transparent" brightness="light">
+          brightness="light"
+        </Button>
+      </div>
+      <div style={{ display: 'flex', gap: '8px', background: '#333', padding: '16px' }}>
+        <Button appearance="transparent" brightness="dark">
+          brightness="dark"
+        </Button>
+      </div>
+    </Stack>
+  ),
+}
+
 export const IsDisabled: Story = {
   name: 'isDisabled',
   render: () => <Button isDisabled>Disabled</Button>,
