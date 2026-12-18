@@ -9,7 +9,6 @@ import type {
   ButtonAppearance,
   ButtonBrightness,
   ButtonColor,
-  ButtonShape,
   ButtonSize,
   ButtonWidth,
 } from './types'
@@ -23,8 +22,6 @@ interface Props extends AriaLinkProps {
   size?: ButtonSize
   /** ボタンの幅 */
   width?: ButtonWidth
-  /** ボタンの形。circle は角丸を高さの半分にする */
-  shape?: ButtonShape
   /**
    * ボタンが載っている面の明るさ。指定しないときはフレーバーの既定の明るさに従う。
    * 既定と違う明るさの面に置くときだけ指定する
@@ -44,7 +41,6 @@ export const LinkButton: FC<Props> = ({
   color = 'neutral',
   size = 'm',
   width = 'auto',
-  shape,
   brightness,
   iconOnly = false,
   leading,
@@ -58,7 +54,6 @@ export const LinkButton: FC<Props> = ({
     `-color-${color}`,
     `-size-${size}`,
     `-width-${width}`,
-    shape && `-shape-${shape}`,
     brightness && `-brightness-${brightness}`,
     className
   )
