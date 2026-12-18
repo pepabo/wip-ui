@@ -5,7 +5,14 @@ import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-co
 import { composeClassName } from '../utils/composeClassName'
 
 import type { FC, ReactNode } from 'react'
-import type { ButtonAppearance, ButtonColor, ButtonSize, ButtonWidth } from './types'
+import type {
+  ButtonAppearance,
+  ButtonBrightness,
+  ButtonColor,
+  ButtonShape,
+  ButtonSize,
+  ButtonWidth,
+} from './types'
 
 interface Props extends AriaLinkProps {
   /** ボタンの外観スタイル */
@@ -16,6 +23,13 @@ interface Props extends AriaLinkProps {
   size?: ButtonSize
   /** ボタンの幅 */
   width?: ButtonWidth
+  /** ボタンの形。circle は角丸を高さの半分にする */
+  shape?: ButtonShape
+  /**
+   * ボタンが載っている面の明るさ。指定しないときはフレーバーの既定の明るさに従う。
+   * 既定と違う明るさの面に置くときだけ指定する
+   */
+  brightness?: ButtonBrightness
   /** アイコンのみで表示する */
   iconOnly?: boolean
   /** ボタンの先頭に表示するアイコン */
@@ -30,6 +44,8 @@ export const LinkButton: FC<Props> = ({
   color = 'neutral',
   size = 'm',
   width = 'auto',
+  shape,
+  brightness,
   iconOnly = false,
   leading,
   trailing,
@@ -42,6 +58,8 @@ export const LinkButton: FC<Props> = ({
     `-color-${color}`,
     `-size-${size}`,
     `-width-${width}`,
+    shape && `-shape-${shape}`,
+    brightness && `-brightness-${brightness}`,
     className
   )
 
