@@ -28,11 +28,12 @@
   & ._label {
     @include adapter.text($level: s);
     font-weight: bold;
+    color: adapter.get-text-color($name: high_emphasis);
   }
 
   & ._caption {
     @include adapter.text($level: xxs);
-    color: adapter.get-text-color(light, mid_emphasis);
+    color: adapter.get-text-color($name: mid_emphasis);
   }
 
   & ._select {
@@ -66,8 +67,8 @@
   }
 
   &-popover {
-    background-color: adapter.get-surface-color(light, primary);
-    border: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
+    background-color: adapter.get-surface-color($priority: primary);
+    border: adapter.get-border-size(m) solid adapter.get-border-color($name: low_emphasis);
     border-radius: adapter.get-radius-size(l);
     box-shadow: adapter.get-elevation-box-shadow(2);
     min-width: var(--trigger-width);
@@ -98,12 +99,12 @@
       }
 
       &[data-selected] {
-        background: adapter.get-background-overlay-color(light, $state: selected);
+        background: adapter.get-background-overlay-color($state: selected);
       }
 
       &[data-focused],
       &[data-pressed] {
-        background: adapter.get-background-overlay-color(light, $state: hover);
+        background: adapter.get-background-overlay-color($state: hover);
         outline: none;
       }
     }

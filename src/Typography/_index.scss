@@ -40,31 +40,31 @@ $breakpoints: (xs, s, m, l, xl, xxl);
 
   &.-color {
     &-high_emphasis {
-      color: adapter.get-text-color(light, high_emphasis);
+      color: adapter.get-text-color($name: high_emphasis);
     }
 
     &-medium_emphasis {
-      color: adapter.get-text-color(light, mid_emphasis);
+      color: adapter.get-text-color($name: mid_emphasis);
     }
 
     &-low_emphasis {
-      color: adapter.get-text-color(light, low_emphasis);
+      color: adapter.get-text-color($name: low_emphasis);
     }
 
     &-informative {
-      color: adapter.get-text-color(light, informative);
+      color: adapter.get-text-color($name: informative);
     }
 
     &-positive {
-      color: adapter.get-text-color(light, positive);
+      color: adapter.get-text-color($name: positive);
     }
 
     &-notice {
-      color: adapter.get-text-color(light, notice);
+      color: adapter.get-text-color($name: notice);
     }
 
     &-negative {
-      color: adapter.get-text-color(light, negative);
+      color: adapter.get-text-color($name: negative);
     }
   }
 }

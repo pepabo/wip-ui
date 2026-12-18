@@ -20,11 +20,12 @@
   & ._label {
     @include adapter.text($level: s);
     font-weight: bold;
+    color: adapter.get-text-color($name: high_emphasis);
   }
 
   & ._caption {
     @include adapter.text($level: xxs);
-    color: adapter.get-text-color(light, mid_emphasis);
+    color: adapter.get-text-color($name: mid_emphasis);
   }
 
   &.-appearance-outlined.-color-neutral {

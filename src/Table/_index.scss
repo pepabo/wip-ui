@@ -12,7 +12,7 @@
 
     th,
     td {
-      border-bottom: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
+      border-bottom: adapter.get-border-size(m) solid adapter.get-border-color($name: low_emphasis);
     }
 
     th {

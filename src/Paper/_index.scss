@@ -2,7 +2,7 @@
 
 .wip-paper {
   border-radius: adapter.get-radius-size(l);
-  background: adapter.get-surface-color(light, primary);
+  background: adapter.get-surface-color($priority: primary);
 
   &--elevation-0 {
     box-shadow: none;
@@ -33,7 +33,7 @@
   }
 
   &--outlined {
-    border: adapter.get-border-size(m) solid adapter.get-border-color(light, high_emphasis);
+    border: adapter.get-border-size(m) solid adapter.get-border-color($name: high_emphasis);
   }
 
   &--square {
