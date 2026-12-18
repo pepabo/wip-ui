@@ -14,14 +14,14 @@ $padding-sizes: (none);
   box-sizing: border-box;
   min-width: 0;
   border-radius: adapter.get-radius-size(l);
-  background-color: adapter.get-surface-color(light, primary);
+  background-color: adapter.get-surface-color($priority: primary);
   color: inherit;
   text-decoration: none;
   cursor: pointer;
   outline: none;
 
   &.-outlined {
-    border: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
+    border: adapter.get-border-size(m) solid adapter.get-border-color($name: low_emphasis);
   }
 
   @for $level from 1 through 6 {
@@ -37,12 +37,12 @@ $padding-sizes: (none);
   }
 
   &[data-hovered] {
-    $overlay: adapter.get-background-overlay-color(light, $state: hover);
+    $overlay: adapter.get-background-overlay-color($state: hover);
     background-image: linear-gradient($overlay, $overlay);
   }
 
   &[data-pressed] {
-    $overlay: adapter.get-background-overlay-color(light, $state: active);
+    $overlay: adapter.get-background-overlay-color($state: active);
     background-image: linear-gradient($overlay, $overlay);
   }
 

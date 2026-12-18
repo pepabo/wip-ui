@@ -25,10 +25,10 @@
   }
 
   &.-color-neutral {
-    color: adapter.get-text-color(light, high_emphasis);
+    color: adapter.get-text-color($name: high_emphasis);
 
     &[data-hovered] {
-      color: adapter.get-text-color(light, mid_emphasis);
+      color: adapter.get-text-color($name: mid_emphasis);
     }
   }
 

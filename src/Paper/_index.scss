@@ -26,7 +26,7 @@ $breakpoints: ();
 
 .wip-paper {
   border-radius: adapter.get-radius-size(l);
-  background: adapter.get-surface-color(light, primary);
+  background: adapter.get-surface-color($priority: primary);
 
   &--elevation-0 {
     box-shadow: none;
@@ -58,7 +58,7 @@ $breakpoints: ();
 
   &--outlined {
     // 面の輪郭は low_emphasis。縁取りが目立たない方がよく、well の上でも面の白さで区切りは分かる
-    border: adapter.get-border-size(m) solid adapter.get-border-color(light, low_emphasis);
+    border: adapter.get-border-size(m) solid adapter.get-border-color($name: low_emphasis);
   }
 
   &--square {
