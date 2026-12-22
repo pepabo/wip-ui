@@ -1,6 +1,8 @@
 @use '@pepabo-inhouse/table' as table;
 @use '@pepabo-inhouse/adapter' as adapter;
 
+$dark: adapter.resolve-brightness(default) == dark;
+
 // ルートは横スクロールの箱。表は置いた場所の幅いっぱいに広がり、列が収まらないときはこの中で横にスクロールする
 .wip-table {
   width: 100%;
@@ -17,14 +19,14 @@
 
     th {
       @include adapter.text($level: s, $density: dense);
-      background-color: adapter.get-semantic-color(neutral, 50);
+      background-color: adapter.get-semantic-color(neutral, if($dark, 900, 50));
       font-weight: bold;
 
       &[data-allows-sorting] {
         cursor: pointer;
 
         &[data-hovered] {
-          background-color: adapter.get-semantic-color(neutral, 100);
+          background-color: adapter.get-semantic-color(neutral, if($dark, 800, 100));
         }
       }
 
