@@ -6,7 +6,6 @@ import { pathToFileURL } from 'node:url'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const NODE_MODULES = path.join(ROOT, 'node_modules')
-const ENTRY_SCSS = path.join(ROOT, 'src', '_all.scss')
 const OUTPUT_DIR = path.join(ROOT, '.storybook', 'flavors')
 const DIST_DIR = path.join(ROOT, 'dist', 'css')
 const DIST_ROOT = path.join(ROOT, 'dist')
@@ -17,6 +16,14 @@ const ICON_FONT_PATH = path.join(
   'dist',
   'inhouse-icons.woff2'
 )
+
+// data は、使うサービスだけが読み込む CSS。styles.css に入れると、使わないサービスにも
+// 全フレーバー分のルールが届くので、別のファイルに出す。
+// アイコンのフォントは styles.css 側にだけ埋め込む（data は styles.css と一緒に読み込む前提）
+const ENTRIES = [
+  { scss: '_all.scss', subDir: '', combined: 'styles.css', fontFace: true },
+  { scss: '_data.scss', subDir: 'data', combined: 'data.css', fontFace: false },
+]
 
 const FLAVORS = ['pepper', 'minne', 'apollo', 'nachiguro', 'flippers', 'kung-pu', 'lolipop']
 
@@ -76,114 +83,115 @@ prefixPlugin.postcss = true
 
 // Clean stale CSS outputs so renames/removals don't leave leftovers in dist/
 fs.rmSync(DIST_DIR, { recursive: true, force: true })
-fs.rmSync(path.join(DIST_ROOT, 'styles.css'), { force: true })
+for (const { combined } of ENTRIES) {
+  fs.rmSync(path.join(DIST_ROOT, combined), { force: true })
+}
 
-fs.mkdirSync(OUTPUT_DIR, { recursive: true })
-fs.mkdirSync(DIST_DIR, { recursive: true })
-fs.mkdirSync(DIST_ROOT, { recursive: true })
+for (const { subDir } of ENTRIES) {
+  fs.mkdirSync(path.join(OUTPUT_DIR, subDir), { recursive: true })
+  fs.mkdirSync(path.join(DIST_DIR, subDir), { recursive: true })
+}
 
 console.log(`Building flavor CSS for ${FLAVORS.length} flavors...`)
 
-const combinedParts = []
+for (const { scss, subDir, combined, fontFace } of ENTRIES) {
+  const fontCss = fontFace ? iconFontFace : ''
+  const combinedParts = []
 
-for (const flavor of FLAVORS) {
-  const flavorVarsPath = path
-    .join(NODE_MODULES, '@pepabo-inhouse', 'tokens', 'build', flavor, 'scss', '_variables.scss')
-    .replace(/\\/g, '/')
+  for (const flavor of FLAVORS) {
+    const flavorVarsPath = path
+      .join(NODE_MODULES, '@pepabo-inhouse', 'tokens', 'build', flavor, 'scss', '_variables.scss')
+      .replace(/\\/g, '/')
 
-  // Custom importer: intercept @pepabo-inhouse/flavor/tokens
-  // and redirect to the target flavor's variables
-  const flavorImporter = {
-    canonicalize(url) {
-      if (
-        url === '@pepabo-inhouse/flavor/tokens' ||
-        url === '@pepabo-inhouse/flavor/_tokens' ||
-        url === '@pepabo-inhouse/flavor/_tokens.scss'
-      ) {
-        return new URL('flavor-tokens:override')
-      }
-      return null
-    },
-    load(canonicalUrl) {
-      if (canonicalUrl.href === 'flavor-tokens:override') {
-        return {
-          contents: `@forward "${flavorVarsPath}";`,
-          syntax: 'scss',
+    // Custom importer: intercept @pepabo-inhouse/flavor/tokens
+    // and redirect to the target flavor's variables
+    const flavorImporter = {
+      canonicalize(url) {
+        if (
+          url === '@pepabo-inhouse/flavor/tokens' ||
+          url === '@pepabo-inhouse/flavor/_tokens' ||
+          url === '@pepabo-inhouse/flavor/_tokens.scss'
+        ) {
+          return new URL('flavor-tokens:override')
         }
-      }
-      return null
-    },
-  }
-
-  try {
-    const result = sass.compile(ENTRY_SCSS, {
-      loadPaths: [NODE_MODULES],
-      importers: [flavorImporter],
-      silenceDeprecations: ['color-functions'],
-      style: 'compressed',
-    })
-
-    // Remove @font-face blocks (icon-font-override.scss handles this in Storybook)
-    let css = result.css.replace(/@font-face\s*\{[^}]*\}/gs, '')
-
-    // Workaround: @pepabo-inhouse/* が生成する不正な CSS を修正。
-    // ブラウザは黙って無視するが、lightningcss（Vite 8）がビルドエラーにする。
-    // 上流修正先: pepabo/inhouse-components-web
-
-    // 1) icon の style mixin が &::after を内包しており、
-    //    breadcrumb・checkbox の ::after 内から呼ばれると ::after::after になる。
-    css = css.replace(/::after::after/g, '::after')
-
-    // 2) adapter の mq-boundary(up, xxl) が空の min-width を返し、
-    //    @media screen and (min-width: ){...} が生成される。
-    css = css.replace(/@media screen and \(min-width: \)\{([^}]*\{[^}]*\})*\s*\}/g, '')
-
-    // Per-flavor file: `:root` remains at document level (unchanged behavior)
-    const prefixed = postcss([
-      prefixPlugin(`[data-flavor="${flavor}"]`),
-    ]).process(css, { from: undefined })
-
-    // Storybook output: no @font-face (Storybook has its own override)
-    fs.writeFileSync(path.join(OUTPUT_DIR, `${flavor}.css`), prefixed.css)
-    // Published output: prepend the icon @font-face so consumers get icons
-    // when importing a single per-flavor CSS file
-    fs.writeFileSync(path.join(DIST_DIR, `${flavor}.css`), iconFontFace + prefixed.css)
-
-    // Combined build: `:root` rescoped to [data-flavor="xxx"] so concatenating
-    // all flavors does not produce cascade conflicts at :root level
-    const combined = postcss([
-      prefixPlugin(`[data-flavor="${flavor}"]`, { scopeRoot: true }),
-    ]).process(css, { from: undefined })
-    combinedParts.push(combined.css)
-
-    // Baseline: emit pepper with no prefix at the top of all.css so consumers
-    // get styled components even without wrapping with <FlavorProvider>.
-    // Specificity of `[data-flavor="xxx"] .foo` (0,0,1,1) beats `.foo`
-    // (0,0,1,0), so an explicit FlavorProvider still overrides the baseline.
-    if (flavor === 'pepper') {
-      const baseline = postcss([prefixPlugin('')]).process(css, {
-        from: undefined,
-      })
-      combinedParts.unshift(baseline.css)
+        return null
+      },
+      load(canonicalUrl) {
+        if (canonicalUrl.href === 'flavor-tokens:override') {
+          return {
+            contents: `@forward "${flavorVarsPath}";`,
+            syntax: 'scss',
+          }
+        }
+        return null
+      },
     }
 
-    console.log(`  ✓ ${flavor}.css`)
-  } catch (err) {
-    console.error(`  ✗ ${flavor}: ${err.message}`)
-    process.exit(1)
-  }
-}
+    try {
+      const result = sass.compile(path.join(ROOT, 'src', scss), {
+        loadPaths: [NODE_MODULES],
+        importers: [flavorImporter],
+        silenceDeprecations: ['color-functions'],
+        style: 'compressed',
+      })
 
-// Combined CSS: @font-face + pepper baseline (unscoped) + 7 flavors scoped.
-// Emitted at dist/styles.css to match modern convention
-// (e.g. Mantine's `@mantine/core/styles.css`, Radix Themes' `@radix-ui/themes/styles.css`)
-// and to signal "this is the default stylesheet consumers should import".
-fs.writeFileSync(
-  path.join(DIST_ROOT, 'styles.css'),
-  iconFontFace + combinedParts.join('\n')
-)
-console.log(
-  `  ✓ styles.css (pepper baseline + ${FLAVORS.length} flavors scoped)`
-)
+      // Remove @font-face blocks (icon-font-override.scss handles this in Storybook)
+      let css = result.css.replace(/@font-face\s*\{[^}]*\}/gs, '')
+
+      // Workaround: @pepabo-inhouse/* が生成する不正な CSS を修正。
+      // ブラウザは黙って無視するが、lightningcss（Vite 8）がビルドエラーにする。
+      // 上流修正先: pepabo/inhouse-components-web
+
+      // 1) icon の style mixin が &::after を内包しており、
+      //    breadcrumb・checkbox の ::after 内から呼ばれると ::after::after になる。
+      css = css.replace(/::after::after/g, '::after')
+
+      // 2) adapter の mq-boundary(up, xxl) が空の min-width を返し、
+      //    @media screen and (min-width: ){...} が生成される。
+      css = css.replace(/@media screen and \(min-width: \)\{([^}]*\{[^}]*\})*\s*\}/g, '')
+
+      // Per-flavor file: `:root` remains at document level (unchanged behavior)
+      const prefixed = postcss([
+        prefixPlugin(`[data-flavor="${flavor}"]`),
+      ]).process(css, { from: undefined })
+
+      // Storybook output: no @font-face (Storybook has its own override)
+      fs.writeFileSync(path.join(OUTPUT_DIR, subDir, `${flavor}.css`), prefixed.css)
+      // Published output: prepend the icon @font-face so consumers get icons
+      // when importing a single per-flavor CSS file
+      fs.writeFileSync(path.join(DIST_DIR, subDir, `${flavor}.css`), fontCss + prefixed.css)
+
+      // Combined build: `:root` rescoped to [data-flavor="xxx"] so concatenating
+      // all flavors does not produce cascade conflicts at :root level
+      const scoped = postcss([
+        prefixPlugin(`[data-flavor="${flavor}"]`, { scopeRoot: true }),
+      ]).process(css, { from: undefined })
+      combinedParts.push(scoped.css)
+
+      // Baseline: emit pepper with no prefix at the top of all.css so consumers
+      // get styled components even without wrapping with <FlavorProvider>.
+      // Specificity of `[data-flavor="xxx"] .foo` (0,0,1,1) beats `.foo`
+      // (0,0,1,0), so an explicit FlavorProvider still overrides the baseline.
+      if (flavor === 'pepper') {
+        const baseline = postcss([prefixPlugin('')]).process(css, {
+          from: undefined,
+        })
+        combinedParts.unshift(baseline.css)
+      }
+
+      console.log(`  ✓ ${path.join(subDir, flavor)}.css`)
+    } catch (err) {
+      console.error(`  ✗ ${path.join(subDir, flavor)}: ${err.message}`)
+      process.exit(1)
+    }
+  }
+
+  // Combined CSS: @font-face + pepper baseline (unscoped) + 7 flavors scoped.
+  // The main entry is emitted at dist/styles.css to match modern convention
+  // (e.g. Mantine's `@mantine/core/styles.css`, Radix Themes' `@radix-ui/themes/styles.css`)
+  // and to signal "this is the default stylesheet consumers should import".
+  fs.writeFileSync(path.join(DIST_ROOT, combined), fontCss + combinedParts.join('\n'))
+  console.log(`  ✓ ${combined} (pepper baseline + ${FLAVORS.length} flavors scoped)`)
+}
 
 console.log('Done!')

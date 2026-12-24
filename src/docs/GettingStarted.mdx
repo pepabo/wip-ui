@@ -59,6 +59,18 @@ function MyPage() {
 }
 ```
 
+### 4. データ表示のコンポーネントを使う場合
+
+DataTable は、使うサービスだけが読み込めるように、`wip-ui` からは export せず、CSS も別のファイルにしています。追加のインストールは不要です。
+
+```tsx
+import { DataTable } from 'wip-ui/DataTable'
+import 'wip-ui/css/lolipop.css'
+import 'wip-ui/css/data/lolipop.css'
+```
+
+すべてのフレーバーをまとめた `wip-ui/styles.css` を使っている場合は、`wip-ui/data.css` を読み込みます。
+
 ## 必須ピア依存
 
 - `react` ^19.1.1

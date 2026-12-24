@@ -26,6 +26,13 @@ import './flavors/nachiguro.css'
 import './flavors/flippers.css'
 import './flavors/kung-pu.css'
 import './flavors/lolipop.css'
+import './flavors/data/pepper.css'
+import './flavors/data/minne.css'
+import './flavors/data/apollo.css'
+import './flavors/data/nachiguro.css'
+import './flavors/data/flippers.css'
+import './flavors/data/kung-pu.css'
+import './flavors/data/lolipop.css'
 
 type Rgba = { r: number; g: number; b: number; a: number }
 type FlavorTokens = {

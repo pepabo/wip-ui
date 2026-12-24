@@ -38,6 +38,7 @@
 | コンポーネント | 用途 | 使い方 |
 |---|---|---|
 | Avatar | ユーザーのプロフィール画像を円形で表示する | `dist/js/Avatar/Avatar.md` |
+| DataTable | 列の定義と行のデータから、選択・並べ替え・空の状態・読み込み中まで揃った表を作る（`wip-ui/DataTable` から import し、`wip-ui/data.css` も読み込む） | `dist/js/DataTable/DataTable.md` |
 | Divider | セクションや要素のまとまりを線で区切る | `dist/js/Divider/Divider.md` |
 | List | 設定の入口や連携したアカウントなど、同じ種類のものを行で並べる一覧 | `dist/js/List/List.md` |
 | Meter | ディスクの使用量など、決まった範囲の中の今の量を示すバー | `dist/js/Meter/Meter.md` |
