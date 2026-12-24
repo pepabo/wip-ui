@@ -1,5 +1,7 @@
 @use '@pepabo-inhouse/adapter' as adapter;
 
+$dark: adapter.resolve-brightness(default) == dark;
+
 .wip-sticker {
   display: inline-block;
   width: fit-content;
@@ -8,9 +10,17 @@
   border-radius: adapter.get-radius-size(m);
 
   @each $color in (neutral, informative, positive, negative, notice, attention) {
+    $surface: if($color == neutral, 50, 100);
+    $text: if($color == notice, 900, 800);
+
+    @if $dark {
+      $surface: if($color == neutral, 800, 900);
+      $text: if($color == neutral, 50, 100);
+    }
+
     &.-color-#{$color} {
-      background-color: adapter.get-semantic-color($color, if($color == neutral, 50, 100));
-      color: adapter.get-semantic-color($color, if($color == notice, 900, 800));
+      background-color: adapter.get-semantic-color($color, $surface);
+      color: adapter.get-semantic-color($color, $text);
     }
   }
 

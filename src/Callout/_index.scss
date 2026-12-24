@@ -5,6 +5,7 @@
 // adapter.text($level: s) の行高
 $line-height: adapter.get-line-height($level: s, $density: normal);
 $icon-size: adapter.get-sizing-scale-size(20);
+$dark: adapter.resolve-brightness(default) == dark;
 
 .wip-callout {
   @include adapter.text($level: s);
@@ -25,9 +26,19 @@ $icon-size: adapter.get-sizing-scale-size(20);
         positive: (100, 800)
       )
   {
+    @if $dark {
+      $levels: if($color == neutral, (800, 50), (900, 100));
+    }
+
     &.-color-#{$color} {
       background-color: adapter.get-semantic-color($color, list.nth($levels, 1));
       color: adapter.get-semantic-color($color, list.nth($levels, 2));
+
+      @if $dark {
+        &.-appearance-outline {
+          box-shadow: inset 0 0 0 adapter.get-border-size(m) adapter.get-semantic-color($color, 300);
+        }
+      }
     }
   }
 
