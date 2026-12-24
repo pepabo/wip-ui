@@ -38,6 +38,8 @@ export * from './Menu'
 export * from './Meter'
 // MultiSelect
 export * from './MultiSelect'
+// Pagination
+export * from './Pagination'
 // Paper
 export * from './Paper'
 // Radio

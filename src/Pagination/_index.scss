@@ -1,0 +1,21 @@
+@use '@pepabo-inhouse/adapter' as adapter;
+
+.wip-pagination {
+  ._list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: adapter.get-gap-size(xxs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ._gap {
+    @include adapter.text($level: s, $density: dense);
+    min-width: adapter.get-sizing-scale-size(32);
+    color: adapter.get-text-color($name: mid_emphasis);
+    text-align: center;
+  }
+}
