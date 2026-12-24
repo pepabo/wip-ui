@@ -45,6 +45,7 @@
     "./types": null,
     "./utils": null,
     "./styles.css": "./dist/styles.css",
+    "./data.css": "./dist/data.css",
     "./css/*.css": "./dist/css/*.css",
     "./lint/eslint": "./lint/eslint/index.js"
   },

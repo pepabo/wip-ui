@@ -1,0 +1,41 @@
+@use '@pepabo-inhouse/adapter' as adapter;
+
+.wip-data-table {
+  width: 100%;
+
+  ._selection {
+    width: 1px;
+  }
+
+  ._number {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ._sortable {
+    display: inline-flex;
+    align-items: center;
+    gap: adapter.get-gap-size(xxs);
+
+    .wip-icon {
+      color: adapter.get-text-color($name: low_emphasis);
+    }
+
+    &[data-sorted] .wip-icon {
+      color: adapter.get-text-color($name: high_emphasis);
+    }
+  }
+
+  ._empty {
+    display: flex;
+    justify-content: center;
+    padding: adapter.get-spacing-size(xl) adapter.get-spacing-size(m);
+    color: adapter.get-text-color($name: mid_emphasis);
+    text-align: center;
+    white-space: normal;
+  }
+
+  // 読み込み直している間は、前の行を残したまま薄くする。行が無いときは _empty に Loader が出る
+  &.-loading tbody:not([data-empty]) {
+    opacity: 0.5;
+  }
+}

@@ -54,6 +54,22 @@ import { Button } from 'wip-ui/Button'
 
 > **中の `FlavorProvider` で切り替える場合の注意**: フレーバーを入れ子にしたとき、CSS の詳細度が同じためソース順序が後ろ（`pepper` < `minne` < `apollo` < `nachiguro` < `flippers` < `kung-pu` < `lolipop` の順）のフレーバーが勝ちます。「外側 `lolipop` + 内側 `pepper`」のような組み合わせでは、内側が外側を上書きできない点にご注意ください。
 
+### データ表示のコンポーネント
+
+使うサービスが限られるコンポーネントは、`wip-ui` からは export せず、CSS も `styles.css` に含めていません。使う場合だけ、次のように読み込みます。追加のインストールは不要です。
+
+| コンポーネント | import |
+|---|---|
+| DataTable | `wip-ui/DataTable` |
+
+```tsx
+import { DataTable } from 'wip-ui/DataTable'
+import 'wip-ui/styles.css'
+import 'wip-ui/data.css'
+```
+
+単一フレーバーの CSS（`wip-ui/css/{flavor}.css`）を使っている場合は、`wip-ui/data.css` の代わりに `wip-ui/css/data/{flavor}.css` を読み込みます。
+
 ### 利用可能なフレーバー
 
 `wip-ui/styles.css` は以下の全フレーバーを含みます。

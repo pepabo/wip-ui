@@ -156,17 +156,24 @@ const buildSelector = (folders) => {
         name: path.basename(mdFile, '.md'),
         summary: frontmatter.summary ?? '',
         category: frontmatter.category,
+        importPath: frontmatter.import,
         docPath: `dist/js/${folder}/${mdFile}`,
       }
     })
   )
+
+  // 'wip-ui' から import できない部品は、選ぶ時点で分かるように、読み込み方を用途に添える
+  const purposeOf = ({ summary, importPath }) =>
+    importPath
+      ? `${summary}（\`${importPath}\` から import し、\`wip-ui/data.css\` も読み込む）`
+      : summary
 
   const table = (items) => [
     '| コンポーネント | 用途 | 使い方 |',
     '|---|---|---|',
     ...items
       .sort((a, b) => a.name.localeCompare(b.name))
-      .map((item) => `| ${item.name} | ${escapeCell(item.summary)} | \`${item.docPath}\` |`),
+      .map((item) => `| ${item.name} | ${escapeCell(purposeOf(item))} | \`${item.docPath}\` |`),
     '',
   ]
 
